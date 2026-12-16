@@ -22,7 +22,7 @@ The OCR system uses 64 × 256 image strips and 8 × 8 patches (v7 onward). The g
 
 | Directory | Description |
 |---|---|
-| [dtrocr/](dtrocr/README.md) | Research implementation: published preprocessing and baseline segmentation modules |
+| [dtrocr/](dtrocr/README.md) | Research implementation: preprocessing, baseline segmentation and decoder model definitions |
 | [examples/](examples/README.md) | Executable examples and research notebook index |
 | [examples/reports/](examples/reports/README.md) | Experimental reports, CSV/JSON and figures |
 | [data/](data/README.md) | Dataset sources, preparation and availability |
@@ -67,4 +67,4 @@ This work follows Masato Fujitake's DTrOCR research and the Japanese OCR adaptat
 
 ## Availability
 
-Research in progress. Published code currently covers preprocessing and baseline segmentation. Full training notebooks, final model implementation, checkpoints, raw photographs, and ground-truth transcriptions are not yet published; full reproduction is not possible from the repository alone. The CPU candidate-count experiment is not a GPU OCR evaluation. Licensing and third-party redistribution terms must be reviewed before further release. See [publication notes](docs/publication-notes.md).
+Research in progress. Published code covers preprocessing, baseline segmentation and extracted GPT-2/Qwen2.5 model definitions. Full training notebooks, additional detection and synthesis modules, checkpoints, raw photographs, and ground-truth transcriptions are not yet published; full reproduction is not possible from the repository alone. The CPU candidate-count experiment is not a GPU OCR evaluation. Licensing and third-party redistribution terms must be reviewed before further release. See [publication notes](docs/publication-notes.md).

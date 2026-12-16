@@ -7,6 +7,7 @@
 | File | Contents |
 |---|---|
 | [decoder_compare_table.csv](decoder_compare_table.csv) | 同一16,000ステップでのデコーダ比較（元CSVを転記） |
+| [real_scores_summary.csv](real_scores_summary.csv) | Qwen実石碑の全24条件の詳細集計（比率は0〜1、CERは1を超える場合あり） |
 | [real_stele_overview.csv](real_stele_overview.csv) | 実写真32枚・4,569字の全出力比較（集計メモから作成） |
 | [column_progress.csv](column_progress.csv) | 列認識の版別結果（集計メモから作成） |
 | [A_calibration.json](A_calibration.json) | 案Aの合成文字2,396字の確信度評価（元JSONを転記） |

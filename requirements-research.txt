@@ -1,0 +1,11 @@
+numpy
+opencv-python
+pillow
+pandas
+scikit-learn
+fonttools
+sentencepiece
+torch
+transformers
+matplotlib
+openpyxl
