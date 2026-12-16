@@ -1,0 +1,4 @@
+setting,n_photos,estimated_reached_chars,excess_chars,status
+fill_0.6,25,1891,672,CPU count proxy
+fill_0.3,25,1982,744,CPU count proxy
+fill_0.3_with_cluster,25,1591,319,CPU count proxy
