@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite this research repository if you use its code or reported results."
+title: "Image Preprocessing and Evaluation for Historical Stone Inscription Recognition Using LLM-Based Decoder-Only OCR"
+type: software
+authors:
+  - name: "mug489"
+repository-code: "https://github.com/mug489/japanese-stone-inscription-DTrOCR"

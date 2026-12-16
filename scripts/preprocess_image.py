@@ -3,8 +3,8 @@ import argparse
 import sys
 from pathlib import Path
 import cv2
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from rawprep import prep_raw
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from dtrocr.rawprep import prep_raw
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
