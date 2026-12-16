@@ -1,0 +1,9 @@
+test,v6,plan_a,v7,v8,v9,v10
+regular,5,25,41,66,77,81
+cursive,8,20,22,39,46,49
+mixed,5,21,30,45,56,62
+regular_brush,7,24,37,62,72,77
+regular_shadow,,,,64,76,79
+cursive_shadow,,,,31,41,47
+clean_regular,,52,79,83,88,90
+clean_cursive,,52,51,43,50,53
