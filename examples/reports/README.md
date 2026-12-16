@@ -1,6 +1,6 @@
 # Experimental results / 実験結果
 
-2026-12-12のevidence packと12-14の集計メモに基づく。数値の条件を明記し、異なる指標を混同しない。
+実験の集計資料に基づく。数値の条件を明記し、異なる指標を混同しない。
 
 ![Decoder comparison](figures/decoder_comparison.svg)
 
@@ -11,7 +11,7 @@
 | [column_progress.csv](column_progress.csv) | 列認識の版別結果（集計メモから作成） |
 | [A_calibration.json](A_calibration.json) | 案Aの合成文字2,396字の確信度評価（元JSONを転記） |
 | [qwen_learning_curve_run2.csv](qwen_learning_curve_run2.csv) | Qwenの別継続実行（元CSVを転記。最終報告実行とは異なる） |
-| [cpu_detection_dry_run.csv](cpu_detection_dry_run.csv) | 12月12日のCPU候補数比較（集計メモから作成） |
+| [cpu_detection_dry_run.csv](cpu_detection_dry_run.csv) | CPU候補数比較（集計メモから作成） |
 | [figures/](figures/README.md) | 集計データから再作図したグラフ |
 
 ## Findings
@@ -20,9 +20,9 @@ Qwen2.5は同じステップ数で全10テストを上回った。1ステップ4
 
 実石碑はQwenで出力が2,873字から6,714字に増え、再現率18.1%→20.3%、適合率28.9%→13.8%。確信度高の楷書・かたまりは再現率20.1%、適合率約71%。
 
-## CPU予備評価（12月12日）
+## CPU予備評価
 
-縮小版25枚、正解字数を上限とした候補数の目安。埋まり率0.6：到達1,891・余分672、0.3：1,982・744、0.3＋まとまりフィルタ：1,591・319。正しい位置を検出した字数ではなく、OCR精度の改善も未確認。12月15日以降の追加CPU実験は未収録。
+縮小版25枚、正解字数を上限とした候補数の目安。埋まり率0.6：到達1,891・余分672、0.3：1,982・744、0.3＋まとまりフィルタ：1,591・319。正しい位置を検出した字数ではなく、OCR精度の改善も未確認。追加のCPU実験結果は未収録。
 
 ## 注意
 

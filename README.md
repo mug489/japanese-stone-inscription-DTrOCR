@@ -67,4 +67,4 @@ This work follows Masato Fujitake's DTrOCR research and the Japanese OCR adaptat
 
 ## Availability
 
-Research in progress. Published code currently covers preprocessing and baseline segmentation. Full training notebooks, final model implementation, checkpoints, raw photographs, and ground-truth transcriptions are not yet published; full reproduction is not possible from the repository alone. Results reflect the supplied records through December 14, 2026. The December 12 CPU candidate-count experiment is not a GPU OCR evaluation. Licensing and third-party redistribution terms must be reviewed before further release. See [publication notes](docs/publication-notes.md).
+Research in progress. Published code currently covers preprocessing and baseline segmentation. Full training notebooks, final model implementation, checkpoints, raw photographs, and ground-truth transcriptions are not yet published; full reproduction is not possible from the repository alone. The CPU candidate-count experiment is not a GPU OCR evaluation. Licensing and third-party redistribution terms must be reviewed before further release. See [publication notes](docs/publication-notes.md).
