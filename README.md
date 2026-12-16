@@ -16,7 +16,22 @@ flowchart LR
  G[Synthetic columns and Kuzushiji] --> E
 ```
 
-The OCR system uses 64 × 256 image strips and 8 × 8 patches (v7 onward). The goal is automatic reading without manually specifying character regions.
+The OCR system uses 64 × 256 image strips and 8 × 8 patches for the larger-input column-recognition models. The goal is automatic reading without manually specifying character regions.
+
+## What is being compared?
+
+The system has two separate components: a **text detector**, which finds candidate inscription regions in the photograph, and an **OCR model**, which converts those regions to text. Changing the detector does not retrain the OCR model.
+
+| Component | Method | Meaning |
+|---|---|---|
+| OCR model | Continued-training GPT-2 (800k synthetic columns) | Japanese GPT-2 small, trained progressively with larger synthetic datasets, log-intensity stroke extraction and 64 × 256 strips |
+| OCR model | Fresh GPT-2 comparison model | Same decoder family with a newly initialized image-input stage, trained for 16,000 steps on the comparison dataset |
+| OCR model | Qwen2.5-0.5B comparison model | Pretrained Qwen language model with a new image-input stage, trained for the same number of steps |
+| Text detector | Projection-based detection | Locates columns using sums of stroke pixels across the image |
+| Text detector | Multi-scale detection | Searches locally at nine assumed character sizes and two stroke polarities |
+| Text detector | Multi-scale detection + group filtering + reading-order correction | Relaxes the column fill threshold, removes small isolated column groups and corrects vertical reading order |
+
+The original experiment identifiers (such as OCR v10 and detector v2) are different numbering systems. See [method and identifier guide](docs/experiment-guide.md) for their exact meanings.
 
 ## Repository structure
 
@@ -53,9 +68,9 @@ Selected synthetic columns, 16,000 training steps (character score = 1 − CER):
 
 ![Decoder comparison](examples/reports/figures/decoder_comparison.svg)
 
-On 32 real vertical inscription photographs (4,569 reference characters), the continued-training GPT-2 v10 achieved LCS recall/precision of 18.1%/28.9%, while Qwen2.5 achieved 20.3%/13.8% (detector v2, single-character units, all predictions). The synthetic score and real-photo recall are different metrics.
+On 32 real vertical inscription photographs (4,569 reference characters), the continued-training GPT-2 model using 800,000 synthetic columns achieved LCS recall/precision of 18.1%/28.9%, while Qwen2.5 achieved 20.3%/13.8% (multi-scale detection, single-character units, all predictions). The synthetic score and real-photo recall are different metrics.
 
-In an additional evaluation using the same Qwen2.5 model, filtering small column groups and correcting reading order increased the LCS match count from 928 to 1,026 (recall 20.31% → 22.46%, precision 13.82% → 23.91%). A separate GPT-2 v10 Mac evaluation found that the multi-scale baseline (831 matched characters) outperformed CPU17 (801) and CPU21 (746) on real photographs. The Mac and Kaggle results do not isolate the effect of the decoder. See [reports](examples/reports/README.md) for experiment settings, v1–v10 history, and CPU-only detector tests.
+In an additional evaluation using the same Qwen2.5 model, filtering small column groups and correcting reading order increased the LCS match count from 928 to 1,026 (recall 20.31% → 22.46%, precision 13.82% → 23.91%). A separate Mac evaluation with the continued-training GPT-2 model found that the original multi-scale detector (831 matched characters) outperformed the stricter-filter detector with added candidates (801) and its log-intensity variant (746) on real photographs. The Mac and Kaggle results do not isolate the effect of the decoder. See [reports](examples/reports/README.md) for experiment settings, the model development history, and CPU-only detector tests.
 
 ## Acknowledgments
 

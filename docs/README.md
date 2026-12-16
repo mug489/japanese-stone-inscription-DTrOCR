@@ -1,5 +1,6 @@
 # Research documentation / 研究資料
 
+- [モデル・列検出方式の対応表](experiment-guide.md)：番号を知らなくても各実験の意味が分かる一覧
 - [研究手法](method.md)：前処理から認識・評価まで
 - [研究の変遷](history.md)：v1〜v10、Qwen2.5
 - [評価指標](evaluation.md)：CER、LCS、検出数の違い
