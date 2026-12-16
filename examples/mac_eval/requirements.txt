@@ -1,0 +1,8 @@
+torch>=2.3,<3
+transformers>=4.40,<5
+sentencepiece
+protobuf
+numpy
+opencv-python
+pandas
+Pillow
