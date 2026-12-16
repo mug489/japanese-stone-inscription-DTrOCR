@@ -22,12 +22,12 @@ The OCR system uses 64 × 256 image strips and 8 × 8 patches (v7 onward). The g
 
 | Directory | Description |
 |---|---|
-| [dtrocr/](dtrocr/README.md) | Research implementation: preprocessing, baseline segmentation and decoder model definitions |
+| [dtrocr/](dtrocr/README.md) | Research implementation: preprocessing, synthetic data, column detection and decoder model definitions |
 | [examples/](examples/README.md) | Executable examples and research notebook index |
 | [examples/reports/](examples/reports/README.md) | Experimental reports, CSV/JSON and figures |
 | [data/](data/README.md) | Dataset sources, preparation and availability |
 | [docs/](docs/README.md) | Research background, methods, experiment history and reproducibility |
-| [scripts/](scripts/preprocess_image.py) | Command-line preprocessing example |
+| [scripts/](scripts/preprocess_image.py) | Preprocessing example and original experiment scripts |
 | [tests/](tests/README.md) | CPU smoke tests |
 
 ## Getting started
@@ -53,7 +53,9 @@ Selected synthetic columns, 16,000 training steps (character score = 1 − CER):
 
 ![Decoder comparison](examples/reports/figures/decoder_comparison.svg)
 
-On 32 real vertical inscription photographs (4,569 reference characters), the continued-training GPT-2 v10 achieved LCS recall/precision of 18.1%/28.9%, while Qwen2.5 achieved 20.3%/13.8% (detector v2, single-character units, all predictions). The synthetic score and real-photo recall are different metrics. See [reports](examples/reports/README.md) for experiment settings, v1–v10 history, and CPU-only detector tests.
+On 32 real vertical inscription photographs (4,569 reference characters), the continued-training GPT-2 v10 achieved LCS recall/precision of 18.1%/28.9%, while Qwen2.5 achieved 20.3%/13.8% (detector v2, single-character units, all predictions). The synthetic score and real-photo recall are different metrics.
+
+In an additional evaluation using the same Qwen2.5 model, filtering small column groups and correcting reading order increased the LCS match count from 928 to 1,026 (recall 20.31% → 22.46%, precision 13.82% → 23.91%). A separate GPT-2 v10 Mac evaluation found that the multi-scale baseline (831 matched characters) outperformed CPU17 (801) and CPU21 (746) on real photographs. The Mac and Kaggle results do not isolate the effect of the decoder. See [reports](examples/reports/README.md) for experiment settings, v1–v10 history, and CPU-only detector tests.
 
 ## Acknowledgments
 
@@ -67,4 +69,4 @@ This work follows Masato Fujitake's DTrOCR research and the Japanese OCR adaptat
 
 ## Availability
 
-Research in progress. Published code covers preprocessing, baseline segmentation and extracted GPT-2/Qwen2.5 model definitions. Full training notebooks, additional detection and synthesis modules, checkpoints, raw photographs, and ground-truth transcriptions are not yet published; full reproduction is not possible from the repository alone. The CPU candidate-count experiment is not a GPU OCR evaluation. Licensing and third-party redistribution terms must be reviewed before further release. See [publication notes](docs/publication-notes.md).
+Research in progress. Published code covers preprocessing, synthetic generation, column detection, model definitions, Mac evaluation and 11 original Python experiment exports. Original training notebooks, checkpoints, raw photographs, and ground-truth transcriptions are not yet published; full reproduction is not possible from the repository alone. The CPU candidate-count experiment is not a GPU OCR evaluation. Licensing and third-party redistribution terms must be reviewed before further release. See [publication notes](docs/publication-notes.md).

@@ -3,6 +3,8 @@
 ## Run an example
 
 - [Preprocessing.ipynb](Preprocessing.ipynb) — CPU demonstration of crop, CLAHE, stroke extraction and projection-based segmentation; uses a generated geometric placeholder, not a real inscription.
+- [Mac evaluation](mac_eval/README.md) — original GPT-2 evaluation scripts and detector comparison.
+- [Original experiment Python exports](../scripts/experiments/README.md) — 11 training, preprocessing and evaluation scripts.
 - [Reports](reports/README.md) — tables, learning curves and results for the research experiments.
 
 ## Original training and evaluation notebooks
@@ -18,7 +20,7 @@ The original notebooks exist in the research archive, but are not yet published 
 | 5 | stele_gpt2_lr1e4_kaggle.ipynb | GPT-2 learning-rate comparison |
 | 6 | stele_real_eval_kaggle.ipynb | v10 real-photo evaluation |
 | 7 | stele_real_eval_qwen_kaggle.ipynb | Qwen real-photo evaluation |
-| Experimental | stele_real_eval_qwen_detect_kaggle.ipynb | CPU detector changes; formal GPU result not confirmed |
+| Experimental | stele_real_eval_qwen_detect_kaggle.ipynb | Qwen detector changes and reading-order evaluation; results in reports |
 | Experimental | stele_page_eval_kaggle.ipynb | Page-level evaluation; not executed in provided records |
 
 Kaggle input datasets, permitted fonts and checkpoints are needed for original experiments. See [reproduction](../docs/reproduction.md).
