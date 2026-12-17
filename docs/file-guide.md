@@ -108,7 +108,7 @@ Test inputs (data/test/), research outputs (examples/reports/) and software test
 | [`scripts/experiments/03_column_v7_planA_planB.py`](../scripts/experiments/03_column_v7_planA_planB.py) | Compare automatic splitting and single-character OCR with 64 × 256 column recognition. |
 | [`scripts/experiments/04_prep_v8_log_stroke_shadow.py`](../scripts/experiments/04_prep_v8_log_stroke_shadow.py) | Log-intensity stroke extraction and shadowed synthetic data preparation. |
 | [`scripts/experiments/05_train_v8.py`](../scripts/experiments/05_train_v8.py) | Train the shadow-aware model using 200,000 synthetic columns. |
-| [`scripts/experiments/06_prep_v10_training_columns.py`](../scripts/experiments/06_prep_v10_training_columns.py) | Prepare 800,000 synthetic training columns. |
+| [`scripts/experiments/06_prep_v10_training_columns.py`](../scripts/experiments/06_prep_v10_training_columns.py) | Generate the second 400,000 columns of the 800,000-column training set. |
 | [`scripts/experiments/07_train_v10.py`](../scripts/experiments/07_train_v10.py) | Continue GPT-2 training on the 800,000-column dataset. |
 | [`scripts/experiments/08_train_qwen_and_gpt2.py`](../scripts/experiments/08_train_qwen_and_gpt2.py) | Compare GPT-2 and Qwen2.5 at matched training steps. |
 | [`scripts/experiments/09_train_gpt2_lr1e4.py`](../scripts/experiments/09_train_gpt2_lr1e4.py) | Compare GPT-2 at learning rate 1e-4. |

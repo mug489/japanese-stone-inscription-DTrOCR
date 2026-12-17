@@ -2,7 +2,9 @@
 
 An undergraduate research project adapting DTrOCR (Decoder-only Transformer for Optical Character Recognition) to historical Japanese stone inscriptions. The project investigates automatic image preprocessing, synthetic inscription data, vertical text detection, and comparison of Japanese GPT-2 and Qwen2.5 decoders.
 
-For a detailed explanation of the research, see the [research documentation](docs/README.md).
+**Start here** · [Research overview](docs/overview.md) · [Try the CPU demo](#cpu-demo) · [View results](examples/reports/README.md) · [Find a file](docs/file-guide.md)
+
+The CPU demo generates its own image and locates text candidates. Reading the text requires trained OCR weights, which are not included. You can inspect the recorded results without running the experiments.
 
 ## Overview
 
@@ -44,7 +46,7 @@ The original experiment identifiers (such as OCR v10 and detector v2) are differ
 | [examples/reports/](examples/reports/README.md) | Experimental reports, CSV/JSON and figures |
 | [data/](data/README.md) | Dataset sources, preparation and availability |
 | [docs/](docs/README.md) | Research background, methods, experiment history and reproducibility |
-| [scripts/](scripts/preprocess_image.py) | Preprocessing example and original experiment scripts |
+| [scripts/](scripts/) | [Preprocess one photo](scripts/preprocess_image.py) or [inspect the 11 Kaggle exports and their inputs](scripts/experiments/README.md) |
 | [tests/](tests/README.md) | CPU smoke tests |
 
 ## Experimental environment
@@ -59,25 +61,38 @@ The original experiment identifiers (such as OCR v10 and detector v2) are differ
 
 See [Kaggle experiment workflow](docs/reproduction.md) and [original experiment code](scripts/experiments/README.md).
 
-## Getting started — local CPU demonstration
+## CPU demo
+
+Run these commands to check the installation. The three tests generate their own inputs.
 
 ```bash
 git clone https://github.com/mug489/japanese-stone-inscription-DTrOCR.git
 cd japanese-stone-inscription-DTrOCR
-python -m pip install -r requirements.txt
-python scripts/preprocess_image.py input.jpg output.png
+python -m pip install -r requirements-preprocessing.txt
+python -m unittest discover -s tests -v
 ```
 
-For an interactive demonstration, open [Preprocessing.ipynb](examples/Preprocessing.ipynb). It demonstrates the published CPU modules, not full OCR.
+**Without a photo**, launch [Preprocessing.ipynb](examples/Preprocessing.ipynb) from the repository root and run all cells. The notebook creates a geometric sample in `outputs/demo_input.png` and displays the crop, columns and candidate boxes.
+
+```bash
+python -m pip install -r requirements.txt
+python -m jupyter notebook examples/Preprocessing.ipynb
+```
+
+**With your own photo**, replace `input.jpg` with its path. The command saves a contrast-enhanced grayscale image. If it prints `crop box (working resolution): None`, it processed the whole image.
+
+```bash
+python scripts/preprocess_image.py input.jpg outputs/preprocessed.png
+```
 
 ## Experimental results
 
-Selected synthetic columns, 16,000 training steps (character score = 1 − CER):
+[Synthetic columns](examples/reports/decoder_compare_table.csv) at 16,000 training steps (character score = 1 − CER). The GPT-2 model here starts with a fresh image-input stage. The [real-photo comparison](examples/reports/real_stele_overview.csv) below uses the continued-training GPT-2 model.
 
 | Test | GPT-2 (lr 1e-4) | Qwen2.5-0.5B |
 |---|---:|---:|
 | Regular script | 43.2% | 92.8% |
-| Kuzushiji | 26.2% | 69.1% |
+| Cursive (Kuzushiji) | 26.2% | 69.1% |
 | Mixed | 30.1% | 76.6% |
 
 ![Decoder comparison](examples/reports/figures/decoder_comparison.svg)

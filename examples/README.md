@@ -18,7 +18,8 @@ The original notebooks exist in the research archive, but are not yet published 
 | Stage | Notebook | Purpose |
 |---|---|---|
 | 1 | stele_v8_prep_kaggle.ipynb | CPU log-intensity stroke extraction and shadow experiment (200k training columns) |
-| 2 | stele_v10_prep_kaggle.ipynb | CPU generation of 800k synthetic training columns |
+| Before v10 | stele_v9_prep_kaggle.ipynb and stele_v9_kaggle.ipynb | Generate the first 400k columns and train the GPT-2 checkpoint used to initialize v10 |
+| 2 | stele_v10_prep_kaggle.ipynb | Generate 400k new columns on CPU, bringing the total to 800k with v9 |
 | 3 | stele_v10_kaggle.ipynb | GPU continued training of GPT-2 on the 800k-column dataset |
 | 4 | stele_qwen16k_kaggle.ipynb | GPU Qwen/GPT-2 comparison |
 | 5 | stele_gpt2_lr1e4_kaggle.ipynb | GPT-2 learning-rate comparison |

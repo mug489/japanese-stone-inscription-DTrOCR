@@ -10,7 +10,24 @@ PYTHONPATH=dtrocr:examples/mac_eval python examples/mac_eval/evaluate.py --help
 PYTHONPATH=dtrocr:examples/mac_eval python examples/mac_eval/evaluate_projection.py --help
 ```
 
-The original 32-photo manifest contains unpublished transcriptions and is deliberately excluded. Supply authorized photographs, manifest and checkpoints separately. See [aggregate results](../reports/real_photos_gpt2_six_detectors.csv). The evaluation has not been rerun as part of publication.
+## Check the inputs
+
+The [manifest template](../../data/test/real_steles_manifest_template.csv) contains only the header. Both scripts validate the entire [32-photo dataset](../../data/test/README.md) before applying `--limit`. Each row needs a unique `key`, a distinct `image_path` relative to `--photos`, and an `input_type` of `raw` or `clahe`. Each `n_truth` must equal the length of the normalized `truth` string, totaling 4,569 characters.
+
+With the original inputs in the documented layout, check the manifest and file paths without loading a model.
+
+```sh
+PYTHONPATH=dtrocr:examples/mac_eval python examples/mac_eval/evaluate.py \
+  --photos data/test/real_steles/images \
+  --manifest data/test/real_steles/manifest.csv --check
+```
+
+## Run order
+
+1. Run `evaluate.py` with the same photo and manifest paths, replacing `--check` with `--model checkpoints/model_strip_v10.pt --out outputs/multiscale`. Omit `--limit` for the full reference run.
+2. Run `evaluate_projection.py` with the same inputs and settings. Use `--out outputs/projection --reference outputs/multiscale/run_info.json` so it can verify the first run. Each run needs a fresh output directory.
+
+The photos, completed manifest and checkpoint are unpublished. See the [recorded results](../reports/real_photos_gpt2_six_detectors.csv) to compare all six detectors without rerunning OCR.
 
 ## File guide
 
