@@ -44,7 +44,7 @@ class DTrOCR(nn.Module):
     def __init__(self, mid):
         super().__init__()
         hf = AutoConfig.from_pretrained(mid)
-        assert hf.model_type == 'gpt2', f'{mid} はGPT-2アーキテクチャではありません'
+        assert hf.model_type == 'gpt2', f'{mid} does not use the GPT-2 architecture'
         sd = GPT2Model.from_pretrained(mid).state_dict()
         V, d = sd['wte.weight'].shape
         act = ACT.get(getattr(hf, 'activation_function', 'gelu_new'), ACT['gelu_new'])
@@ -91,7 +91,7 @@ class QwenOCR(nn.Module):
         nn.init.normal_(self.patch.weight, std=s / math.sqrt(3 * V7_PATCH[0] * V7_PATCH[1])); nn.init.zeros_(self.patch.bias)
         nn.init.normal_(self.wpe.weight, std=s)
         self.body.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant': False})
-        print(f'Qwen: 層 {lm.config.num_hidden_layers} / 幅 {d} / 語彙 {lm.config.vocab_size} / 重み {sum(p.numel() for p in self.parameters()) / 1e6:.0f}M')
+        print(f'Qwen layers {lm.config.num_hidden_layers} / width {d} / vocabulary {lm.config.vocab_size} / weights {sum(p.numel() for p in self.parameters()) / 1e6:.0f}M')
     def forward(self, pixels, input_ids, input_mask):
         B = pixels.shape[0]
         p = self.patch(pixels).flatten(2).transpose(1, 2) + self.wpe.weight[None]

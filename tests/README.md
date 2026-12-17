@@ -1,10 +1,14 @@
-# CPU tests
+# Preprocessing tests
 
-Run these commands from the repository root.
+Run both commands from the repository root.
 
 ```bash
-python -m pip install -r requirements-preprocessing.txt
-python -m unittest discover -s tests -v
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests
 ```
 
-The five tests generate their own inputs. They check the full-image fallback, crop coordinates at different resolutions, contiguous runs, stroke extraction and the two-column pattern in the [demo](../examples/Preprocessing.ipynb). OCR accuracy is measured separately in the [experiment reports](../examples/reports/README.md).
+The first command installs the [shared dependencies](../requirements.txt), including NumPy, OpenCV and the training libraries. The second runs Python's test discovery on files matching `test*.py` in this directory.
+
+The [five tests](test_preprocessing.py) use generated arrays and images to check that the code keeps the whole photo when no candidate is found, crops at the original resolution, finds continuous intervals, detects dark strokes and locates two columns with eight candidate characters.
+
+Look for `Ran 5 tests` and `OK`. These CPU checks require no weights or GPU. They do not measure OCR accuracy.

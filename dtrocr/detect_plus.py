@@ -1,12 +1,9 @@
-"""12/12: 評価のときだけ使う列の検出の改良(学習し直し不要)
-1) CLUSTER: 本物の碑文の列は、となり合って並ぶ「かたまり(群)」になる。小さな群(木・台座の模様など)は捨てる
-2) ORDER: 同じ縦の線上にある列(上下に分かれて見つかった列)をまとめて、右の線から・上から下の順に並べ直す(LCS は順番で数えるため)
-realread.detect_columns を包む。MIN_FILL は realread.MIN_FILL をそのまま使う"""
+"""Apply evaluation-only group filtering and reading-order correction without retraining."""
 import numpy as np
 import realread as _rr
 CLUSTER = False
-CL_MIN_COLS, CL_MIN_CHARS = 3, 10      # これ未満の群は捨てる(ただし一番大きい群は必ず残す)
-CL_GAP = 2.5                           # 列どうしの横のすき間が「列の幅 × これ」以内ならつながる
+CL_MIN_COLS, CL_MIN_CHARS = 3, 10      # Keep the largest group even if smaller than the threshold
+CL_GAP = 2.5                           # Compare the horizontal gap with column width
 ORDER = False
 
 def _yr(c):
@@ -37,7 +34,7 @@ def _filter(cols):
     return [cols[i] for i in sorted(keep)]
 
 def _order(cols):
-    """x の範囲が半分以上重なる列を同じ『線』にまとめ、線は右から、線の中は上から"""
+    """Combine vertically separated fragments when at least half their horizontal span overlaps."""
     lines = []
     for c in sorted(cols, key=lambda c: -(c[1] + c[2]) / 2):
         for L in lines:
@@ -55,4 +52,4 @@ def detect_columns(gray, work_w=900, q_min=0.25):
     if CLUSTER: cols = _filter(list(cols))
     if ORDER: cols = _order(list(cols))
     return s, shp, cols, k
-_rr.detect_columns = detect_columns     # find_stele_columns / find_stele_chars もこれを使う
+_rr.detect_columns = detect_columns     # Filter and order the detected columns

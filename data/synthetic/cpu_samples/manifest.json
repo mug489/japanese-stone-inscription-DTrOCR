@@ -1,0 +1,534 @@
+[
+  {
+    "id": 1,
+    "kind": "楷書",
+    "text": "庚申供養",
+    "kuzushiji_chars": "",
+    "style": "incised",
+    "shadow": false,
+    "font": "NotoSerifCJK-Regular.ttc",
+    "stone_photo": "0225687C-F6B2-4ECB-89A7-28482C1817BB",
+    "seed": 101,
+    "synthetic_size": [
+      474,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 2,
+    "kind": "楷書",
+    "text": "庚申供養",
+    "kuzushiji_chars": "",
+    "style": "painted",
+    "shadow": false,
+    "font": "NotoSerifCJK-Regular.ttc",
+    "stone_photo": "0225687C-F6B2-4ECB-89A7-28482C1817BB",
+    "seed": 102,
+    "synthetic_size": [
+      399,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 3,
+    "kind": "楷書",
+    "text": "庚申供養",
+    "kuzushiji_chars": "",
+    "style": "relief",
+    "shadow": false,
+    "font": "NotoSerifCJK-Regular.ttc",
+    "stone_photo": "0225687C-F6B2-4ECB-89A7-28482C1817BB",
+    "seed": 103,
+    "synthetic_size": [
+      414,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 4,
+    "kind": "楷書",
+    "text": "庚申供養",
+    "kuzushiji_chars": "",
+    "style": "incised",
+    "shadow": true,
+    "font": "NotoSerifCJK-Regular.ttc",
+    "stone_photo": "0225687C-F6B2-4ECB-89A7-28482C1817BB",
+    "seed": 104,
+    "synthetic_size": [
+      462,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 5,
+    "kind": "楷書",
+    "text": "馬頭観世音",
+    "kuzushiji_chars": "",
+    "style": "incised",
+    "shadow": false,
+    "font": "NotoSerifCJK-Black.ttc",
+    "stone_photo": "05346232-3D0D-4CF8-B331-788BB2AEE242",
+    "seed": 105,
+    "synthetic_size": [
+      555,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 6,
+    "kind": "楷書",
+    "text": "南無阿弥陀仏",
+    "kuzushiji_chars": "",
+    "style": "painted",
+    "shadow": false,
+    "font": "NotoSerifCJK-Light.ttc",
+    "stone_photo": "88500254-404A-4288-9BF7-792AD1E4F833_1_105_c",
+    "seed": 106,
+    "synthetic_size": [
+      716,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 7,
+    "kind": "楷書",
+    "text": "道祖神",
+    "kuzushiji_chars": "",
+    "style": "relief",
+    "shadow": true,
+    "font": "NotoSansCJK-Bold.ttc",
+    "stone_photo": "B5160D22-E031-4026-A517-C8938E85D611_1_105_c",
+    "seed": 107,
+    "synthetic_size": [
+      333,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 8,
+    "kind": "楷書",
+    "text": "大正十年建之",
+    "kuzushiji_chars": "",
+    "style": "incised",
+    "shadow": false,
+    "font": "NotoSerifCJK-Regular.ttc",
+    "stone_photo": "B5160D22-E031-4026-A517-C8938E85D611_1_105_c",
+    "seed": 108,
+    "synthetic_size": [
+      698,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 9,
+    "kind": "ひらがな",
+    "text": "なむあみだぶつ",
+    "kuzushiji_chars": "",
+    "style": "incised",
+    "shadow": false,
+    "font": "NotoSerifCJK-Regular.ttc",
+    "stone_photo": "05346232-3D0D-4CF8-B331-788BB2AEE242",
+    "seed": 109,
+    "synthetic_size": [
+      761,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 10,
+    "kind": "ひらがな",
+    "text": "やまのかみ",
+    "kuzushiji_chars": "",
+    "style": "relief",
+    "shadow": false,
+    "font": "NotoSerifCJK-Black.ttc",
+    "stone_photo": "88500254-404A-4288-9BF7-792AD1E4F833_1_105_c",
+    "seed": 110,
+    "synthetic_size": [
+      589,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 11,
+    "kind": "ひらがな",
+    "text": "こうしんさま",
+    "kuzushiji_chars": "",
+    "style": "painted",
+    "shadow": false,
+    "font": "NotoSerifCJK-Regular.ttc",
+    "stone_photo": "B5160D22-E031-4026-A517-C8938E85D611_1_105_c",
+    "seed": 111,
+    "synthetic_size": [
+      594,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 12,
+    "kind": "ひらがな",
+    "text": "いしぶみ",
+    "kuzushiji_chars": "",
+    "style": "incised",
+    "shadow": true,
+    "font": "NotoSansCJK-Bold.ttc",
+    "stone_photo": "0225687C-F6B2-4ECB-89A7-28482C1817BB",
+    "seed": 112,
+    "synthetic_size": [
+      393,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 13,
+    "kind": "くずし字",
+    "text": "南無阿弥陀仏",
+    "kuzushiji_chars": "南無阿弥陀仏",
+    "style": "incised",
+    "shadow": false,
+    "font": null,
+    "stone_photo": "0225687C-F6B2-4ECB-89A7-28482C1817BB",
+    "seed": 113,
+    "synthetic_size": [
+      662,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 14,
+    "kind": "くずし字",
+    "text": "道祖神",
+    "kuzushiji_chars": "道祖神",
+    "style": "painted",
+    "shadow": false,
+    "font": null,
+    "stone_photo": "05346232-3D0D-4CF8-B331-788BB2AEE242",
+    "seed": 114,
+    "synthetic_size": [
+      317,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 15,
+    "kind": "くずし字",
+    "text": "馬頭観世音",
+    "kuzushiji_chars": "馬頭観世音",
+    "style": "relief",
+    "shadow": false,
+    "font": null,
+    "stone_photo": "88500254-404A-4288-9BF7-792AD1E4F833_1_105_c",
+    "seed": 115,
+    "synthetic_size": [
+      578,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 16,
+    "kind": "くずし字",
+    "text": "大正十年",
+    "kuzushiji_chars": "大正十年",
+    "style": "incised",
+    "shadow": true,
+    "font": null,
+    "stone_photo": "B5160D22-E031-4026-A517-C8938E85D611_1_105_c",
+    "seed": 116,
+    "synthetic_size": [
+      474,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 17,
+    "kind": "くずし字",
+    "text": "はるのよ",
+    "kuzushiji_chars": "はるのよ",
+    "style": "incised",
+    "shadow": false,
+    "font": null,
+    "stone_photo": "05346232-3D0D-4CF8-B331-788BB2AEE242",
+    "seed": 117,
+    "synthetic_size": [
+      441,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 18,
+    "kind": "くずし字",
+    "text": "やまのかみ",
+    "kuzushiji_chars": "やまのかみ",
+    "style": "painted",
+    "shadow": false,
+    "font": null,
+    "stone_photo": "88500254-404A-4288-9BF7-792AD1E4F833_1_105_c",
+    "seed": 118,
+    "synthetic_size": [
+      502,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 19,
+    "kind": "混在",
+    "text": "庚申供養",
+    "kuzushiji_chars": "供養",
+    "style": "incised",
+    "shadow": false,
+    "font": "NotoSerifCJK-Regular.ttc",
+    "stone_photo": "0225687C-F6B2-4ECB-89A7-28482C1817BB",
+    "seed": 119,
+    "synthetic_size": [
+      453,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 20,
+    "kind": "混在",
+    "text": "山の神",
+    "kuzushiji_chars": "の",
+    "style": "relief",
+    "shadow": false,
+    "font": "NotoSerifCJK-Black.ttc",
+    "stone_photo": "05346232-3D0D-4CF8-B331-788BB2AEE242",
+    "seed": 120,
+    "synthetic_size": [
+      290,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 21,
+    "kind": "混在",
+    "text": "如意輪観音",
+    "kuzushiji_chars": "如意",
+    "style": "incised",
+    "shadow": true,
+    "font": "NotoSerifCJK-Regular.ttc",
+    "stone_photo": "88500254-404A-4288-9BF7-792AD1E4F833_1_105_c",
+    "seed": 121,
+    "synthetic_size": [
+      514,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 22,
+    "kind": "混在",
+    "text": "大正十年建之",
+    "kuzushiji_chars": "建之",
+    "style": "painted",
+    "shadow": false,
+    "font": "NotoSerifCJK-Regular.ttc",
+    "stone_photo": "B5160D22-E031-4026-A517-C8938E85D611_1_105_c",
+    "seed": 122,
+    "synthetic_size": [
+      598,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 23,
+    "kind": "混在",
+    "text": "二十三夜塔",
+    "kuzushiji_chars": "二十三",
+    "style": "incised",
+    "shadow": false,
+    "font": "NotoSerifCJK-Light.ttc",
+    "stone_photo": "0225687C-F6B2-4ECB-89A7-28482C1817BB",
+    "seed": 123,
+    "synthetic_size": [
+      506,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 24,
+    "kind": "混在",
+    "text": "なむ阿弥陀仏",
+    "kuzushiji_chars": "なむ",
+    "style": "relief",
+    "shadow": true,
+    "font": "NotoSerifCJK-Regular.ttc",
+    "stone_photo": "05346232-3D0D-4CF8-B331-788BB2AEE242",
+    "seed": 124,
+    "synthetic_size": [
+      688,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 25,
+    "kind": "楷書",
+    "text": "道祖神",
+    "kuzushiji_chars": "",
+    "style": "clean",
+    "shadow": false,
+    "font": "NotoSerifCJK-Regular.ttc",
+    "stone_photo": null,
+    "seed": 125,
+    "synthetic_size": [
+      348,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 26,
+    "kind": "ひらがな",
+    "text": "やまのかみ",
+    "kuzushiji_chars": "",
+    "style": "clean",
+    "shadow": false,
+    "font": "NotoSansCJK-Bold.ttc",
+    "stone_photo": null,
+    "seed": 126,
+    "synthetic_size": [
+      480,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 27,
+    "kind": "くずし字",
+    "text": "南無阿弥陀仏",
+    "kuzushiji_chars": "南無阿弥陀仏",
+    "style": "clean",
+    "shadow": false,
+    "font": null,
+    "stone_photo": null,
+    "seed": 127,
+    "synthetic_size": [
+      702,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  },
+  {
+    "id": 28,
+    "kind": "混在",
+    "text": "山の神",
+    "kuzushiji_chars": "の",
+    "style": "clean",
+    "shadow": false,
+    "font": "NotoSerifCJK-Regular.ttc",
+    "stone_photo": null,
+    "seed": 128,
+    "synthetic_size": [
+      321,
+      96
+    ],
+    "input_size": [
+      64,
+      256
+    ]
+  }
+]

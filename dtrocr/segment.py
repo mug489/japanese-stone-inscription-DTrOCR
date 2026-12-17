@@ -84,7 +84,7 @@ def find_columns(bw):
     cols = []
     for x0, x1 in runs(on):
         w = x1 - x0
-        if w < W * 0.025 or w > W * 0.35: continue            # 細すぎ(線・ひび)・太すぎ(背景)は除く
+        if w < W * 0.025 or w > W * 0.35: continue            # Reject narrow cracks and broad background regions
         cols.append((int(x0), int(x1)))
     return cols
 
@@ -93,8 +93,8 @@ def split_column(bw, x0, x1):
     sub = bw[:, x0:x1]
     prof = smooth(sub.sum(1).astype(np.float32), max(2, w / 12))
     on = prof > 0.06 * w
-    segs = [(a, b) for a, b in runs(on) if b - a >= 0.25 * w]   # 小さすぎる断片は除く(点・しみ)
-    # 近すぎる断片をつなぐ(へん・つくり、上下に分かれた字: 冖・宀 など)
+    segs = [(a, b) for a, b in runs(on) if b - a >= 0.25 * w]   # Discard tiny fragments
+    # Join nearby character components
     merged = []
     for a, b in segs:
         if merged and a - merged[-1][1] < 0.15 * w and (b - merged[-1][0]) < 1.25 * w:
@@ -104,7 +104,7 @@ def split_column(bw, x0, x1):
     boxes = []
     for a, b in merged:
         h = b - a; n = int(round(h / (0.95 * w)))
-        if n >= 2:                                   # 縦に長すぎる区間は、字の高さ≒列の幅として投影の谷で分ける
+        if n >= 2:                                   # Split tall regions using column width as a height estimate
             cuts = [a]
             for i in range(1, n):
                 c = a + i * h / n; lo, hi = int(c - 0.25 * w), int(c + 0.25 * w)
@@ -122,7 +122,7 @@ def split_column(bw, x0, x1):
     return boxes
 
 def column_score(bw, cols, boxes):
-    """字らしさの点数: 四角が正方形に近く、大きさがそろっているほど高い(窓の大きさを選ぶのに使う)"""
+    """Score glyph candidates by shape and stroke structure."""
     if len(boxes) < 3: return -1e9
     wh = np.array([(b[2] - b[0], b[3] - b[1]) for b in boxes], np.float32)
     ar = np.minimum(wh[:, 0], wh[:, 1]) / np.maximum(wh[:, 0], wh[:, 1])
@@ -137,7 +137,7 @@ def draw(g, cols, boxes):
     return vis
 
 def segment_region(gray, region, work_h=900):
-    """region = (x0, y0, x1, y1) を 0〜1 の割合で指定(碑文がある範囲をおおまかに囲んだもの)。その中だけで切り出す"""
+    """Segment a rectangular image region and map boxes back to image coordinates."""
     H, W = gray.shape
     x0, y0, x1, y1 = int(region[0] * W), int(region[1] * H), int(region[2] * W), int(region[3] * H)
     crop = gray[y0:y1, x0:x1]
@@ -147,7 +147,7 @@ def segment_region(gray, region, work_h=900):
     for k in (11, 15, 21, 29, 39):
         m = stroke_map_big(g, k)
         bw = binarize(m, min_area=max(12, k * 2))
-        # 枠線・ひびのような細長い大きな塊を除く
+        # Remove elongated borders and cracks
         n, lab, st, _ = cv2.connectedComponentsWithStats(bw, connectivity=8)
         bad = (np.maximum(st[:, 2], st[:, 3]) > 0.5 * max(g.shape)) | (st[:, cv2.CC_STAT_AREA] > 0.08 * g.size); bad[0] = True
         bw = (~bad[lab] & (lab > 0)).astype(np.uint8)
@@ -157,7 +157,7 @@ def segment_region(gray, region, work_h=900):
         sc = column_score(bw, cols, boxes)
         if best is None or sc > best[0]: best = (sc, k, g, m, bw, cols, boxes)
     _, k, g, m, bw, cols, boxes = best
-    # 元画像の座標に戻す
+    # Map back to source coordinates
     boxes_full = [(x0 + int(a / s), y0 + int(b / s), x0 + int(c / s), y0 + int(d / s)) for a, b, c, d in boxes]
     return g, bw, cols, boxes, boxes_full, k
 
@@ -168,7 +168,7 @@ def find_columns_rel(bw):
     on = prof > 0.15 * np.percentile(prof[prof > 0], 90)
     cols = []
     for a, b in runs(on):
-        # 隣り合う列がくっついた帯は、投影の深い谷(列の間のすき間)で分ける
+        # Split adjacent columns at projection minima
         seg = prof[a:b]; med = np.median(seg)
         valley = seg < 0.35 * med
         cuts = [a] + [a + (p + q) // 2 for p, q in runs(valley) if p > 0 and q < len(seg) and q - p >= 2] + [b]
@@ -177,7 +177,7 @@ def find_columns_rel(bw):
     return cols
 
 def column_quality(bw, x0, x1, boxes):
-    """列が『字の並び』らしいか: 四角が3つ以上、正方形に近い、大きさがそろう、列の幅に対して高さが字1つ分くらい"""
+    """Estimate how closely a column resembles a sequence of characters."""
     w = x1 - x0
     bb = [b for b in boxes if b[0] >= x0 - 2 and b[2] <= x1 + 2]
     if len(bb) < 3: return 0.0
@@ -185,14 +185,14 @@ def column_quality(bw, x0, x1, boxes):
     ar = np.minimum(wh[:, 0], wh[:, 1]) / np.maximum(wh[:, 0], wh[:, 1])
     size = np.sqrt(wh[:, 0] * wh[:, 1])
     cv_size = np.std(size) / (np.mean(size) + 1e-6)
-    fill_w = np.median(wh[:, 0]) / max(1, w)                     # 字が列の幅を埋めているか
-    # 字の中の線の密度(草木は細かい塊が多く密度が高すぎる/低すぎる)
+    fill_w = np.median(wh[:, 0]) / max(1, w)                     # Horizontal coverage of each character
+    # Stroke density helps reject foliage
     dens = np.median([bw[b[1]:b[3], b[0]:b[2]].mean() for b in bb])
     ok_dens = 1.0 if 0.12 <= dens <= 0.55 else 0.3
     return float(np.mean(ar) * max(0, 1 - cv_size) * min(1, fill_w / 0.5) * ok_dens * min(1, len(bb) / 4))
 
 def auto_region(gray, work_w=900, q_min=0.25):
-    """人が囲まずに、字の並びらしい列だけを集めて碑文の範囲を自動で決める。見つからなければ None"""
+    """Locate a plausible text region without a manually drawn box."""
     s = work_w / gray.shape[1]
     g = cv2.resize(gray, (work_w, int(gray.shape[0] * s)), interpolation=cv2.INTER_AREA)
     H, W = g.shape
@@ -210,7 +210,7 @@ def auto_region(gray, work_w=900, q_min=0.25):
                 ys = [b[1] for b in bx] + [b[3] for b in bx]
                 good.append((q, k, c0, min(ys), c1, max(ys)))
     if not good: return None
-    # 一番よい列の窓(k)に近い列だけ使う(字の大きさがそろった列のまとまり)
+    # Keep columns near the best window size
     kbest = max(good)[1]
     sel = [g_ for g_ in good if g_[1] == kbest]
     x0 = min(g_[2] for g_ in sel); x1 = max(g_[4] for g_ in sel); y0 = min(g_[3] for g_ in sel); y1 = max(g_[5] for g_ in sel)

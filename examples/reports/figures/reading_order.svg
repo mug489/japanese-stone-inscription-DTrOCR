@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="413" viewBox="0 0 960 413" role="img" aria-labelledby="title desc">
-<title id="title">Reading order • 読み順の補正</title><desc id="desc">Illustration. Read the upper and lower parts of the right column together before reading the left column.</desc>
+<title id="title">Reading order</title><desc id="desc">Illustration. Read the upper and lower parts of the right column together before reading the left column.</desc>
 <rect width="960" height="413" fill="#ffffff"/>
 <g font-family="Arial, Helvetica, Hiragino Sans, Noto Sans CJK JP, sans-serif">
 <rect x="24" y="16" width="448" height="381" rx="16" fill="#fdf6f1" stroke="none" stroke-width="2"/>
-<text x="46" y="52" text-anchor="start" fill="#9d451b" font-size="23" font-weight="700">Before  /  補正前</text>
-<text x="46" y="80" text-anchor="start" fill="#172e41" font-size="17" font-weight="400">Rightmost first  ·  右端から順に読む</text>
+<text x="46" y="52" text-anchor="start" fill="#9d451b" font-size="23" font-weight="700">Before</text>
+<text x="46" y="80" text-anchor="start" fill="#172e41" font-size="17" font-weight="400">Rightmost first</text>
 <rect x="280" y="206" width="64" height="97" rx="5" fill="white" stroke="#9d451b" stroke-width="2"/>
 <text x="312" y="242" text-anchor="middle" fill="#172e41" font-size="31" font-weight="700">若</text>
 <text x="312" y="291" text-anchor="middle" fill="#172e41" font-size="31" font-weight="700">松</text>
@@ -23,10 +23,10 @@
 <circle cx="234" cy="117" r="15" fill="#9d451b"/>
 <text x="234" y="123" text-anchor="middle" fill="white" font-size="17" font-weight="700">3</text>
 <text x="248" y="345" text-anchor="middle" fill="#172e41" font-size="26" font-weight="700">若松会津記念石碑</text>
-<text x="248" y="379" text-anchor="middle" fill="#9d451b" font-size="18" font-weight="700">6 / 8  in order  ·  6文字一致</text>
+<text x="248" y="379" text-anchor="middle" fill="#9d451b" font-size="18" font-weight="700">6 / 8  in order</text>
 <rect x="488" y="16" width="448" height="381" rx="16" fill="#eef8f6" stroke="none" stroke-width="2"/>
-<text x="510" y="52" text-anchor="start" fill="#086c68" font-size="23" font-weight="700">After  /  補正後</text>
-<text x="510" y="80" text-anchor="start" fill="#172e41" font-size="17" font-weight="400">Group by column  ·  同じ列を上から読む</text>
+<text x="510" y="52" text-anchor="start" fill="#086c68" font-size="23" font-weight="700">After</text>
+<text x="510" y="80" text-anchor="start" fill="#172e41" font-size="17" font-weight="400">Group by column</text>
 <rect x="744" y="206" width="64" height="97" rx="5" fill="white" stroke="#086c68" stroke-width="2"/>
 <text x="776" y="242" text-anchor="middle" fill="#172e41" font-size="31" font-weight="700">若</text>
 <text x="776" y="291" text-anchor="middle" fill="#172e41" font-size="31" font-weight="700">松</text>
@@ -45,5 +45,5 @@
 <circle cx="698" cy="117" r="15" fill="#086c68"/>
 <text x="698" y="123" text-anchor="middle" fill="white" font-size="17" font-weight="700">3</text>
 <text x="712" y="345" text-anchor="middle" fill="#172e41" font-size="26" font-weight="700">会津若松記念石碑</text>
-<text x="712" y="379" text-anchor="middle" fill="#086c68" font-size="18" font-weight="700">8 / 8  in order  ·  8文字一致</text>
+<text x="712" y="379" text-anchor="middle" fill="#086c68" font-size="18" font-weight="700">8 / 8  in order</text>
 </g></svg>

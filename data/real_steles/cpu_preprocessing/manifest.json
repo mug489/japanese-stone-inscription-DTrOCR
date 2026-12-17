@@ -1,0 +1,47 @@
+[
+  {
+    "source": "0225687C-F6B2-4ECB-89A7-28482C1817BB.jpeg",
+    "crop": [
+      0,
+      0,
+      1500,
+      2000
+    ],
+    "columns": 0,
+    "boxes": 0,
+    "clahe_shape": [
+      1600,
+      1200
+    ]
+  },
+  {
+    "source": "047F5072-C85A-490F-9AD5-B75D03EA2383.jpeg",
+    "crop": [
+      0,
+      0,
+      1500,
+      2000
+    ],
+    "columns": 0,
+    "boxes": 0,
+    "clahe_shape": [
+      1600,
+      1200
+    ]
+  },
+  {
+    "source": "05346232-3D0D-4CF8-B331-788BB2AEE242.jpeg",
+    "crop": [
+      0,
+      0,
+      1500,
+      2000
+    ],
+    "columns": 2,
+    "boxes": 8,
+    "clahe_shape": [
+      1600,
+      1200
+    ]
+  }
+]

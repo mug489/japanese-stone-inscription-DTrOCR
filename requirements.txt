@@ -1,4 +1,18 @@
+# Image processing and file formats
 numpy
 opencv-python
+Pillow
+pandas
+openpyxl
+fonttools
+
+# Training and evaluation, including Mac runs
+scikit-learn
+torch>=2.3,<3
+transformers>=4.40,<5
+sentencepiece
+protobuf
+
+# Plots and notebooks
 matplotlib
 jupyter

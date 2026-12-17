@@ -1,19 +1,64 @@
+# Local files excluded from version control
+# Adapted from DTrOCR for the tools used in this project
+
+# Python
 __pycache__/
 *.py[cod]
+*$py.class
+build/
+dist/
+*.egg-info/
+
+# Testing and type checking
+.pytest_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Virtual environments and credentials
 .venv/
+venv/
+env/
 .env
 .env.*
 !.env.example
-.ipynb_checkpoints/
+
+# Editor and OS files
+.idea/
+.vscode/
 .DS_Store
+Thumbs.db
+
+# Model checkpoints
 *.pt
 *.pth
+*.ckpt
 *.safetensors
+models/
+checkpoints/
+model_*/
+
+# Generated and separately distributed datasets
 *.npz
 *.npy
-*.zip
+!data/synthetic/demo/*.npz
+*.tar
+*.tar.gz
+kkanji/
+kaggle_kuzushiji/
 data/raw/
 data/private/
 data/generated/
-checkpoints/
+cache/
+
+# Run outputs
+*.zip
+*.log
 outputs/
+results/
+results_*/
+final_results/
