@@ -20,7 +20,7 @@ The exports omit embedded module cells. Scripts 02–11 still reference source s
 
 ## How the later experiments connect
 
-Scripts 07–09 use both `syn_train_v9` and `syn_train_v10`, each with a `.npz` image array and a `.json` metadata file. Script 06 produces the v10 pair. The v9 preparation and training notebooks, both data pairs and the trained checkpoints are absent from this repository. The original runs also use [stone images, fonts and Kuzushiji data](../../data/README.md).
+Scripts 07–09 use both `syn_train_v9` and `syn_train_v10`, each with a `.npz` image array and a `.json` metadata file. Script 06 produces the v10 pair. The [v9 notebooks](../../notebooks/README.md) cover preparation and training. Both full data pairs and the trained checkpoints are excluded. The original runs also use [stone images, fonts and Kuzushiji data](../../data/README.md).
 
 | Goal | Scripts and additional inputs |
 |---|---|
@@ -28,6 +28,6 @@ Scripts 07–09 use both `syn_train_v9` and `syn_train_v10`, each with a `.npz` 
 | Compare decoders | 08 and 09 start separate training runs without the v9 OCR checkpoint. See the [synthetic scores](../../examples/reports/decoder_compare_table.csv). |
 | Score real photos | 10 uses the GPT-2 v10 checkpoint from 07 for the reported run. Check for `gen_ver=4` because older comments mention v9. For Qwen, 11 uses `model_strip_qwen_trial.pt` from 08. Both need photographs and a CSV or Excel sheet with `photo` and `truth` for scoring. |
 
-The [Qwen group-filtering and reading-order results](../../examples/reports/real_photos_qwen_detection_variants.csv) come from a separate notebook. Its detector changes are outside script 11.
+The [Qwen group-filtering and reading-order results](../../examples/reports/real_photos_qwen_detection_variants.csv) come from a [separate notebook](../../notebooks/stele_real_eval_qwen_detect_kaggle_1212.ipynb) with [detect_plus.py](../../dtrocr/detect_plus.py). Script 11 covers the earlier comparison.
 
 [Core modules](../../dtrocr/README.md) · [Results](../../examples/reports/README.md)

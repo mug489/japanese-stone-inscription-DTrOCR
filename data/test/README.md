@@ -25,11 +25,11 @@ data/test/real_steles/
 
 Use the [manifest header](real_steles_manifest_template.csv), matching the columns required by the [Mac evaluation scripts](../../examples/mac_eval/README.md). Each image must correspond to exactly one manifest row. The empty template is not the original reference transcription and cannot reproduce the benchmark.
 
-Full-size photographs are not included in the supplied research ZIP. The original data documentation mentions a separate photograph archive, but its downloadable release could not be verified. Reference transcriptions and thumbnails exist in the research archive, but some entries contain copyrighted text; these are not published here pending review. Do not describe a partial release as the original 32-photo benchmark.
+The [public photo collection](../real_steles/README.md) includes only the original 60 preprocessed images. Its CSV provides 25 transcriptions and follows the Kaggle format. The Mac evaluator requires the exact 32-photo manifest with raw and preprocessed inputs.
 
 ## Synthetic inscription test columns
 
-The study evaluates synthetic regular, cursive, mixed, brush-script, shadowed and clean columns. Training and test material should be separated by stone texture, font and glyph source as described in the [method](../../docs/method.md). The original test arrays are not included in the supplied ZIP. The [reported scores](../../examples/reports/decoder_compare_table.csv) are not substitutes for test images and labels.
+The study evaluates synthetic regular, cursive, mixed, brush-script, shadowed and clean columns. Training and test material should be separated by stone texture, font and glyph source as described in the [method](../../docs/method.md). The [eight demonstration samples](../synthetic/README.md) are separate from the unpublished test arrays. The [reported scores](../../examples/reports/decoder_compare_table.csv) are not substitutes for test images and labels.
 
 ## Kuzushiji official test data
 
@@ -39,4 +39,4 @@ Attribution: "KMNIST Dataset" (created by CODH), adapted from "Kuzushiji Dataset
 
 ## Distribution
 
-Release only photographs and reference transcriptions whose redistribution is permitted. Keep the original unmodified test set privately for comparison. If only a permitted subset is published, identify the subset and do not compare its results directly against the original full test set. For large files use a GitHub Release or a separately documented data repository. No actual test image or transcription has been added in this change.
+Release only photographs and reference transcriptions whose redistribution is permitted. Keep the original unmodified test set privately for comparison. If only a permitted subset is published, identify the subset and do not compare its results directly against the original full test set. For large files use a GitHub Release or a separately documented data repository.

@@ -27,7 +27,7 @@ PYTHONPATH=dtrocr:examples/mac_eval python examples/mac_eval/evaluate.py \
 1. Run `evaluate.py` with the same photo and manifest paths, replacing `--check` with `--model checkpoints/model_strip_v10.pt --out outputs/multiscale`. Omit `--limit` for the full reference run.
 2. Run `evaluate_projection.py` with the same inputs and settings. Use `--out outputs/projection --reference outputs/multiscale/run_info.json` so it can verify the first run. Each run needs a fresh output directory.
 
-The photos, completed manifest and checkpoint are unpublished. See the [recorded results](../reports/real_photos_gpt2_six_detectors.csv) to compare all six detectors without rerunning OCR.
+The complete 32-photo inputs, manifest and checkpoint are unpublished. The [60-image source collection](../../data/real_steles/README.md) has a different layout and selection. See the [recorded results](../reports/real_photos_gpt2_six_detectors.csv) to compare all six detectors without rerunning OCR.
 
 ## File guide
 

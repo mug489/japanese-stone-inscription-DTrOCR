@@ -1,0 +1,80 @@
+{
+  "purpose": "Illustrations only",
+  "font": "NotoSerifCJK-Regular.ttc",
+  "labels": [
+    "石碑",
+    "石碑",
+    "石碑",
+    "石碑",
+    "山",
+    "記念碑",
+    "庚申供養",
+    "会津"
+  ],
+  "samples": [
+    {
+      "id": 1,
+      "label": "石碑",
+      "source": "88500254-404A-4288-9BF7-792AD1E4F833_1_105_c_clahe.jpg",
+      "style": "incised",
+      "shadow": false,
+      "seed": 8
+    },
+    {
+      "id": 2,
+      "label": "石碑",
+      "source": "88500254-404A-4288-9BF7-792AD1E4F833_1_105_c_clahe.jpg",
+      "style": "painted",
+      "shadow": false,
+      "seed": 8
+    },
+    {
+      "id": 3,
+      "label": "石碑",
+      "source": "88500254-404A-4288-9BF7-792AD1E4F833_1_105_c_clahe.jpg",
+      "style": "relief",
+      "shadow": false,
+      "seed": 8
+    },
+    {
+      "id": 4,
+      "label": "石碑",
+      "source": "88500254-404A-4288-9BF7-792AD1E4F833_1_105_c_clahe.jpg",
+      "style": "incised",
+      "shadow": true,
+      "seed": 8
+    },
+    {
+      "id": 5,
+      "label": "山",
+      "source": "05346232-3D0D-4CF8-B331-788BB2AEE242_clahe.jpg",
+      "style": "painted",
+      "shadow": false,
+      "seed": 5
+    },
+    {
+      "id": 6,
+      "label": "記念碑",
+      "source": "DD67BE82-95D5-4953-8973-9B30545FB549_1_105_c_clahe.jpg",
+      "style": "relief",
+      "shadow": false,
+      "seed": 3
+    },
+    {
+      "id": 7,
+      "label": "庚申供養",
+      "source": "88500254-404A-4288-9BF7-792AD1E4F833_1_105_c_clahe.jpg",
+      "style": "incised",
+      "shadow": false,
+      "seed": 8
+    },
+    {
+      "id": 8,
+      "label": "会津",
+      "source": "7AF8DDFF-0FFE-4349-9770-E354B9463DA7_clahe.jpg",
+      "style": "painted",
+      "shadow": true,
+      "seed": 9
+    }
+  ]
+}

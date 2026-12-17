@@ -57,7 +57,7 @@ Test inputs (data/test/), research outputs (examples/reports/) and software test
 
 | File | Contents |
 |---|---|
-| [`examples/README.md`](../examples/README.md) | Available examples, original Kaggle script links and unpublished notebook index. |
+| [`examples/README.md`](../examples/README.md) | Examples, Kaggle scripts and the notebook inventory. |
 | [`examples/Preprocessing.ipynb`](../examples/Preprocessing.ipynb) | CPU demonstration using a generated geometric placeholder; not OCR evaluation. |
 | [`examples/mac_eval/README.md`](../examples/mac_eval/README.md) | Supplementary Mac evaluation requirements, inputs and instructions. |
 | [`examples/mac_eval/detector.py`](../examples/mac_eval/detector.py) | Multi-scale baseline, stricter density filtering and added candidates, and log-intensity variant. |
@@ -122,14 +122,25 @@ Test inputs (data/test/), research outputs (examples/reports/) and software test
 | [`tests/README.md`](../tests/README.md) | CPU smoke-test instructions. |
 | [`tests/test_preprocessing.py`](../tests/test_preprocessing.py) | Tests grayscale output, contiguous runs, stroke-map shape and finite values; not OCR evaluation. |
 
+## Published photographs, examples and notebooks
+
+| File | Contents |
+|---|---|
+| [Photo index](../data/real_steles/index.md) | Direct links to the original 60 CLAHE photographs. |
+| [transcriptions.csv](../data/real_steles/transcriptions.csv) | One row per photograph, 25 with nonblank text. |
+| [Visual guide](../data/synthetic/README.md) | Source texture, masks, carving types, shadows, mixed scripts and OCR inputs. |
+| [Demo files](../data/synthetic/demo/) | Eight model strips in demo.npz, demo.json labels and intermediate PNGs. |
+| [synthetic_demo.py](../examples/synthetic_demo.py) | Generate labeled examples using a local Japanese font. |
+| [detect_plus.py](../dtrocr/detect_plus.py) | Column grouping and reading order. |
+| [Kaggle notebooks](../notebooks/README.md) | v9 synthesis, v9 training and Qwen detector evaluation. |
+
 ## Compatibility directories
 
 | File | Contents |
 |---|---|
 | [`src/README.md`](../src/README.md) | Redirect to dtrocr/. |
-| [`notebooks/README.md`](../notebooks/README.md) | Redirect to examples/. |
 | [`results/README.md`](../results/README.md) | Redirect to examples/reports/. |
 
 ## Availability and reproducibility
 
-Recorded CSV and JSON results can be read without training. Python exports may require original notebook setup and are not guaranteed standalone scripts. Original training notebooks, checkpoints, real photographs, reference transcriptions and synthetic test arrays remain unpublished. Dataset summaries and templates are not actual test inputs. Original experiment identifiers remain for traceability; execution dates are not used in the documentation.
+Recorded CSV and JSON results can be read without training. Python exports may require original notebook setup and are not guaranteed standalone scripts. The [availability notes](publication-notes.md) distinguish the 60-photo release and illustrative samples from the full training and benchmark data.

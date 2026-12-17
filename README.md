@@ -2,7 +2,7 @@
 
 An undergraduate research project adapting DTrOCR (Decoder-only Transformer for Optical Character Recognition) to historical Japanese stone inscriptions. The project investigates automatic image preprocessing, synthetic inscription data, vertical text detection, and comparison of Japanese GPT-2 and Qwen2.5 decoders.
 
-**Start here** · [Research overview](docs/overview.md) · [Try the CPU demo](#cpu-demo) · [View results](examples/reports/README.md) · [Find a file](docs/file-guide.md)
+**Start here** · [Research overview](docs/overview.md) · [See synthetic images](data/synthetic/README.md) · [Try the CPU demo](#cpu-demo) · [View results](examples/reports/README.md) · [Find a file](docs/file-guide.md)
 
 The CPU demo generates its own image and locates text candidates. Reading the text requires trained OCR weights, which are not included. You can inspect the recorded results without running the experiments.
 
@@ -19,6 +19,14 @@ flowchart LR
 ```
 
 The OCR system uses 64 × 256 image strips and 8 × 8 patches for the larger-input column-recognition models. The goal is automatic reading without manually specifying character regions.
+
+## How do we create labeled training images?
+
+We choose a text such as **石碑** before making the image. A real photograph supplies the stone texture. We render the chosen characters on that texture, extract the strokes and rotate the column into a horizontal image. This gives us an image and a known answer without manually transcribing the source stone.
+
+![石碑 from a font mask to a synthetic inscription, extracted strokes and the final OCR input](data/synthetic/pipeline.png)
+
+[Compare carving styles, shadows, column lengths and cursive writing](data/synthetic/README.md) · [Browse the 60 source photographs](data/real_steles/index.md) · [Open the reference CSV](data/real_steles/transcriptions.csv)
 
 ## What is being compared?
 
@@ -42,7 +50,8 @@ The original experiment identifiers (such as OCR v10 and detector v2) are differ
 | Directory | Description |
 |---|---|
 | [dtrocr/](dtrocr/README.md) | Research implementation: preprocessing, synthetic data, column detection and decoder model definitions |
-| [examples/](examples/README.md) | Executable examples and research notebook index |
+| [examples/](examples/README.md) | CPU preprocessing and synthetic image generation |
+| [notebooks/](notebooks/README.md) | Kaggle notebooks for v9 preparation, GPT-2 training and Qwen detector comparison |
 | [examples/reports/](examples/reports/README.md) | Experimental reports, CSV/JSON and figures |
 | [data/](data/README.md) | Dataset sources, preparation and availability |
 | [docs/](docs/README.md) | Research background, methods, experiment history and reproducibility |
@@ -113,4 +122,4 @@ This work follows Masato Fujitake's DTrOCR research and the Japanese OCR adaptat
 
 ## Availability
 
-Research in progress. Published code covers preprocessing, synthetic generation, column detection, model definitions, Mac evaluation and 11 original Python experiment exports. Original training notebooks, checkpoints, raw photographs, and ground-truth transcriptions are not yet published; full reproduction is not possible from the repository alone. The CPU candidate-count experiment is not a GPU OCR evaluation. Licensing and third-party redistribution terms must be reviewed before further release. See [publication notes](docs/publication-notes.md).
+The [60-photo collection](data/real_steles/README.md) contains 25 entered transcriptions and 35 blank entries. The historical results above used a separate [32-photo evaluation set](data/test/README.md). The [eight demonstration strips](data/synthetic/demo/) illustrate the input format. The full training arrays, benchmark inputs and trained checkpoints are not bundled. See [availability and model records](docs/publication-notes.md).

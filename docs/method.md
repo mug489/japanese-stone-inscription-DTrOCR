@@ -9,6 +9,8 @@ Blurring reduces fine stone texture. Black-hat and top-hat morphology enhance da
 ## 3. Synthetic data
 Stone textures, fonts and Kuzushiji-Kanji/K-49 glyphs are used to simulate incised, painted and raised text, weathering, photographic degradation and shadows. Training and test materials are separated by stone, font and cursive glyph source. Feature-based realism and stroke retention are used to select samples, but the synthetic-to-real domain gap remains.
 
+[Follow one inscription from a photo to a labeled OCR input](../data/synthetic/README.md), including same-text comparisons under different carving and lighting conditions.
+
 ## 4. Column detection
 Projection-based detection (detector ID v1) sums stroke pixels by horizontal position to locate columns. Multi-scale detection (detector ID v2) searches locally for vertical candidates at nine character sizes and two stroke polarities. Detector identifiers are separate from OCR training identifiers. Candidate selection uses column quality, character count, fill ratio, surrounding density and adjacent columns. Vertical text is read from right to left, top to bottom within each column. Real-photo OCR uses single-character or up-to-four-character units.
 

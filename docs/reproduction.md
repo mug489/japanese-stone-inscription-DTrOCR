@@ -19,7 +19,7 @@ The main experiments used Kaggle Notebooks with NVIDIA T4 GPU acceleration and P
 5. Evaluate synthetic columns and real photographs separately and compare with the [reported results](../examples/reports/README.md).
 6. If needed, run the [supplementary Mac evaluation](../examples/mac_eval/README.md) with trained weights.
 
-See the [11 Python exports of the original Kaggle experiments](../scripts/experiments/README.md). Original notebook input settings, trained checkpoints and raw datasets remain unpublished, so the repository alone cannot reproduce every experiment. This workflow documents the original process; it does not claim that the experiments were rerun after publication.
+See the [11 Python exports of the original Kaggle experiments](../scripts/experiments/README.md). The [three published notebooks](../notebooks/README.md) read the original 60 preprocessed photographs. Full training data, weights and the historical test manifest are still required to reproduce the reported experiments. This workflow documents the original process; it does not claim that the experiments were rerun after publication.
 
 ## Local CPU demonstration (supplementary)
 
