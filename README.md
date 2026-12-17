@@ -1,6 +1,6 @@
 # Reading Japanese stone inscriptions from photographs
 
-[日本語で処理を追う](docs/overview-ja.md) · [日本語で結果を読む](docs/overview-ja.md#結果をどう読むか) · [Method](#from-stone-to-text) · [Results](#experimental-results) · [CPU demo](#cpu-demo) · [File guide](docs/file-guide.md) · [References](#references)
+[日本語版](https://github.com/mug489/thesis) · [日本語で処理を追う](docs/overview-ja.md) · [日本語で結果を読む](docs/overview-ja.md#結果をどう読むか) · [Method](#from-stone-to-text) · [Results](#experimental-results) · [CPU demo](#cpu-demo) · [File guide](docs/file-guide.md) · [References](#references)
 
 **Can a computer find and read a vertical inscription without anyone marking the characters first?** This undergraduate thesis tests optical character recognition (OCR) on Japanese stone monuments. Shadows can hide a groove, and a crack can look like a stroke. The system has to decide both **where the writing is** and **what it says**.
 
@@ -40,7 +40,7 @@ Start with the word **石碑** (“stone monument”). Sample the surface of a r
 
 The first panel is the design. The third shows which strokes the software recovered from the textured image. The model sees the last panel. Rotating the column 90° to the left puts 石 first. Black space fills the unused width.
 
-[Compare carving styles, shadows and cursive writing](data/synthetic/README.md) · [Browse the original 60 photographs](data/real_steles/index.md) · [See the reference text](data/real_steles/transcriptions.csv)
+[Compare carving styles, shadows and cursive writing](data/synthetic/README.md) · [Browse all 67 photographs](data/real_steles/index.md) · [Reference text for the initial set](data/real_steles/transcriptions.csv) · [Seven additional transcriptions](data/real_steles/transcriptions_additional.csv)
 
 ## Experimental results
 
@@ -104,7 +104,7 @@ python scripts/preprocess_image.py input.jpg outputs/preprocessed.png
 
 The thesis is titled *Image Preprocessing and Evaluation for Historical Stone Inscription Recognition Using LLM-Based Decoder-Only OCR*.
 
-The [public collection](data/real_steles/README.md) has 60 preprocessed photos, 25 with reference text. The [32-photo evaluation](data/test/README.md) used a different selection and image resolutions. Its scores cannot be reproduced from the public collection alone.
+The [public collection](data/real_steles/README.md) contains **67 source photographs**, 32 with reference text and 35 without. The 60 preprocessed images are derived from the initial 60 photographs. The [32-photo evaluation](data/test/README.md) used six of those preprocessed images, seven additional photographs and 19 separate high-resolution photographs of the same monuments. Those 19 files remain unavailable, so the public collection alone cannot reproduce the reported scores.
 
 Training and the main OCR evaluations ran on Kaggle with NVIDIA T4 GPUs. The [Mac evaluation](examples/mac_eval/README.md) tested detectors with an existing GPT-2 model. Full OCR requires [trained weights and other inputs](docs/publication-notes.md) that are absent from this repository.
 

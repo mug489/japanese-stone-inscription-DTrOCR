@@ -1,6 +1,6 @@
 # Evaluation datasets
 
-This directory describes the datasets used to evaluate stone-inscription OCR. It does not yet contain the actual test photographs or reference transcriptions.
+This directory describes the datasets used to evaluate stone-inscription OCR. The [photo index](../real_steles/index.md) links to the public images and both transcription files.
 
 ## Real stone inscriptions
 
@@ -8,10 +8,12 @@ The original Mac evaluation manifest contains 32 vertical inscription photograph
 
 | Script | Photos | Reference characters |
 |---|---:|---:|
-| Regular | 24 | 3,475 |
-| Cursive | 2 | 691 |
+| Regular | 26 | 4,166 |
+| Cursive | 0 | 0 |
 | Mixed | 6 | 403 |
 | Total | 32 | 4,569 |
+
+The table uses the corrected labels for DBBA89C0 and 507C1C75. Both are regular script. The original manifest classified them as cursive. The correction moves 691 reference characters to the regular group and leaves the total unchanged. No model was rerun for this correction.
 
 The original manifest identifies 26 raw photographs and 6 preprocessed (CLAHE) inputs. Do not substitute arbitrary resized photos: the input type affects preprocessing. The reference transcription follows right-to-left column order, with top-to-bottom reading within each column. The original transcription may contain column separators and unreadable-character markers; preserve the evaluator's normalization procedure.
 
@@ -25,7 +27,13 @@ data/test/real_steles/
 
 Use the [manifest header](real_steles_manifest_template.csv), matching the columns required by the [Mac evaluation scripts](../../examples/mac_eval/README.md). Each image must correspond to exactly one manifest row. The empty template is not the original reference transcription and cannot reproduce the benchmark.
 
-The [public photo collection](../real_steles/README.md) includes only the original 60 preprocessed images. Its CSV provides 25 transcriptions and follows the Kaggle format. The Mac evaluator requires the exact 32-photo manifest with raw and preprocessed inputs.
+Of the [67 source photographs](../real_steles/README.md), 32 have reference text. The evaluation used these inputs for the corresponding inscriptions:
+
+- 19 separate high-resolution photographs of the same monuments as 19 of the initial 60. These alternate photographs are unavailable.
+- Six public CLAHE images from the initial set (DBBA89C0, 835622EF, 95E3298F, C06D3000, D79481BA and PXL_20260705_072339797).
+- Seven [additional photographs](../real_steles/original/) identified in the [additional CSV](../real_steles/transcriptions_additional.csv).
+
+The [public evaluation notebook](../../notebooks/README.md) reads only the initial 60 CLAHE files and scores the 25 nonblank references (3,627 normalized characters). It skips the seven additional photos. The Mac evaluator requires the exact 32-photo manifest.
 
 ## Synthetic inscription test columns
 

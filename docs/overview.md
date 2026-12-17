@@ -29,7 +29,7 @@ The [ordering rule](../dtrocr/detect_plus.py) groups fragments when their horizo
 
 ## Why generate images?
 
-Only 25 of the 60 public photos have an entered transcription. The [generator](../examples/synthetic_demo.py) starts with known text and renders it on stone texture. A single label can produce several examples with different lighting or carving styles.
+Of the [67 source photographs](../data/real_steles/index.md), 32 have transcriptions. The [generator](../examples/synthetic_demo.py) starts with known text and renders it on stone texture. A single label can produce several examples with different lighting or carving styles.
 
 ![Four renderings of the same two characters and their extracted strokes](../data/synthetic/styles.png)
 

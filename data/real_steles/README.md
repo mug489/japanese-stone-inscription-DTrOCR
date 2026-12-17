@@ -1,19 +1,29 @@
-# Original 60 stone photographs ／ 元の石碑写真60枚
+# Stone photographs
 
-[Photographs](batch_output/final/) · [Transcriptions (CSV)](transcriptions.csv) · [Photo index](index.md) · [How the photographs are used](../synthetic/README.md)
+[Photo index](index.md) · [Source photographs](original/) · [Preprocessed images](batch_output/final/) · [Evaluation inputs](../test/README.md)
 
-This collection contains 60 previously cropped, contrast-enhanced (CLAHE) photographs. The filenames match the original photo set. **25 photographs have a reference transcription and 35 have no usable text entry.** A missing transcription means the text has not been supplied. The image can still provide stone texture.
+The collection contains **67 source photographs**. There are 32 reference transcriptions. The other 35 photos can supply stone textures but are excluded from scoring.
 
-公開対象は当初の60枚です。正解表の写真名と実ファイルを照合しました。正解文は入力済みの内容を使用し、空欄をAIで補っていません。同じ石碑を別の角度から撮影した写真もあります。
+| Set | Source photos | With text | Without text | Transcriptions |
+|---|---:|---:|---:|---|
+| Initial | 60 | 25 | 35 | [transcriptions.csv](transcriptions.csv) |
+| Additional | 7 | 7 | 0 | [transcriptions_additional.csv](transcriptions_additional.csv) |
+| Total | 67 | 32 | 35 | |
+
+The initial 60 photos also have cropped, contrast-enhanced versions. Many source files were resized to 1,024 pixels on the long side. The seven additional photos show regular script and retain their capture resolution. The source files omit location and capture-time metadata.
+
+## Matching photos to text
+
+The initial CSV names the preprocessed files. Their source filenames omit `_clahe` and may have a different extension. The [index](index.md) pairs each source with its processed version where available. The additional CSV names source files directly.
 
 | CSV column | Meaning |
 |---|---|
-| `photo` | Exact filename under `batch_output/final/` |
+| `photo` | Filename under `batch_output/final/` (initial) or `original/` (additional) |
 | `script` | Recorded script category. A blank means unspecified. |
 | `truth` | Entered transcription. Read top to bottom within a column, from the right column to the left. ／ marks a column boundary and 〓 marks an unreadable character. |
 | `note` | 横書き marks horizontal writing where indicated in the source sheet. |
-| `status` | `provided` means nonblank text, which can be partial or uncertain. `missing` rows should be skipped when scoring. |
+| `status` | Initial CSV only. `provided` means nonblank text, which can be partial or uncertain. `missing` rows should be skipped when scoring. |
 
-The CSV preserves the text as entered apart from surrounding whitespace. Private hyperlinks, working notes and preliminary AI readings are excluded. Do not apply cropping or CLAHE a second time. Keep photographs of the same monument together when creating new training and test splits.
+The CSV preserves the text as entered apart from surrounding whitespace. Private hyperlinks, working notes and preliminary AI readings are excluded. Skip blank references. Do not repeat cropping or CLAHE on the processed files. Keep photographs of the same monument together when creating new training and test splits.
 
-The [32-photo benchmark](../test/README.md) used a different selection and resolution. Its 4,569 reference characters and published scores do not describe this folder.
+The [32-photo evaluation](../test/README.md) used six public CLAHE images, the seven additional photographs and 19 alternate high-resolution photos that are unavailable. The public notebook scores only the 25 labeled CLAHE images.

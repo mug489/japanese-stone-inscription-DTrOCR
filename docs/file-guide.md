@@ -129,8 +129,9 @@ Test inputs (data/test/), research outputs (examples/reports/) and software test
 
 | File | Contents |
 |---|---|
-| [Photo index](../data/real_steles/index.md) | Direct links to the original 60 CLAHE photographs. |
-| [transcriptions.csv](../data/real_steles/transcriptions.csv) | One row per photograph, 25 with nonblank text. |
+| [Photo index](../data/real_steles/index.md) | 67 source photos paired with 60 CLAHE images. |
+| [transcriptions.csv](../data/real_steles/transcriptions.csv) | 60 rows, 25 with nonblank text. |
+| [Additional transcriptions](../data/real_steles/transcriptions_additional.csv) | Seven labeled source photographs. |
 | [Visual guide](../data/synthetic/README.md) | Source texture, masks, carving types, shadows, mixed scripts and OCR inputs. |
 | [Demo files](../data/synthetic/demo/) | Eight model strips in demo.npz, demo.json labels and intermediate PNGs. |
 | [synthetic_demo.py](../examples/synthetic_demo.py) | Generate labeled examples using a local Japanese font. |

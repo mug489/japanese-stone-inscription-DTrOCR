@@ -4,8 +4,8 @@
 |---|---|---|
 | Kuzushiji-Kanji / K-49 | Cursive character training and evaluation | Obtain separately from CODH |
 | Synthetic inscription columns | Synthetic OCR training and evaluation | [Eight illustrated samples with labels and arrays](synthetic/README.md). Full training arrays unavailable. |
-| Real monument photographs | Real-world evaluation and stone textures | [60 preprocessed photographs](real_steles/index.md) |
-| Ground truth | Real inscription evaluation | [60-row CSV](real_steles/transcriptions.csv) with 25 nonblank references |
+| Real monument photographs | Real-world evaluation and stone textures | [67 source photographs](real_steles/index.md) and 60 preprocessed versions |
+| Ground truth | Real inscription evaluation | 32 transcriptions across the [initial 60 photos](real_steles/transcriptions.csv) (25 labeled) and the [seven additional photos](real_steles/transcriptions_additional.csv) (all labeled) |
 
 Training and test materials are separated by stone photograph, font and cursive glyph source. Check that different photographs of the same monument do not leak across splits. Real-photo references use human transcription and attributed published transcriptions, not AI-generated readings.
 
