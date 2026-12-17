@@ -2,7 +2,7 @@
 
 An undergraduate research project adapting DTrOCR (Decoder-only Transformer for Optical Character Recognition) to historical Japanese stone inscriptions. The project investigates automatic image preprocessing, synthetic inscription data, vertical text detection, and comparison of Japanese GPT-2 and Qwen2.5 decoders.
 
-**Start here** · [Research overview](docs/overview.md) · [See synthetic images](data/synthetic/README.md) · [Try the CPU demo](#cpu-demo) · [View results](examples/reports/README.md) · [Find a file](docs/file-guide.md)
+**Start here** · [Research overview](docs/overview.md) · [See synthetic images](data/synthetic/README.md) · [Try the CPU demo](#cpu-demo) · [View results](examples/reports/README.md) · [References](#references) · [Find a file](docs/file-guide.md)
 
 The CPU demo generates its own image and locates text candidates. Reading the text requires trained OCR weights, which are not included. You can inspect the recorded results without running the experiments.
 
@@ -22,11 +22,13 @@ The OCR system uses 64 × 256 image strips and 8 × 8 patches for the larger-inp
 
 ## How do we create labeled training images?
 
-We choose a text such as **石碑** before making the image. A real photograph supplies the stone texture. We render the chosen characters on that texture, extract the strokes and rotate the column into a horizontal image. This gives us an image and a known answer without manually transcribing the source stone.
+We choose a text such as **石碑** before making the image. A real photograph supplies the stone texture. We render the chosen characters on that texture, extract the strokes and rotate the column into a horizontal image. This gives us an image and a known answer without manually transcribing the source stone. See [references 8 and 9](#references) for earlier work on synthetic text.
 
 ![石碑 from a font mask to a synthetic inscription, extracted strokes and the final OCR input](data/synthetic/pipeline.png)
 
 [Compare carving styles, shadows, column lengths and cursive writing](data/synthetic/README.md) · [Browse the 60 source photographs](data/real_steles/index.md) · [Open the reference CSV](data/real_steles/transcriptions.csv)
+
+To follow the example in [synthetic_demo.py](examples/synthetic_demo.py), look for three functions in [synth.py](dtrocr/synth.py). `make_synthetic_column_items` renders the letters, `stroke_map_rect` extracts the strokes and `to_strip` rotates the column 90° counterclockwise so that the first character appears on the left.
 
 ## What is being compared?
 
@@ -112,13 +114,27 @@ In an additional evaluation using the same Qwen2.5 model, filtering small column
 
 ## Acknowledgments
 
-This work follows Masato Fujitake's DTrOCR research and the Japanese OCR adaptation by D. Kim, N. Bogach and E. Pyshkin. See the [reference research repository](https://github.com/s1310036/LLM-for-Japanese-Text-OCR-Automating-Kuzushiji-Recognition-Using-Decoder-only-OCR-Architecture). The adaptation acknowledges [Arvind Rajan's DTrOCR implementation](https://github.com/arvindrajan92/DTrOCR). We use PyTorch, OpenCV and Hugging Face Transformers, including [rinna Japanese GPT-2 small](https://huggingface.co/rinna/japanese-gpt2-small), [Qwen2.5-0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B) and [CODH Kuzushiji datasets](https://github.com/rois-codh/kmnist).
+This project builds on Masato Fujitake’s DTrOCR and its application to Japanese cursive writing by Damir Kim, Natalia Bogach and Evgeny Pyshkin. The Japanese OCR project credits [Arvind Rajan’s DTrOCR implementation](https://github.com/arvindrajan92/DTrOCR).
+
+- [Authors’ repository linked in the paper](https://github.com/KimDamir/LLM-for-Japanese-Text-OCR-Automating-Kuzushiji-Recognition-Using-Decoder-only-OCR-Architecture) · [ETLTC branch consulted for this project](https://github.com/s1310036/LLM-for-Japanese-Text-OCR-Automating-Kuzushiji-Recognition-Using-Decoder-only-OCR-Architecture/tree/ETLTC)
+- [rinna Japanese GPT-2 small](https://huggingface.co/rinna/japanese-gpt2-small) · [Qwen2.5-0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B) · [CODH Kuzushiji datasets](https://github.com/rois-codh/kmnist)
 
 ## References
 
-- Fujitake, M. DTrOCR: Decoder-only Transformer for Optical Character Recognition. WACV 2024.
-- Kim, D., Bogach, N., Pyshkin, E. LLM for Japanese Text OCR: Automating Kuzushiji Recognition Using Decoder-Only OCR Architecture. Engineering Proceedings 143(1), 36, 2026.
-- Clanuwat et al. Deep Learning for Classical Japanese Literature. arXiv:1812.01718, 2018.
+Numbers follow the thesis introduction. For the OCR architecture, start with [Fujitake (3)](https://openaccess.thecvf.com/content/WACV2024/papers/Fujitake_DTrOCR_Decoder-Only_Transformer_for_Optical_Character_Recognition_WACV_2024_paper.pdf) and [Kim et al. (4)](https://doi.org/10.3390/engproc2026143036).
+
+| No. | Paper | Connection to this study |
+|---|---|---|
+| 1 | T. Clanuwat, A. Lamb and A. Kitamoto. [KuroNet: Pre-Modern Japanese Kuzushiji Character Recognition with Deep Learning](https://arxiv.org/abs/1910.09433). ICDAR, 2019, pp. 607–614. | Locating and recognizing cursive characters on a page. |
+| 2 | T. Clanuwat et al. [Deep Learning for Classical Japanese Literature](https://arxiv.org/abs/1812.01718). 2018. | Source of the [Kuzushiji datasets](data/kuzushiji/README.md) used for training and evaluation. |
+| 3 | M. Fujitake. [DTrOCR: Decoder-Only Transformer for Optical Character Recognition](https://openaccess.thecvf.com/content/WACV2024/papers/Fujitake_DTrOCR_Decoder-Only_Transformer_for_Optical_Character_Recognition_WACV_2024_paper.pdf). WACV, 2024, pp. 8025–8035. | The [OCR model](dtrocr/model.py) feeds image patches to a decoder that generates text. |
+| 4 | D. Kim, N. Bogach and E. Pyshkin. [LLM for Japanese Text OCR: Automating Kuzushiji Recognition Using Decoder-Only OCR Architecture](https://doi.org/10.3390/engproc2026143036). *Engineering Proceedings* 143(1), 36, 2026. | Japanese GPT-2 adaptation of DTrOCR for kuzushiji. This study applies the approach to carved text. |
+| 5 | A. Jain and J. Ahn. [InscriberNet: A Novel Framework for Chinese Character Recognition in Stone Inscriptions using CNNs and Swin Transformer](https://doi.org/10.5194/isprs-archives-XLVIII-M-9-2025-629-2025). *ISPRS Archives* XLVIII-M-9-2025, pp. 629–636, 2025. | Related work on recognizing Chinese characters carved in stone. |
+| 6 | P. Jena et al. [Unveiling Text in Challenging Stone Inscriptions: A Character-Context-Aware Patching Strategy for Binarization](https://arxiv.org/abs/2601.03609). 2026. | Separating faint inscription strokes from an uneven stone surface. |
+| 7 | A. Sharma et al. [EpiSAM: Character Segmentation in Challenging Stone Inscriptions](https://arxiv.org/abs/2606.28859). 2026. | Character segmentation on weathered stone. Our [detector](dtrocr/realread.py) searches for vertical columns at multiple scales. |
+| 8 | M. Jaderberg et al. [Synthetic Data and Artificial Neural Networks for Natural Scene Text Recognition](https://arxiv.org/abs/1406.2227). 2014. | Rendering known text to generate labeled training examples. |
+| 9 | A. Gupta, A. Vedaldi and A. Zisserman. [Synthetic Data for Text Localisation in Natural Images](https://openaccess.thecvf.com/content_cvpr_2016/papers/Gupta_Synthetic_Data_for_CVPR_2016_paper.pdf). CVPR, 2016, pp. 2315–2324. | Combining text with photographic backgrounds. Our [examples](data/synthetic/README.md) use textures sampled from real stones. |
+| 10 | Qwen Team. [Qwen2.5 Technical Report](https://arxiv.org/abs/2412.15115). 2024. | Background on the Qwen2.5-0.5B decoder in the [comparison with GPT-2](examples/reports/decoder_compare_table.csv). |
 
 ## Availability
 
