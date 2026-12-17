@@ -1,6 +1,6 @@
-# Real-photo evaluation on Mac / Apple Silicon
+# Supplementary real-photo evaluation on Mac / Apple Silicon
 
-Original evaluation scripts compare six detectors using the GPT-2 v10 checkpoint; GPU01 evaluates the multi-scale baseline, CPU17 and CPU21, while GPU02 evaluates projection-based variants. No retraining is involved.
+The primary research environment was Kaggle GPU, not Mac. These supplementary evaluation scripts compare six detectors using the already trained GPT-2 checkpoint (800,000 synthetic columns); GPU01 compares the multi-scale baseline, stricter density filtering with added candidates (CPU17), and its log-intensity variant (CPU21), while GPU02 evaluates projection-based variants. No retraining is involved. See [main Kaggle workflow](../../docs/reproduction.md).
 
 Install requirements.txt in this directory. The scripts expect the original modules rawprep.py, synth.py, segment.py and realread.py in their import path. From the repository root:
 

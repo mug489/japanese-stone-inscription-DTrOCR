@@ -1,6 +1,6 @@
 # Research experiment scripts
 
-Python exports of the original Kaggle notebooks, numbered by experimental stage. Shell commands are commented out and embedded module cells are omitted in these exports. They are primarily source records, not guaranteed standalone CLI scripts. The original notebook is the preferred execution format. Setup and input datasets/checkpoints are required.
+Python exports of the original Kaggle notebooks, the primary research environment, numbered by experimental stage. Model training and the main OCR evaluations were performed mainly with Kaggle NVIDIA T4 GPU acceleration; synthetic data preparation and preliminary image processing used CPU. Shell commands are commented out and embedded module cells are omitted in these exports. They are primarily source records, not guaranteed standalone CLI scripts. The original notebook is the preferred execution format. Setup and input datasets/checkpoints are required. See [Kaggle workflow](../../docs/reproduction.md).
 
 | Script | Experiment |
 |---|---|

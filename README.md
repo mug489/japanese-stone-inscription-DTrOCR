@@ -47,7 +47,19 @@ The original experiment identifiers (such as OCR v10 and detector v2) are differ
 | [scripts/](scripts/preprocess_image.py) | Preprocessing example and original experiment scripts |
 | [tests/](tests/README.md) | CPU smoke tests |
 
-## Getting started
+## Experimental environment
+
+**Kaggle Notebooks with NVIDIA T4 GPU acceleration were the primary research environment.** Model training, continued training, decoder comparisons and the main OCR evaluations were conducted mainly on Kaggle GPUs. CPU processing was used for synthetic data generation, image preprocessing and preliminary detector experiments. Mac / Apple Silicon evaluation was supplementary, using an already trained GPT-2 model rather than training it again.
+
+| Environment | Purpose |
+|---|---|
+| Kaggle GPU (NVIDIA T4) | Main OCR training and evaluation |
+| CPU | Synthetic image generation, preprocessing and preliminary detector validation |
+| Mac (Apple Silicon) | Supplementary real-photo detector comparison using a trained checkpoint |
+
+See [Kaggle experiment workflow](docs/reproduction.md) and [original experiment code](scripts/experiments/README.md).
+
+## Getting started — local CPU demonstration
 
 ```bash
 git clone https://github.com/mug489/japanese-stone-inscription-DTrOCR.git
@@ -72,7 +84,7 @@ Selected synthetic columns, 16,000 training steps (character score = 1 − CER):
 
 On 32 real vertical inscription photographs (4,569 reference characters), the continued-training GPT-2 model using 800,000 synthetic columns achieved LCS recall/precision of 18.1%/28.9%, while Qwen2.5 achieved 20.3%/13.8% (multi-scale detection, single-character units, all predictions). The synthetic score and real-photo recall are different metrics.
 
-In an additional evaluation using the same Qwen2.5 model, filtering small column groups and correcting reading order increased the LCS match count from 928 to 1,026 (recall 20.31% → 22.46%, precision 13.82% → 23.91%). A separate Mac evaluation with the continued-training GPT-2 model found that the original multi-scale detector (831 matched characters) outperformed the stricter-filter detector with added candidates (801) and its log-intensity variant (746) on real photographs. The Mac and Kaggle results do not isolate the effect of the decoder. See [reports](examples/reports/README.md) for experiment settings, the model development history, and CPU-only detector tests.
+In an additional evaluation using the same Qwen2.5 model, filtering small column groups and correcting reading order increased the LCS match count from 928 to 1,026 (recall 20.31% → 22.46%, precision 13.82% → 23.91%). A supplementary Mac evaluation with the continued-training GPT-2 model found that the original multi-scale detector (831 matched characters) outperformed the stricter-filter detector with added candidates (801) and its log-intensity variant (746) on real photographs. The Mac and Kaggle results do not isolate the effect of the decoder. See [reports](examples/reports/README.md) for experiment settings, the model development history, and CPU-only detector tests.
 
 ## Acknowledgments
 

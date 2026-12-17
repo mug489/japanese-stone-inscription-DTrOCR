@@ -2,6 +2,8 @@
 
 このページは研究リポジトリに掲載されている各ファイルの案内です。ファイル名をクリックすると実物を確認できます。
 
+**主な実験環境はKaggle GPU（NVIDIA T4）です。** 学習・主要OCR評価はKaggle、合成データ生成・前処理・予備検証はCPU、Macでの実写真評価は補助実験として区別しています。[Kaggleでの実験の流れ](reproduction.md)
+
 ## 目的別に読む
 
 | 目的 | 最初に開くファイル |
@@ -58,7 +60,7 @@
 |---|---|
 | [`examples/README.md`](../examples/README.md) | 公開済み実行例、学習・評価スクリプトへのリンク、未公開の元ノートブック一覧。 |
 | [`examples/Preprocessing.ipynb`](../examples/Preprocessing.ipynb) | 生成した幾何学模様を使って切り出し・CLAHE・投影法による検出を試すCPU用ノートブック。OCR精度を評価するものではない。 |
-| [`examples/mac_eval/README.md`](../examples/mac_eval/README.md) | Macでの実写真評価に必要な依存関係、入力、実行方法と制約。 |
+| [`examples/mac_eval/README.md`](../examples/mac_eval/README.md) | 補助実験であるMacでの実写真評価に必要な依存関係、入力、実行方法と制約。 |
 | [`examples/mac_eval/detector.py`](../examples/mac_eval/detector.py) | 元のマルチスケール法、周辺密度フィルタと候補追加、その対数刻線版を比較する検出処理。 |
 | [`examples/mac_eval/projection_detector.py`](../examples/mac_eval/projection_detector.py) | 投影法、対数刻線、列内の空白分割による検出方式。 |
 | [`examples/mac_eval/ocr.py`](../examples/mac_eval/ocr.py) | GPT-2の学習済み重みを読み込み、画像から文字列を生成する推論処理。 |
@@ -96,7 +98,7 @@
 | [`data/test/real_steles_input_types.csv`](../data/test/real_steles_input_types.csv) | 元写真とCLAHE済み画像の内訳・正解文字数。 |
 | [`data/test/real_steles_manifest_template.csv`](../data/test/real_steles_manifest_template.csv) | 写真名・文字種・正解文・画像パスなどの列名だけを含むCSVひな形。正解文の実データではない。 |
 
-## scripts/：研究で使用した実験コード
+## scripts/：主にKaggleで使用した実験コード
 
 | ファイル | 内容・役割 |
 |---|---|
