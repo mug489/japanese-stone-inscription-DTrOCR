@@ -1,31 +1,31 @@
-# Reproduction guide / 実験再現手順
+# Reproduction guide
 
-## 主な実験環境：Kaggle GPU
+## Primary environment: Kaggle GPU
 
-本研究の中心はKaggle NotebooksでのGPU実験（NVIDIA T4）。Python、PyTorch、Hugging Face Transformers、OpenCV、NumPy等を使用した。依存ライブラリの厳密なバージョンは現時点で固定していない。
+The main experiments used Kaggle Notebooks with NVIDIA T4 GPU acceleration and Python, PyTorch, Hugging Face Transformers, OpenCV and NumPy. Exact dependency versions are not yet pinned.
 
-| 環境 | 用途 |
+| Environment | Purpose |
 |---|---|
-| Kaggle GPU | GPT-2の学習・継続学習、Qwen2.5との比較、主要な合成画像・実石碑のOCR評価 |
-| CPU | 合成学習データの生成、画像前処理、列検出の予備検証 |
-| Mac / Apple Silicon | 学習済みGPT-2を用いた実石碑の列検出方式の追加比較。再学習なし |
+| Kaggle GPU | GPT-2 training and continued training, Qwen2.5 comparison, main synthetic and real-photo OCR evaluations |
+| CPU | Synthetic training-data generation, preprocessing and preliminary detector validation |
+| Mac / Apple Silicon | Supplementary real-photo detector comparison using a trained GPT-2 checkpoint, without retraining |
 
-## Kaggleでの実験の流れ
+## Kaggle experiment workflow
 
-1. KaggleでNotebookを作成し、学習・OCR評価の場合はSettingsでGPUアクセラレータを選ぶ。
-2. [データの準備](../data/README.md) を確認し、必要な学習・テストデータ、フォント、コード、チェックポイントをNotebookの入力に追加する。
-3. CPUによる前処理・合成列の生成を行う。80万合成列の学習データは40万本×2の構成。
-4. Kaggle GPUで学習・継続学習を実行する。Qwen2.5とGPT-2の比較は16,000ステップ、バッチ64、デコーダ学習率5e-5（GPT-2は1e-4も試験）。
-5. 合成テストと実写真を別々に評価し、[実験結果](../examples/reports/README.md) と照合する。
-6. 必要に応じて、学習済み重みを用いた[Macでの補助評価](../examples/mac_eval/README.md)を実施する。
+1. Create a Kaggle notebook and select a GPU accelerator in Settings for training and OCR evaluation.
+2. Consult [data preparation](../data/README.md) and attach the required training and test datasets, permitted fonts, code and checkpoints.
+3. Perform CPU preprocessing and synthetic column generation. The 800,000-column training dataset consists of two 400,000-column parts.
+4. Train or continue training on Kaggle GPU. The Qwen2.5/GPT-2 comparison uses 16,000 steps, batch size 64 and decoder learning rate 5e-5; GPT-2 is also tested at 1e-4.
+5. Evaluate synthetic columns and real photographs separately and compare with the [reported results](../examples/reports/README.md).
+6. If needed, run the [supplementary Mac evaluation](../examples/mac_eval/README.md) with trained weights.
 
-[元のKaggle実験から書き出した11本のPythonコード](../scripts/experiments/README.md)を参照。元Notebookの入力設定、学習済み重み、原データなどは未掲載のため、現時点ではGitHubだけで全実験を再現できない。上記は実験の流れを示すもので、公開後にKaggleで再実行したことを意味しない。
+See the [11 Python exports of the original Kaggle experiments](../scripts/experiments/README.md). Original notebook input settings, trained checkpoints and raw datasets remain unpublished, so the repository alone cannot reproduce every experiment. This workflow documents the original process; it does not claim that the experiments were rerun after publication.
 
-## ローカルCPUで前処理だけを試す（補助デモ）
+## Local CPU demonstration (supplementary)
 
 ```bash
 python -m pip install -r requirements-preprocessing.txt
 python scripts/preprocess_image.py input.jpg output.png
 ```
 
-これは切り出しとCLAHEの確認用で、学習やOCR評価ではない。
+This demonstrates cropping and CLAHE only, not training or OCR evaluation.

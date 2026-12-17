@@ -1,21 +1,21 @@
-# Method / 研究手法
+# Research method
 
-## 1. 石碑領域の切り出し
-HSVで緑（草木）と青（空）を除き、面積・中心からの距離・矩形充填率で候補を選択。元解像度から切り出し、グレースケール・CLAHEで明暗を調整する。検出失敗時は全体を使う。中間発表の60枚では15枚で有効、27枚は不要、13枚は検出失敗、5枚は文字を一部欠落。
+## 1. Monument cropping
+HSV thresholds exclude green vegetation and blue sky. Candidates are ranked by area, distance from the image center and rectangular fill ratio. The selected region is cropped from the original resolution, converted to grayscale and enhanced using CLAHE. The whole image is used when detection fails. In the 60-image interim evaluation, cropping was useful in 15 cases, unnecessary in 27, failed in 13, and omitted some text in 5.
 
-## 2. 刻線抽出
-ぼかしで石の細かい模様を弱め、ブラックハット（暗い溝）とトップハット（明るい線）を使う。影対応の列認識モデル（学習版v8）では対数輝度を導入し、影の影響を軽減した。合成400本で影ありのマスク相関が0.373から0.470へ改善。64×256入力の初期列認識モデル（学習版v7）の重みを固定した楷書評価は41%から48%。CLAHEを外した場合の独立した効果は未分離。
+## 2. Stroke extraction
+Blurring reduces fine stone texture. Black-hat and top-hat morphology enhance dark grooves and bright strokes, respectively. The shadow-aware model (training ID v8) introduced log-intensity processing to reduce shadow effects. On 400 synthetic columns, mask correlation under shadows increased from 0.373 to 0.470. Holding the earlier 64 × 256 model weights fixed, the regular-script score increased from 41% to 48%. The independent effect of removing CLAHE was not isolated.
 
-## 3. 合成データ
-石の質感、フォント、Kuzushiji-Kanji/K-49の字形を使い、彫り込み・塗り入り・浮き彫りや摩耗、撮影劣化、影を合成する。学習・テストで石・フォント・くずし字画像を分ける方針。特徴量による本物らしさと字の残存度で選別するが、合成と実写真の差は残る。
+## 3. Synthetic data
+Stone textures, fonts and Kuzushiji-Kanji/K-49 glyphs are used to simulate incised, painted and raised text, weathering, photographic degradation and shadows. Training and test materials are separated by stone, font and cursive glyph source. Feature-based realism and stroke retention are used to select samples, but the synthetic-to-real domain gap remains.
 
-## 4. 列検出
-投影法（検出版v1）は画像全体の刻線画素を横位置ごとに集計して列を探す。マルチスケール法（検出版v2）は文字の大きさ9通りと明暗2通りを仮定し、局所的に縦長の候補を探す。学習版v1・v2とは別の番号体系である。列の品質、文字数、充填率、周囲の密度、隣接列を使って候補を絞る。列を右から左、列内は上から下へ読む。実写真では1字または最大4字の単位で認識する。
+## 4. Column detection
+Projection-based detection (detector ID v1) sums stroke pixels by horizontal position to locate columns. Multi-scale detection (detector ID v2) searches locally for vertical candidates at nine character sizes and two stroke polarities. Detector identifiers are separate from OCR training identifiers. Candidate selection uses column quality, character count, fill ratio, surrounding density and adjacent columns. Vertical text is read from right to left, top to bottom within each column. Real-photo OCR uses single-character or up-to-four-character units.
 
-実写真での追加評価では、列内の文字充填率のしきい値を0.6から0.3に緩和し、孤立した小さな列群の除去と読み順補正を検証した。これはOCRモデルの再学習ではない。
+Additional real-photo evaluation relaxed the fill threshold from 0.6 to 0.3 and investigated isolated small-group removal and reading-order correction. These changes do not retrain the OCR model.
 
 ## 5. DTrOCR
-64×256の帯画像を8×8のパッチ（256個）に分け、学習する画像・位置埋め込みを言語モデルのトークン列に接続する。教師強制で学習し、推論時は逐次生成する。GPT-2 smallとQwen2.5-0.5Bを比較。80万本の合成列まで継続学習したGPT-2（学習版v10）と、16,000ステップの同条件比較用GPT-2は別の実験である。[モデル・検出方式の対応表](experiment-guide.md)を参照。
+A 64 × 256 strip is divided into 256 patches of 8 × 8 pixels. Trainable image and position embeddings are connected to the language-model token sequence. Training uses teacher forcing, and inference generates tokens autoregressively. The study compares Japanese GPT-2 small and Qwen2.5-0.5B. GPT-2 continued to the 800,000-column dataset (training ID v10) is distinct from the matched 16,000-step GPT-2 comparison model. See the [experiment guide](experiment-guide.md).
 
-## 6. 評価
-[評価指標](evaluation.md) と [実験結果](../examples/reports/README.md) を参照。
+## 6. Evaluation
+See [evaluation metrics](evaluation.md) and [experimental results](../examples/reports/README.md).

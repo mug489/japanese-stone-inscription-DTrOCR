@@ -1,11 +1,11 @@
-# Evaluation / 評価方法
+# Evaluation metrics
 
-- CER = (置換 + 削除 + 挿入) / 正解文字数。合成列は1 − CERを主指標とする。余分な出力により負値にもなり得る。
-- Exact match = 完全一致した列数 / 評価列数。
-- 実写真はLCS（最長共通部分列）を用い、再現率 = LCS長 / 正解文字数、適合率 = LCS長 / 出力文字数。位置の正確さや全文一致を保証しない。
-- 検出候補の字数を正解字数と比較したCPU試験は、位置の正解との照合やOCR評価ではない。
-- 確信度の高い出力だけを選ぶと適合率と再現率が変わる。文字モデルの確信度と実際の正解確率を同一視しない。
+- Character error rate (CER) = (substitutions + deletions + insertions) / reference characters. The main synthetic-column score is 1 − CER, which may be negative if insertions are excessive.
+- Exact match = exactly matched columns / evaluated columns.
+- Real photographs use the longest common subsequence (LCS): recall = LCS length / reference characters; precision = LCS length / predicted characters. These metrics do not establish correct spatial localization or full transcription.
+- CPU candidate-count tests compare estimated character counts with reference counts, not spatial annotations or OCR accuracy.
+- Filtering by confidence changes recall and precision. Model confidence must not be equated with the actual probability of correctness.
 
-合成画像の評価対象は学習から分けた石・フォント・くずし字画像で生成し、本物らしさで選別した列。実石碑の正解は本人の転記と公刊された翻刻を用い、生成AIの読みは正解にしない。
+Synthetic test columns are generated using held-out stone textures, fonts and cursive glyphs, then selected for realism. Real-photo references use human transcription and published transcriptions, not AI-generated readings.
 
-先行研究の96.4%はEOSを含むトークン精度であり、本研究の文字単位の指標とは直接比較できない。
+The prior study's 96.4% is token accuracy including EOS and is not directly comparable with this study's character-level metrics.

@@ -2,7 +2,7 @@
 
 An undergraduate research project adapting DTrOCR (Decoder-only Transformer for Optical Character Recognition) to historical Japanese stone inscriptions. The project investigates automatic image preprocessing, synthetic inscription data, vertical text detection, and comparison of Japanese GPT-2 and Qwen2.5 decoders.
 
-**日本語：** 歴史的石碑の刻字を写真から読み取るための卒業研究です。研究の詳しい説明は [日本語研究ガイド](docs/README.md) をご覧ください。
+For a detailed explanation of the research, see the [research documentation](docs/README.md).
 
 ## Overview
 
@@ -35,7 +35,7 @@ The original experiment identifiers (such as OCR v10 and detector v2) are differ
 
 ## Repository structure
 
-**[Complete file guide / 全ファイルの内容と役割](docs/file-guide.md)** — an index of the published files, including source code, experiment outputs and dataset documentation.
+**[Complete file guide](docs/file-guide.md)** — an index of the published files, including source code, experiment outputs and dataset documentation.
 
 | Directory | Description |
 |---|---|

@@ -1,56 +1,53 @@
-# Experiment guide / モデルと検出方式の対応表
+# Experiment guide: models and detection methods
 
-## まず区別するもの
+## Separate the components
+The system detects text regions, recognizes their contents, then assembles and evaluates text in reading order. OCR training identifiers and detector identifiers are independent; for example, training v2 and detector v2 refer to different methods.
 
-石碑OCRは、(1) 画像から文字の場所を探す列検出、(2) その画像を文字に変換する認識モデル、(3) 文字列を読む順に並べて評価する処理からなる。学習版と検出版は独立した番号であり、例えば「学習版v2」と「検出版v2」は別のもの。
-
-## 認識モデル / Recognition models
+## Recognition models
 
 | Description | Original identifier | Input / training change |
 |---|---|---|
-| 初期1字認識 | v1 | 初期実装 |
-| 教師強制・逐次生成 | v2 | 学習・推論の方式を修正 |
-| 刻線抽出導入 | v3 | 石碑向け画像前処理を追加 |
-| 1字40枚・ノイズ除去 | v4 | 学習例の増加と前処理改善 |
-| 延長学習案 | v5 | 計画のみ |
-| 小型列認識 | v6 | 32×128 |
-| 自動分割・1字認識 | Plan A | 文字を自動分割しv4で認識 |
-| 大型列認識 | v7 / Plan B | 64×256、8×8パッチ |
-| 影対応・20万列 | v8 | 対数刻線・影付き合成列 |
-| 石と字体拡張・40万列 | v9 | 材料とデータ数を拡張 |
-| GPT-2継続学習・80万列 | v10 | 64×256、80万合成列、過去モデルから継続学習 |
-| GPT-2同条件比較 | GPT-2 lr5e-5 / lr1e-4 | 新規画像入力部、16,000ステップ |
-| Qwen2.5-0.5B同条件比較 | Qwen2.5 lr5e-5 | 新規画像入力部、16,000ステップ |
+| Initial single-character OCR | v1 | Initial implementation |
+| Teacher forcing and autoregressive generation | v2 | Corrected training and inference |
+| Stroke extraction | v3 | Stone-specific preprocessing |
+| 40 images per character and noise removal | v4 | More training examples and improved preprocessing |
+| Extended training plan | v5 | Planned only |
+| Small-input column recognition | v6 | 32 × 128 |
+| Automatic splitting and single-character OCR | Plan A | Split characters and recognize with v4 |
+| Larger-input column recognition | v7 / Plan B | 64 × 256, 8 × 8 patches |
+| Shadow-aware 200k columns | v8 | Log-intensity strokes and shadowed data |
+| Expanded textures and fonts, 400k columns | v9 | Expanded materials and data |
+| Continued-training GPT-2, 800k columns | v10 | 64 × 256, continued training |
+| Matched-step GPT-2 comparison | GPT-2 lr5e-5 / lr1e-4 | New image-input stage, 16,000 steps |
+| Matched-step Qwen2.5-0.5B comparison | Qwen2.5 lr5e-5 | New image-input stage, 16,000 steps |
 
-「80万列」は合成データの規模であり、学習で見た延べサンプル数や実石碑数ではない。同条件比較は学習ステップを揃えたもので、学習時間・パラメータ数・語彙・事前学習は同一ではない。
+The 800k figure denotes synthetic dataset size, not total sample exposures or real monuments. Matched steps do not mean matched training time, parameter count, vocabulary or pretraining.
 
-## 列検出方式 / Text detection methods
+## Text detection methods
 
-| 説明 | 元の識別子 | 仕組み |
+| Description | Original identifier | Mechanism |
 |---|---|---|
-| 投影法 | 検出版v1 | 刻線の横方向の位置別集計から列候補を探す |
-| マルチスケール法 | 検出版v2 | 9種類の文字サイズ×2種類の線の明暗で局所的な列を探す |
-| 投影法とマルチスケール法の併用 | v1+v2 | 重ならない列候補を組み合わせる |
-| 周辺密度フィルタ強化＋候補追加 | CPU17 / GPU01-B | 周囲の線密度の比率を厳しくし、投影法・複数スケールの支持を使って候補を補う |
-| 上記＋対数刻線 | CPU21 / GPU01-C | 対数輝度を使う刻線処理を追加する |
-| 投影法＋対数刻線 | Projection + log | 投影法で対数輝度を使う |
-| 投影法＋空白分割 | Projection + gap split | 列中の長い空白で分ける |
-| マルチスケール法・充填率緩和 | v2・埋まり0.3 | 列内の文字の占める割合の下限を0.6から0.3にする |
-| 充填率緩和＋列群フィルタ | Qwen group-filter condition | 小さな孤立列群を除去 |
-| 上記＋読み順補正 | Qwen reading-order condition | 縦書きの読み順を補正 |
+| Projection | Detector v1 | Sum stroke pixels by horizontal position |
+| Multi-scale detection | Detector v2 | Search locally at nine sizes and two stroke polarities |
+| Projection and multi-scale combination | v1+v2 | Combine non-overlapping candidates |
+| Stricter surrounding-density filter and added candidates | CPU17 / GPU01-B | Stricter surrounding density ratio, supplemented by projection and multi-scale support |
+| Above plus log-intensity strokes | CPU21 / GPU01-C | Add log-intensity stroke extraction |
+| Projection plus log intensity | Projection + log | Apply log intensity in projection |
+| Projection plus gap splitting | Projection + gap split | Split long gaps inside columns |
+| Multi-scale with relaxed fill threshold | v2 fill 0.3 | Reduce the threshold from 0.6 to 0.3 |
+| Relaxed fill threshold and group filter | Qwen group-filter condition | Remove small isolated column groups |
+| Above plus reading-order correction | Qwen reading-order condition | Correct vertical reading order |
 
-CPU17・CPU21はCPUの製品名やCPU速度を示す番号ではなく、検出アルゴリズムの実験ID。Mac上の実装は[detector.py](../examples/mac_eval/detector.py)を参照。
+CPU17 and CPU21 are detector experiment identifiers, not CPU models or speed measurements. See [detector.py](../examples/mac_eval/detector.py).
 
-## 評価時の追加条件
+## Evaluation conditions
 
 | Label | Meaning |
 |---|---|
-| char / 1字ずつ | 列から切り出した1字単位で認識 |
-| chunk / かたまり | 最大4字単位で認識 |
-| all / 全部 | 確信度による出力の絞り込みなし |
-| high_conf / 確信度高 | 確信度の高い出力に絞る |
-| 20px以上 | 検出した文字領域の短辺が20ピクセル以上の条件 |
+| char / single character | Recognize one character at a time |
+| chunk | Recognize units of up to four characters |
+| all | No confidence filtering |
+| high_conf | Keep high-confidence predictions |
+| at least 20 px | Detected character region short side is at least 20 pixels |
 
-合成列の1−CERと実写真のLCS再現率・適合率は別指標。[評価指標](evaluation.md)を参照。
-
-元のファイル名・CSVのID・チェックポイント識別子は照合できるように保持する。上記の説明名は新たなモデルの学習を意味しない。
+Synthetic 1 − CER and real-photo LCS recall and precision are distinct metrics. See [evaluation](evaluation.md). Original code and checkpoint identifiers are retained for traceability; descriptive labels do not indicate newly trained models.

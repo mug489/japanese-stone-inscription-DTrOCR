@@ -1,28 +1,27 @@
-# Model development / 認識モデルの改良過程
+# Model development
 
-このページでは、番号ではなく「何を変更したか」を主な名称として使います。括弧内の識別子は元コードや結果CSVを照合するために残しています。
+Descriptive names identify each change. Original identifiers in parentheses are retained to match source code and result tables.
 
-| 認識モデル・実験 | 主な変更 | 報告結果 |
+| Model or experiment | Main change | Reported result |
 |---|---|---|
-| 初期の1字認識 (v1) | 初期実装 | 合成1字 0% |
-| 教師強制・逐次生成への修正 (v2) | 正解文字を使って学習し、推論時に順番に出力 | 合成1字 0%、くずし字漢字58.7% |
-| 刻線抽出の導入 (v3) | 石の模様から暗い溝・明るい線を抽出 | 合成1字 3.9% |
-| 文字ごとの学習例増加 (v4) | 字種を絞り1字40枚、ノイズ除去 | 合成1字 29.6% |
-| 延長学習・筆文字追加の計画 (v5) | 後続実験へ引き継ぎ | 未実行 |
-| 小型入力の列認識 (v6) | 32×128入力で複数文字を読む | 合成列 5〜8% |
-| 自動分割・1字認識 (Plan A) | 列を1字ずつ分けて1字モデルで読む | 合成列・楷書25% |
-| 大型入力の列認識 (v7 / Plan B) | 64×256入力・8×8パッチ | 合成列・楷書41% |
-| 影対応・20万列モデル (v8) | 対数刻線、影付きデータ、20万列 | 合成列・楷書66% |
-| 石・字体拡張・40万列モデル (v9) | 質感・フォントを追加 | 合成列・楷書77% |
-| 80万列まで継続学習したGPT-2 (v10) | 学習用合成列を80万本へ拡張 | 合成列・楷書81% |
-| Qwen2.5-0.5B比較モデル | 新規画像入力部＋事前学習済みQwen、16,000ステップ | 合成列・楷書92.8% |
+| Initial single-character recognition (v1) | Initial implementation | Synthetic single-character 0% |
+| Teacher forcing and autoregressive generation (v2) | Corrected training and inference procedure | Synthetic single-character 0%; Kuzushiji-Kanji 58.7% |
+| Stroke extraction (v3) | Enhanced dark grooves and bright strokes | Synthetic single-character 3.9% |
+| More examples per character (v4) | Restricted character set, 40 images per character, noise removal | Synthetic single-character 29.6% |
+| Extended training and brush script plan (v5) | Carried into later experiments | Not executed |
+| Small-input column recognition (v6) | 32 × 128 input for multiple characters | Synthetic columns 5–8% |
+| Automatic splitting and single-character OCR (Plan A) | Split columns and recognize characters individually | Regular synthetic columns 25% |
+| Larger-input column recognition (v7 / Plan B) | 64 × 256 input, 8 × 8 patches | Regular synthetic columns 41% |
+| Shadow-aware 200k-column model (v8) | Log-intensity strokes and shadowed data | Regular synthetic columns 66% |
+| Expanded textures and fonts, 400k columns (v9) | More stone textures and fonts | Regular synthetic columns 77% |
+| Continued-training GPT-2, 800k columns (v10) | Expanded synthetic training set | Regular synthetic columns 81% |
+| Qwen2.5-0.5B comparison | New image-input stage plus pretrained Qwen, 16,000 steps | Regular synthetic columns 92.8% |
 
-初期4モデルは1字評価、小型入力の列認識以降は列評価。全段階の結果が同一条件ではない。大型入力から80万列モデルまでは継続学習で、Qwenは別の実験系列。データ量と学習量などが同時に変わるため、データ量だけの効果とは断定できない。
+The first four models use single-character evaluation; later models use column evaluation. Conditions differ across stages. The larger-input through 800k-column stages are continued training; Qwen belongs to a separate experiment series. Data volume and training exposure change together, so the effect of data volume alone cannot be isolated.
 
-## 列検出の改良（認識モデルの改良とは別）
+## Detector development (separate from OCR training)
+Multi-scale detection replaced projection-only detection to improve local candidate search. Supplementary Mac experiments compared stricter surrounding-density filtering with added candidates (CPU17) and a log-intensity variant (CPU21). Neither outperformed the original multi-scale method on real-photo GPT-2 OCR.
 
-投影法からマルチスケール法へ変更し、局所的な列候補の探索を改善した。Mac実験では厳しい周辺密度フィルタと候補追加（CPU17）、さらに対数輝度を使う方式（CPU21）も比較したが、実写真のGPT-2 OCRでは元のマルチスケール法を上回らなかった。
+In a separate Qwen2.5 real-photo evaluation, fill-threshold relaxation, group filtering and reading-order correction increased the LCS match count from 928 to 1,026 without retraining.
 
-別のQwen2.5実写真評価では、文字充填率を緩和し、列のまとまりフィルタと読み順補正を組み合わせて、一致文字数が928字から1,026字に増加した。重みの再学習は行っていない。
-
-[実験識別子の対応表](experiment-guide.md) · [実験結果](../examples/reports/README.md)
+[Experiment identifiers](experiment-guide.md) · [Results](../examples/reports/README.md)
