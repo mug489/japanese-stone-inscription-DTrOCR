@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="434" viewBox="0 0 960 434" role="img" aria-labelledby="title desc">
+<title id="title">In-order character matches • 順序を保って一致した文字数</title><desc id="desc">Qwen2.5, 32 photographs. Each row adds one change. Only the reading order changes between the final two rows.</desc>
+<rect width="960" height="434" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="32" y="43" text-anchor="start" fill="#172e41" font-size="25" font-weight="700">In-order matches  /  順序を保って一致した文字数</text>
+<text x="32" y="74" text-anchor="start" fill="#465e70" font-size="17" font-weight="400">Qwen2.5    ·    32 photos  /  32枚    ·    4,569 reference characters  /  正解 4,569文字</text>
+<rect x="303.0" y="112" width="1" height="260" rx="0" fill="#d2dee6" stroke="none" stroke-width="2"/>
+<text x="303.0" y="103" text-anchor="middle" fill="#465e70" font-size="15" font-weight="400">0</text>
+<rect x="453.0" y="112" width="1" height="260" rx="0" fill="#d2dee6" stroke="none" stroke-width="2"/>
+<text x="453.0" y="103" text-anchor="middle" fill="#465e70" font-size="15" font-weight="400">300</text>
+<rect x="603.0" y="112" width="1" height="260" rx="0" fill="#d2dee6" stroke="none" stroke-width="2"/>
+<text x="603.0" y="103" text-anchor="middle" fill="#465e70" font-size="15" font-weight="400">600</text>
+<rect x="753.0" y="112" width="1" height="260" rx="0" fill="#d2dee6" stroke="none" stroke-width="2"/>
+<text x="753.0" y="103" text-anchor="middle" fill="#465e70" font-size="15" font-weight="400">900</text>
+<rect x="903.0" y="112" width="1" height="260" rx="0" fill="#d2dee6" stroke="none" stroke-width="2"/>
+<text x="903.0" y="103" text-anchor="middle" fill="#465e70" font-size="15" font-weight="400">1,200</text>
+<text x="32" y="139" text-anchor="start" fill="#172e41" font-size="17" font-weight="700">Original detector</text>
+<text x="32" y="162" text-anchor="start" fill="#465e70" font-size="16" font-weight="400">基本の検出方法</text>
+<rect x="303" y="129" width="464.0" height="32" rx="3" fill="#60778b" stroke="none" stroke-width="2"/>
+<text x="777.0" y="152" text-anchor="start" fill="#172e41" font-size="21" font-weight="700">928</text>
+<text x="32" y="204" text-anchor="start" fill="#172e41" font-size="17" font-weight="700">+ Lower fill threshold</text>
+<text x="32" y="227" text-anchor="start" fill="#465e70" font-size="16" font-weight="400">列を残す条件を緩める</text>
+<rect x="303" y="194" width="479.0" height="32" rx="3" fill="#60778b" stroke="none" stroke-width="2"/>
+<text x="792.0" y="217" text-anchor="start" fill="#172e41" font-size="21" font-weight="700">958</text>
+<text x="32" y="269" text-anchor="start" fill="#172e41" font-size="17" font-weight="700">+ Remove isolated groups</text>
+<text x="32" y="292" text-anchor="start" fill="#465e70" font-size="16" font-weight="400">孤立した小さな群を除く</text>
+<rect x="303" y="259" width="453.0" height="32" rx="3" fill="#60778b" stroke="none" stroke-width="2"/>
+<text x="766.0" y="282" text-anchor="start" fill="#172e41" font-size="21" font-weight="700">906</text>
+<text x="32" y="334" text-anchor="start" fill="#172e41" font-size="17" font-weight="700">+ Correct reading order</text>
+<text x="32" y="357" text-anchor="start" fill="#465e70" font-size="16" font-weight="400">読み順を整える</text>
+<rect x="303" y="324" width="513.0" height="32" rx="3" fill="#086c68" stroke="none" stroke-width="2"/>
+<text x="826.0" y="347" text-anchor="start" fill="#086c68" font-size="21" font-weight="700">1,026</text>
+<rect x="32" y="380" width="894" height="1" rx="0" fill="#d2dee6" stroke="none" stroke-width="2"/>
+<text x="32" y="414" text-anchor="start" fill="#086c68" font-size="17" font-weight="700">Same 4,291 characters, 120 more matches  /  出力は同じ4,291文字。読み順の補正で120文字多く一致。</text>
+</g></svg>

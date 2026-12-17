@@ -1,10 +1,15 @@
 # Reading Japanese stone inscriptions from photographs
 
-[日本語で読む](docs/overview-ja.md) · [Image examples](data/synthetic/README.md) · [Results](#experimental-results) · [CPU demo](#cpu-demo) · [File guide](docs/file-guide.md) · [References](#references)
+[日本語で処理を追う](docs/overview-ja.md) · [日本語で結果を読む](docs/overview-ja.md#結果をどう読むか) · [Method](#from-stone-to-text) · [Results](#experimental-results) · [CPU demo](#cpu-demo) · [File guide](docs/file-guide.md) · [References](#references)
 
 **Can a computer find and read a vertical inscription without anyone marking the characters first?** This undergraduate thesis tests optical character recognition (OCR) on Japanese stone monuments. Shadows can hide a groove, and a crack can look like a stroke. The system has to decide both **where the writing is** and **what it says**.
 
-Qwen2.5 read 85.1% of the synthetic regular-script columns without a single character error. On real photographs, missed characters, false detections and reading order still limit how much text the system can recover.
+| Research question | What we found |
+|---|---|
+| [Can the model read a cropped column?](#how-well-did-the-models-read-synthetic-columns) | Qwen2.5 read **85.1%** of 322 synthetic regular-script columns without a single error. |
+| [Can it recover an inscription from a photo?](#what-happened-on-real-photographs) | Across 32 photographs, the system matched **1,026 of 4,569 characters** in order. Correcting the reading order accounted for 120 additional matches. |
+
+The first test scores whole columns. The second counts individual characters and includes the task of finding them.
 
 ## From stone to text
 
@@ -16,6 +21,14 @@ Qwen2.5 read 85.1% of the synthetic regular-script columns without a single char
 ![A photograph of 庚申供養塔 with stroke strength, selected pixels and boxes drawn by the baseline detector](examples/reports/figures/detection_example.png)
 
 **Why is this difficult?** The reference text for [this photo](data/real_steles/batch_output/final/05346232-3D0D-4CF8-B331-788BB2AEE242_clahe.jpg) contains five characters, **庚申供養塔**. The simple detector in the [CPU demo](examples/Preprocessing.ipynb) drew eight red boxes. Some cover plants on the left. Others group several characters together. A box is only a guess about where to read.
+
+### Why reading order matters
+
+Suppose a vertical column splits into two regions. The lower one sits slightly farther right. If the system starts with the rightmost region, it reads 若松 before 会津. Grouping the two regions into one column lets it read from the top down.
+
+![Illustration of an eight-character inscription. Sorting fragments vertically changes 若松会津 to 会津若松 and raises in-order matches from six to eight.](examples/reports/figures/reading_order.svg)
+
+The numbers show the order in which the system visits each region. This is a [worked example](docs/overview.md#why-can-the-right-characters-appear-in-the-wrong-order). The [experiment below](#what-happened-on-real-photographs) measures the effect on actual photographs.
 
 [Follow each step in the code](docs/overview.md) · [Read the method](docs/method.md)
 
@@ -47,17 +60,18 @@ For regular script, Qwen2.5 read **85.1% of entire columns** without an error. T
 
 The real-photo evaluation used **32 photographs with 4,569 reference characters**. Here the system also had to find the writing. A match counts when the character appears in the correct relative order.
 
-| Qwen2.5 detector setting | Matches | Characters output | Recall | Precision |
-|---|---:|---:|---:|---:|
-| Original detector | 928 | 6,714 | 20.31% | 13.82% |
-| Allow wider gaps and remove small isolated groups | 906 | 4,291 | 19.83% | 21.11% |
-| Also correct the reading order | 1,026 | 4,291 | 22.46% | 23.91% |
+![In-order matches across four detector settings, starting at 928 and ending at 1,026](examples/reports/figures/real_matches.svg)
 
-**Reading order alone added 120 matches** in the last two rows. Both runs produced 4,291 characters with the same model. Reordering the detected regions made more of those characters line up with the reference.
+Each row adds one change. Allowing more gaps recovered 30 additional matches. Removing isolated groups then cut output by 2,918 characters but lost 52 matches. **Correcting the reading order added 120 matches**, from 906 to 1,026, while keeping the output length at 4,291. The overall gain from the first to the last setting was 98.
 
-Recall asks how much of the reference was recovered. Precision asks how much of the output matched. These measures answer a different question from the synthetic score above. [Worked example](docs/evaluation.md) · [All detector settings](examples/reports/real_photos_qwen_detection_variants.csv)
+| Question about the final setting | Calculation | Result |
+|---|---:|---:|
+| How much of the reference did we recover? (Recall) | 1,026 / 4,569 | **22.46%** |
+| How much of the output matched? (Precision) | 1,026 / 4,291 | **23.91%** |
 
-With the original detector, the [real-photo comparison](examples/reports/real_stele_overview.csv) gave GPT-2 higher precision and Qwen2.5 higher recall. That GPT-2 model had undergone several rounds of training. The comparison cannot isolate the effect of changing the decoder.
+Most of the inscription text remains unrecovered. The totals alone cannot separate missed regions, incorrect readings and ordering errors.
+
+[Compare all four settings](examples/reports/README.md#real-photographs) · [Check the arithmetic](docs/evaluation.md) · [Open the source data](examples/reports/real_photos_qwen_detection_variants.csv)
 
 ## CPU demo
 

@@ -19,6 +19,14 @@ A photograph gives the computer pixels, but no indication of which marks are wri
 | How does an image become text? | Split the strip into 8 × 8 pixel patches. Use those patches and the text generated so far to predict the next token. | [model.py](../dtrocr/model.py) — `DTrOCR`, `QwenOCR` |
 | How much of the inscription was recovered? | Compare the predicted sequence with the transcription in reading order. | [Scoring example](evaluation.md) · [Evaluator](../examples/mac_eval/evaluate.py) — `lcs`, `score` |
 
+## Why can the right characters appear in the wrong order?
+
+In this illustration, the inscription reads **会津若松記念石碑**. The detector has split the right column in two. The lower half, 若松, sits slightly farther right. Sorting regions by their horizontal centers puts it ahead of 会津. The numbers show which region the system reads first, second and third.
+
+![Three numbered regions read as 若松会津記念石碑 before correction and 会津若松記念石碑 after correction](../examples/reports/figures/reading_order.svg)
+
+The [ordering rule](../dtrocr/detect_plus.py) groups fragments when their horizontal overlap covers at least half the width of the narrower fragment. It reads each group from the top down. The number of characters matching the reference in order rises from **6 to 8**. This diagram illustrates the rule. The [32-photo experiment](../examples/reports/README.md#real-photographs) measures its effect on actual OCR output.
+
 ## Why generate images?
 
 Only 25 of the 60 public photos have an entered transcription. The [generator](../examples/synthetic_demo.py) starts with known text and renders it on stone texture. A single label can produce several examples with different lighting or carving styles.

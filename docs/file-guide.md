@@ -82,6 +82,8 @@ Test inputs (data/test/), research outputs (examples/reports/) and software test
 | [`examples/reports/real_photos_gpt2_six_detectors.csv`](../examples/reports/real_photos_gpt2_six_detectors.csv) | 24 conditions from six detector methods and recognition/output settings. |
 | [`examples/reports/real_photos_qwen_detection_variants.csv`](../examples/reports/real_photos_qwen_detection_variants.csv) | 32 conditions covering fill threshold, group filtering and reading order. |
 | [`examples/reports/figures/README.md`](../examples/reports/figures/README.md) | Chart sources and evaluation conditions. |
+| [Reading order](../examples/reports/figures/reading_order.svg) | An eight-character illustration of how the order of detected regions affects the score. |
+| [Real-photo matches](../examples/reports/figures/real_matches.svg) | In-order character matches across four detector settings on 32 photos. |
 | [Detection example](../examples/reports/figures/detection_example.png) | Stroke strength, selected pixels and candidate boxes on photo 05346232. |
 | [`examples/reports/figures/decoder_comparison.svg`](../examples/reports/figures/decoder_comparison.svg) | Bar chart of GPT-2 and Qwen synthetic-column scores. |
 
@@ -134,13 +136,6 @@ Test inputs (data/test/), research outputs (examples/reports/) and software test
 | [synthetic_demo.py](../examples/synthetic_demo.py) | Generate labeled examples using a local Japanese font. |
 | [detect_plus.py](../dtrocr/detect_plus.py) | Column grouping and reading order. |
 | [Kaggle notebooks](../notebooks/README.md) | v9 synthesis, v9 training and Qwen detector evaluation. |
-
-## Compatibility directories
-
-| File | Contents |
-|---|---|
-| [`src/README.md`](../src/README.md) | Redirect to dtrocr/. |
-| [`results/README.md`](../results/README.md) | Redirect to examples/reports/. |
 
 ## Availability and reproducibility
 
