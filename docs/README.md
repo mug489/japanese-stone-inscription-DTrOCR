@@ -1,5 +1,7 @@
 # Research documentation
 
+Start with the [illustrated Japanese guide](overview-ja.md) or the [English walkthrough](overview.md). To try the detector, open the [CPU notebook](../examples/Preprocessing.ipynb).
+
 | Document | Contents |
 |---|---|
 | [Research overview](overview.md) | Background, objective, pipeline and findings |
@@ -11,6 +13,4 @@
 | [Reproduction](reproduction.md) | Kaggle GPU workflow, data and dependencies |
 | [Publication notes](publication-notes.md) | Availability and redistribution constraints |
 
-The documentation includes the matched-step GPT-2/Qwen comparison and real-inscription evaluation. The original report PDF and interim poster are not published.
-
-For a first reading, follow the overview, method and [experimental results](../examples/reports/README.md). To run the available examples, consult [examples](../examples/README.md) and the reproduction guide.
+The [results](../examples/reports/README.md) include the 16,000-step model comparison and the separate evaluation on photographs.

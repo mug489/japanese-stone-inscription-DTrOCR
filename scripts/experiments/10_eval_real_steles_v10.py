@@ -1,28 +1,19 @@
-# 本物の石碑を v10 で読む(元の大きさの写真に置き換え)
-# Original Kaggle notebook; exported cells.
-# セルを順に並べたもの。!pip などのシェルコマンドは「pass  # !pip ...」の形でコメントにしてある(手で実行する)。
-# 部品(synth.py / segment.py / realread.py / rawprep.py)を埋め込んだセルは省略。中身は dtrocr/ にある。
-# 実際に動かすときは、元の .ipynb を Kaggle で開くのが確実(パスや Input の設定が入っている)。
-
-# # 本物の石碑を v9 で全部読んで、正解(石碑入力)で採点する
-# 学習はしません(読むだけ)。**GPU T4 で 30〜40分**(列・字を見つける部分が CPU で約15分)。CPU だけだと数時間かかります。
-# 
-# **Input に入れるもの**(右側の「+ Add Input」)
-# 1. `model_strip_v9.pt` の入ったデータセット(v9 の GPU 版の Output。v9 が無ければ正しい v8 でも読める)
-# 2. `stele_synth_inputs`(元の60枚。これまでと同じ)
-# 3. **新しい写真**: Drive の写真フォルダを丸ごとダウンロード(zip のままで可)→ New Dataset でアップロード。元の60枚の生写真が混ざっていても、自動で重複を除きます
-# 4. (あれば)**正解**: Google スプレッドシート「石碑入力_1111」→ ファイル → ダウンロード → Microsoft Excel(.xlsx)→ New Dataset。無ければ読むだけ行い、採点はあとで Claude が行います
-# 
-# **設定**: Accelerator = GPU T4 x1(無ければ None でも可)、Internet = On(トークナイザの取得)
-# 
-# **出力**: `results_real.zip`(読み取り・採点の表、図、写真ごとの重ね描き、新しい写真の切り出し+CLAHE画像)
+# Evaluate the continued-training GPT-2 model on inscription photographs.
+#
+# The reported v10 experiment used model_strip_v10.pt. The loader also accepts
+# older checkpoints, so check the selected generation (4 for v10). It matches
+# higher-resolution photographs to the original set when possible.
+# Supply a CSV or Excel file with photo and truth columns to enable scoring.
+#
+# Kaggle export. Embedded source cells are omitted. See README.md for
+# dependencies and the original Claude log and result review notes.
 
 # ---------- [セル 1] ----------
 # ===== 0. 設定 =====
 import os, glob, re, json, time, unicodedata
 RESULT_DIR = '/kaggle/working/results_real'
 def gin(pat): return sorted(glob.glob(f'/kaggle/input/**/{pat}', recursive=True))
-MID = 'rinna/japanese-gpt2-small'    # v8・v9 と同じデコーダ(トークナイザだけ取得。重みは v9 のファイルから)
+MID = 'rinna/japanese-gpt2-small'    # 事前学習モデルのトークナイザを使い、OCRの重みは入力ファイルから取得
 MAX_TEXT_TOKENS = 16; GEN_STEPS = 12
 V8_H, V8_W, V8_PATCH = 64, 256, (8, 8)
 CELL, STROKE_K, STROKE_CLEAN, MAX_CHARS = 96, 15, True, 4
@@ -149,8 +140,7 @@ print('  名前の例:', [os.path.basename(p) for p in list(NEW.values())[:8]], 
 print('  Input のデータセット:', sorted(os.listdir('/kaggle/input')))
 PT = sorted(set(gin('*.pt') + all_files('*.pt')))
 print('  モデルのファイル(.pt):', PT or 'なし')
-assert PT, ('model_strip_v9.pt が Input にありません。v9 の GPU 版の Output(results.zip の中の model_strip_v9.pt)を'
-            ' New Dataset にして Input に追加してください(zip のままでも可)')
+assert PT, 'GPT-2 の重みがありません。v10 の評価には model_strip_v10.pt を指定してください。'
 assert OLD or NEW, '写真が見つかりません。Input を確認してください'
 
 # ---------- [セル 4] ----------
@@ -173,7 +163,7 @@ print(f'新しい写真 {len(prep_log)}枚を処理({time.time()-t0:.0f}s)。切
       ' / 切り出しの枠は new_crop_check/ で確認できます(できなかった写真は全体を使う)')
 
 # ---------- [セル 5] ----------
-# ===== 4. v9 のモデルを読み込む(GPT-2 の重みは v9 のファイルに入っているので、設定とトークナイザだけ取得) =====
+# 4. Load the GPT-2 model and tokenizer.
 from transformers import AutoTokenizer, AutoConfig
 tok = AutoTokenizer.from_pretrained(MID)
 if tok.bos_token_id is None: tok.bos_token = tok.cls_token or tok.eos_token
@@ -218,7 +208,7 @@ class DTrOCR(nn.Module):          # v8 と同じ構造(学習用の dropout は�
         for blk in self.h: x = blk(x, mask)
         return self.head(self.ln_f(x[:, self.n_patch:]))
 
-# 列を読むモデルの重みを中身で探す(パッチ 8×8。v9 があれば v9、無ければ正しい v8)
+# Among checkpoints with 8 × 8 patches, prefer the latest generation and step.
 cands = []
 for h_ in PT:
     try: ck = torch.load(h_, map_location='cpu', weights_only=False)
@@ -226,9 +216,9 @@ for h_ in PT:
     print(f"  {h_}: パッチ {ck.get('patch')} / step {ck.get('step')} / gen_ver {ck.get('gen_ver')}")
     if ck.get('patch') == list(V8_PATCH): cands.append(((ck.get('gen_ver') or 0), ck.get('step') or 0, h_, ck))
     else: del ck
-assert cands, 'model_strip_v9.pt(パッチ 8×8)が Input にありません'
+assert cands, '8×8 パッチのモデルが見つかりません'
 gv, step_, path_, ck = max(cands, key=lambda c: (c[0], c[1]))
-if gv < 2:   # 2 = 正しい v8 / 3 = v9。両方あれば新しい方(v9)を使う
+if gv < 2:   # 2 = v8, 3 = v9, 4 = v10
     msg = (f'{os.path.basename(path_)} には「v8 の正しい学習」の印(gen_ver 2)がありません。11/10 の1回目(失敗した学習)の重みの可能性があります。'
            '2回目(成功した方)の Output の model_strip_v8.pt を Input に入れてください')
     assert ALLOW_NON_V8, msg
@@ -301,7 +291,7 @@ def generate_fast(imgs, bs=64, steps=GEN_STEPS):
 BS = 128 if dev == 'cuda' else 32
 
 # ---------- [セル 6] ----------
-# ===== 5. すべての写真で列・字を見つけ、モデル(v9)で全部読む(推定「低」も捨てない) =====
+# ===== 5. すべての写真で列・字を見つけ、選択したモデルで全部読む(推定「低」も捨てない) =====
 items, strips = [], []          # items: 1つの読み取り単位(かたまり or 1字)の情報 / strips: モデルの入力(64×256)
 t0 = time.time()
 for vname, opt in VARIANTS:
@@ -398,7 +388,7 @@ for f in truth_files:
             print('正解:', f, '/', nm); break
     if GT is not None: break
 if GT is None:
-    print('正解ファイルが Input にありません → 採点は省略(results_real.zip を Claude に渡せば採点します)'); SC = None
+    print('photo 列と truth 列のある正解表が見つからないため、採点を省略します。'); SC = None
 else:
     GT = GT[GT.truth.notna() & (GT.truth.astype(str).str.strip() != '')].copy()
     GT['key'] = GT.photo.map(key_of); GT['truth_n'] = GT.truth.map(norm)
@@ -467,10 +457,10 @@ print(f'図: fig_real_scores.png / 重ね描き: overlays/({OV_VARIANT}・かた
 json.dump({'model': MODEL_NAME, 'device': dev, 'n_old': len(OLD), 'n_new': len(NEW), 'variants': VARIANTS, 'conf_t': CONF_T,
            'summary': (S.to_dict('records') if SC is not None else None)}, open(f'{RESULT_DIR}/summary.json', 'w'), ensure_ascii=False, indent=1, default=str)
 shutil.make_archive('/kaggle/working/results_real', 'zip', RESULT_DIR)
-# 11/22: チャットに送る用の小さい zip(採点の表・図・対応表だけ。写真と全部の読みは入れない)
+# Save summary tables and figures separately from the full archive.
 import zipfile as _zf
 with _zf.ZipFile('/kaggle/working/results_real_small.zip', 'w', _zf.ZIP_DEFLATED) as z:
     for f in sorted(os.listdir(RESULT_DIR)):
         if f.endswith(('.csv', '.json', '.png')) and f != 'real_readings_all.csv': z.write(f'{RESULT_DIR}/{f}', f)
-print('→ チャットに送るのは results_real_small.zip(', round(os.path.getsize('/kaggle/working/results_real_small.zip') / 1e6, 1), 'MB)')
+print('集計ファイル results_real_small.zip (', round(os.path.getsize('/kaggle/working/results_real_small.zip') / 1e6, 1), 'MB)')
 print('→ 右側の Output から results_real.zip をダウンロードしてください')

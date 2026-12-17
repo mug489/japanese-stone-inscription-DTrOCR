@@ -1,23 +1,30 @@
-# Research background and overview
+# How the system reads a stone inscription
 
-## Objective
-Stone monuments preserve local history, but weathering, shadows, moss and historical cursive script make their inscriptions difficult to read from photographs. This study investigates automatic monument and text-column detection, image preprocessing and DTrOCR-based recognition.
+[日本語の解説](overview-ja.md) · [Visual examples](../data/synthetic/README.md) · [Results](../examples/reports/README.md)
 
-## Difference from prior work
-Previous research focused primarily on cursive writing on paper. This study adds stone-specific preprocessing, synthetic inscription images and automatic column detection to investigate recognition on real photographs. The earlier OCR checkpoint was unavailable, so the image-input component was trained using pretrained language models.
+A photograph gives the computer pixels, but no indication of which marks are writing. The **detector** decides where to look. The **recognizer** turns each selected image into text. A good recognizer can still miss a whole line if the detector never passes it that line.
 
-## From input to output
+## What changes when the writing is carved in stone?
 
-| Stage | Input | Processing | Output |
-|---|---|---|---|
-| Monument cropping | Color photograph | Exclude vegetation and sky colors, select the monument candidate | Grayscale monument image |
-| Column detection | Monument image | Use stroke information, character sizes and projection | Vertical columns and recognition candidates |
-| Stroke extraction | Recognition candidate | Enhance dark grooves and bright strokes while reducing texture and shadow effects | Stroke-enhanced image |
-| OCR | 64 × 256 strip | DTrOCR generates text autoregressively | Text sequence |
-| Evaluation | Prediction and reference | Calculate CER or LCS metrics | Recognition scores |
+[Kim and colleagues](https://doi.org/10.3390/engproc2026143036) applied a decoder-only Transformer to Japanese cursive writing. On stone, a groove can appear bright on one edge and dark on the other. Tree shadows and erosion add marks that resemble strokes. This study combines a stone-specific image generator, automatic column detection and a comparison of two language models.
 
-## Findings
-Stroke extraction matters for synthetic inscriptions, and Qwen2.5 achieved high character scores on synthetic data. However, missed and spurious detections remain on real photographs, so reliable full transcription has not yet been achieved. Synthetic and real-photo metrics must be interpreted separately.
+## Follow one photograph through the code
 
-## Further reading
-[Model development](history.md) · [Method](method.md) · [Evaluation](evaluation.md) · [Results](../examples/reports/README.md)
+| Question | Operation | Code to inspect |
+|---|---|---|
+| Where is the monument? | Exclude likely vegetation and sky. Rank the remaining shapes and crop the original image. | [rawprep.py](../dtrocr/rawprep.py) — `detect_box`, `prep_raw` |
+| Where are the columns? | The demo totals stroke pixels along each axis. Later experiments search at several character sizes. | [segment.py](../dtrocr/segment.py) — `segment` and [realread.py](../dtrocr/realread.py) — `detect_columns_v2` |
+| Which column comes first? | Remove isolated groups and join vertically aligned fragments. Start at the right. | [detect_plus.py](../dtrocr/detect_plus.py) — `_filter`, `_order` |
+| What image goes into the recognizer? | Emphasize strokes, rotate each region left and pad it to 64 pixels high by 256 wide. | [synth.py](../dtrocr/synth.py) — `stroke_map_rect`, `to_strip` |
+| How does an image become text? | Split the strip into 8 × 8 pixel patches. Use those patches and the text generated so far to predict the next token. | [model.py](../dtrocr/model.py) — `DTrOCR`, `QwenOCR` |
+| How much of the inscription was recovered? | Compare the predicted sequence with the transcription in reading order. | [Scoring example](evaluation.md) · [Evaluator](../examples/mac_eval/evaluate.py) — `lcs`, `score` |
+
+## Why generate images?
+
+Only 25 of the 60 public photos have an entered transcription. The [generator](../examples/synthetic_demo.py) starts with known text and renders it on stone texture. A single label can produce several examples with different lighting or carving styles.
+
+![Four renderings of the same two characters and their extracted strokes](../data/synthetic/styles.png)
+
+In these synthetic examples, the text region has already been selected. The [real-photo results](../examples/reports/README.md) include the extra difficulty of finding and ordering the text.
+
+[Detailed method](method.md) · [Model development](history.md) · [What can be reproduced](reproduction.md)

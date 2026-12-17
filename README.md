@@ -1,116 +1,98 @@
-# Image Preprocessing and Evaluation for Historical Stone Inscription Recognition Using LLM-Based Decoder-Only OCR
+# Reading Japanese stone inscriptions from photographs
 
-An undergraduate research project adapting DTrOCR (Decoder-only Transformer for Optical Character Recognition) to historical Japanese stone inscriptions. The project investigates automatic image preprocessing, synthetic inscription data, vertical text detection, and comparison of Japanese GPT-2 and Qwen2.5 decoders.
+[日本語で読む](docs/overview-ja.md) · [Image examples](data/synthetic/README.md) · [Results](#experimental-results) · [CPU demo](#cpu-demo) · [File guide](docs/file-guide.md) · [References](#references)
 
-**Start here** · [Research overview](docs/overview.md) · [See synthetic images](data/synthetic/README.md) · [Try the CPU demo](#cpu-demo) · [View results](examples/reports/README.md) · [References](#references) · [Find a file](docs/file-guide.md)
+**Can a computer find and read a vertical inscription without anyone marking the characters first?** This undergraduate thesis tests optical character recognition (OCR) on Japanese stone monuments. Shadows can hide a groove, and a crack can look like a stroke. The system has to decide both **where the writing is** and **what it says**.
 
-The CPU demo generates its own image and locates text candidates. Reading the text requires trained OCR weights, which are not included. You can inspect the recorded results without running the experiments.
+Qwen2.5 read 85.1% of the synthetic regular-script columns without a single character error. On real photographs, missed characters, false detections and reading order still limit how much text the system can recover.
 
-## Overview
+## From stone to text
 
-```mermaid
-flowchart LR
- A[Stone photograph] --> B[Crop and CLAHE]
- B --> C[Column detection]
- C --> D[Stroke extraction and strip]
- D --> E[DTrOCR]
- E --> F[Text and evaluation]
- G[Synthetic columns and Kuzushiji] --> E
-```
+1. **Find the stone.** Suppress green vegetation and blue sky, select a likely monument, then increase local contrast to reveal faint grooves.
+2. **Find the writing.** Look for vertical groups of strokes at different sizes. Read from top to bottom within each column, starting with the rightmost column.
+3. **Read each region.** Turn a character or a short column into a horizontal image. A decoder-only Transformer called DTrOCR generates text one token at a time.
+4. **Check the reading.** Compare the output with a human transcription, keeping track of both missing and extra characters.
 
-The OCR system uses 64 × 256 image strips and 8 × 8 patches for the larger-input column-recognition models. The goal is automatic reading without manually specifying character regions.
+![A photograph of 庚申供養塔 with stroke strength, selected pixels and boxes drawn by the baseline detector](examples/reports/figures/detection_example.png)
 
-## How do we create labeled training images?
+**Why is this difficult?** The reference text for [this photo](data/real_steles/batch_output/final/05346232-3D0D-4CF8-B331-788BB2AEE242_clahe.jpg) contains five characters, **庚申供養塔**. The simple detector in the [CPU demo](examples/Preprocessing.ipynb) drew eight red boxes. Some cover plants on the left. Others group several characters together. A box is only a guess about where to read.
 
-We choose a text such as **石碑** before making the image. A real photograph supplies the stone texture. We render the chosen characters on that texture, extract the strokes and rotate the column into a horizontal image. This gives us an image and a known answer without manually transcribing the source stone. See [references 8 and 9](#references) for earlier work on synthetic text.
+[Follow each step in the code](docs/overview.md) · [Read the method](docs/method.md)
 
-![石碑 from a font mask to a synthetic inscription, extracted strokes and the final OCR input](data/synthetic/pipeline.png)
+## Where do the training labels come from?
 
-[Compare carving styles, shadows, column lengths and cursive writing](data/synthetic/README.md) · [Browse the 60 source photographs](data/real_steles/index.md) · [Open the reference CSV](data/real_steles/transcriptions.csv)
+Start with the word **石碑** (“stone monument”). Sample the surface of a real stone, then render the chosen characters on it. The answer is known before the image is made. This makes it possible to train on many examples even when few real photographs have transcriptions.
 
-To follow the example in [synthetic_demo.py](examples/synthetic_demo.py), look for three functions in [synth.py](dtrocr/synth.py). `make_synthetic_column_items` renders the letters, `stroke_map_rect` extracts the strokes and `to_strip` rotates the column 90° counterclockwise so that the first character appears on the left.
+![The characters 石碑 rendered on stone, converted to a stroke map and rotated into an OCR input](data/synthetic/pipeline.png)
 
-## What is being compared?
+The first panel is the design. The third shows which strokes the software recovered from the textured image. The model sees the last panel. Rotating the column 90° to the left puts 石 first. Black space fills the unused width.
 
-The system has two separate components: a **text detector**, which finds candidate inscription regions in the photograph, and an **OCR model**, which converts those regions to text. Changing the detector does not retrain the OCR model.
+[Compare carving styles, shadows and cursive writing](data/synthetic/README.md) · [Browse the original 60 photographs](data/real_steles/index.md) · [See the reference text](data/real_steles/transcriptions.csv)
 
-| Component | Method | Meaning |
-|---|---|---|
-| OCR model | Continued-training GPT-2 (800k synthetic columns) | Japanese GPT-2 small, trained progressively with larger synthetic datasets, log-intensity stroke extraction and 64 × 256 strips |
-| OCR model | Fresh GPT-2 comparison model | Same decoder family with a newly initialized image-input stage, trained for 16,000 steps on the comparison dataset |
-| OCR model | Qwen2.5-0.5B comparison model | Pretrained Qwen language model with a new image-input stage, trained for the same number of steps |
-| Text detector | Projection-based detection | Locates columns using sums of stroke pixels across the image |
-| Text detector | Multi-scale detection | Searches locally at nine assumed character sizes and two stroke polarities |
-| Text detector | Multi-scale detection + group filtering + reading-order correction | Relaxes the column fill threshold, removes small isolated column groups and corrects vertical reading order |
+## Experimental results
 
-The original experiment identifiers (such as OCR v10 and detector v2) are different numbering systems. See [method and identifier guide](docs/experiment-guide.md) for their exact meanings.
+### How well did the models read synthetic columns?
 
-## Repository structure
+Both models trained for 16,000 steps. The score below is **1 − character error rate**. Each added, missing or replaced character lowers the score. A score of 92.8% does not mean 92.8% of whole columns were perfect.
 
-**[Complete file guide](docs/file-guide.md)** — an index of the published files, including source code, experiment outputs and dataset documentation.
+| Writing style | Test columns | Japanese GPT-2 | Qwen2.5-0.5B |
+|---|---:|---:|---:|
+| Regular | 322 | 43.2% | 92.8% |
+| Cursive (kuzushiji) | 333 | 26.2% | 69.1% |
+| Mixed | 335 | 30.1% | 76.6% |
 
-| Directory | Description |
-|---|---|
-| [dtrocr/](dtrocr/README.md) | Research implementation: preprocessing, synthetic data, column detection and decoder model definitions |
-| [examples/](examples/README.md) | CPU preprocessing and synthetic image generation |
-| [notebooks/](notebooks/README.md) | Kaggle notebooks for v9 preparation, GPT-2 training and Qwen detector comparison |
-| [examples/reports/](examples/reports/README.md) | Experimental reports, CSV/JSON and figures |
-| [data/](data/README.md) | Dataset sources, preparation and availability |
-| [docs/](docs/README.md) | Research background, methods, experiment history and reproducibility |
-| [scripts/](scripts/) | [Preprocess one photo](scripts/preprocess_image.py) or [inspect the 11 Kaggle exports and their inputs](scripts/experiments/README.md) |
-| [tests/](tests/README.md) | CPU smoke tests |
+For regular script, Qwen2.5 read **85.1% of entire columns** without an error. The table uses GPT-2 at a learning rate of 0.0001 and Qwen2.5 at 0.00005. [All test conditions and exact matches](examples/reports/decoder_compare_table.csv)
 
-## Experimental environment
+### What happened on real photographs?
 
-**Kaggle Notebooks with NVIDIA T4 GPU acceleration were the primary research environment.** Model training, continued training, decoder comparisons and the main OCR evaluations were conducted mainly on Kaggle GPUs. CPU processing was used for synthetic data generation, image preprocessing and preliminary detector experiments. Mac / Apple Silicon evaluation was supplementary, using an already trained GPT-2 model rather than training it again.
+The real-photo evaluation used **32 photographs with 4,569 reference characters**. Here the system also had to find the writing. A match counts when the character appears in the correct relative order.
 
-| Environment | Purpose |
-|---|---|
-| Kaggle GPU (NVIDIA T4) | Main OCR training and evaluation |
-| CPU | Synthetic image generation, preprocessing and preliminary detector validation |
-| Mac (Apple Silicon) | Supplementary real-photo detector comparison using a trained checkpoint |
+| Qwen2.5 detector setting | Matches | Characters output | Recall | Precision |
+|---|---:|---:|---:|---:|
+| Original detector | 928 | 6,714 | 20.31% | 13.82% |
+| Allow wider gaps and remove small isolated groups | 906 | 4,291 | 19.83% | 21.11% |
+| Also correct the reading order | 1,026 | 4,291 | 22.46% | 23.91% |
 
-See [Kaggle experiment workflow](docs/reproduction.md) and [original experiment code](scripts/experiments/README.md).
+**Reading order alone added 120 matches** in the last two rows. Both runs produced 4,291 characters with the same model. Reordering the detected regions made more of those characters line up with the reference.
+
+Recall asks how much of the reference was recovered. Precision asks how much of the output matched. These measures answer a different question from the synthetic score above. [Worked example](docs/evaluation.md) · [All detector settings](examples/reports/real_photos_qwen_detection_variants.csv)
+
+With the original detector, the [real-photo comparison](examples/reports/real_stele_overview.csv) gave GPT-2 higher precision and Qwen2.5 higher recall. That GPT-2 model had undergone several rounds of training. The comparison cannot isolate the effect of changing the decoder.
 
 ## CPU demo
 
-Run these commands to check the installation. The three tests generate their own inputs.
+The [interactive notebook](examples/Preprocessing.ipynb) shows how the detector finds columns and character candidates. It starts with a simple pattern, then lets you try a photograph from the collection. No GPU or trained model is needed for these steps.
 
 ```bash
 git clone https://github.com/mug489/japanese-stone-inscription-DTrOCR.git
 cd japanese-stone-inscription-DTrOCR
-python -m pip install -r requirements-preprocessing.txt
-python -m unittest discover -s tests -v
-```
-
-**Without a photo**, launch [Preprocessing.ipynb](examples/Preprocessing.ipynb) from the repository root and run all cells. The notebook creates a geometric sample in `outputs/demo_input.png` and displays the crop, columns and candidate boxes.
-
-```bash
 python -m pip install -r requirements.txt
 python -m jupyter notebook examples/Preprocessing.ipynb
 ```
 
-**With your own photo**, replace `input.jpg` with its path. The command saves a contrast-enhanced grayscale image. If it prints `crop box (working resolution): None`, it processed the whole image.
+For a new, unprocessed photo, replace `input.jpg` with its path. This command saves a grayscale image. A crop box of `None` means it used the entire photograph.
 
 ```bash
 python scripts/preprocess_image.py input.jpg outputs/preprocessed.png
 ```
 
-## Experimental results
+## Repository structure
 
-[Synthetic columns](examples/reports/decoder_compare_table.csv) at 16,000 training steps (character score = 1 − CER). The GPT-2 model here starts with a fresh image-input stage. The [real-photo comparison](examples/reports/real_stele_overview.csv) below uses the continued-training GPT-2 model.
+| Goal | Start here |
+|---|---|
+| Understand the research | [Overview](docs/overview.md) · [Method](docs/method.md) · [Research notes](docs/README.md) |
+| Inspect the code | [Core modules](dtrocr/README.md) · [Examples](examples/README.md) · [CPU tests](tests/README.md) |
+| Check the results | [Tables and figures](examples/reports/README.md) · [Model and detector versions](docs/experiment-guide.md) |
+| Inspect the data | [Datasets](data/README.md) · [Eight labeled examples](data/synthetic/demo/) |
+| Follow the training procedure | [Kaggle notebooks](notebooks/README.md) · [11 experiment exports](scripts/experiments/README.md) · [Reproduction guide](docs/reproduction.md) |
 
-| Test | GPT-2 (lr 1e-4) | Qwen2.5-0.5B |
-|---|---:|---:|
-| Regular script | 43.2% | 92.8% |
-| Cursive (Kuzushiji) | 26.2% | 69.1% |
-| Mixed | 30.1% | 76.6% |
+## Availability
 
-![Decoder comparison](examples/reports/figures/decoder_comparison.svg)
+The thesis is titled *Image Preprocessing and Evaluation for Historical Stone Inscription Recognition Using LLM-Based Decoder-Only OCR*.
 
-On 32 real vertical inscription photographs (4,569 reference characters), the continued-training GPT-2 model using 800,000 synthetic columns achieved LCS recall/precision of 18.1%/28.9%, while Qwen2.5 achieved 20.3%/13.8% (multi-scale detection, single-character units, all predictions). The synthetic score and real-photo recall are different metrics.
+The [public collection](data/real_steles/README.md) has 60 preprocessed photos, 25 with reference text. The [32-photo evaluation](data/test/README.md) used a different selection and image resolutions. Its scores cannot be reproduced from the public collection alone.
 
-In an additional evaluation using the same Qwen2.5 model, filtering small column groups and correcting reading order increased the LCS match count from 928 to 1,026 (recall 20.31% → 22.46%, precision 13.82% → 23.91%). A supplementary Mac evaluation with the continued-training GPT-2 model found that the original multi-scale detector (831 matched characters) outperformed the stricter-filter detector with added candidates (801) and its log-intensity variant (746) on real photographs. The Mac and Kaggle results do not isolate the effect of the decoder. See [reports](examples/reports/README.md) for experiment settings, the model development history, and CPU-only detector tests.
+Training and the main OCR evaluations ran on Kaggle with NVIDIA T4 GPUs. The [Mac evaluation](examples/mac_eval/README.md) tested detectors with an existing GPT-2 model. Full OCR requires [trained weights and other inputs](docs/publication-notes.md) that are absent from this repository.
 
 ## Acknowledgments
 
@@ -135,7 +117,3 @@ Numbers follow the thesis introduction. For the OCR architecture, start with [Fu
 | 8 | M. Jaderberg et al. [Synthetic Data and Artificial Neural Networks for Natural Scene Text Recognition](https://arxiv.org/abs/1406.2227). 2014. | Rendering known text to generate labeled training examples. |
 | 9 | A. Gupta, A. Vedaldi and A. Zisserman. [Synthetic Data for Text Localisation in Natural Images](https://openaccess.thecvf.com/content_cvpr_2016/papers/Gupta_Synthetic_Data_for_CVPR_2016_paper.pdf). CVPR, 2016, pp. 2315–2324. | Combining text with photographic backgrounds. Our [examples](data/synthetic/README.md) use textures sampled from real stones. |
 | 10 | Qwen Team. [Qwen2.5 Technical Report](https://arxiv.org/abs/2412.15115). 2024. | Background on the Qwen2.5-0.5B decoder in the [comparison with GPT-2](examples/reports/decoder_compare_table.csv). |
-
-## Availability
-
-The [60-photo collection](data/real_steles/README.md) contains 25 entered transcriptions and 35 blank entries. The historical results above used a separate [32-photo evaluation set](data/test/README.md). The [eight demonstration strips](data/synthetic/demo/) illustrate the input format. The full training arrays, benchmark inputs and trained checkpoints are not bundled. See [availability and model records](docs/publication-notes.md).

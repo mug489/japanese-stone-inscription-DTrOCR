@@ -1,6 +1,6 @@
 # Experimental results
 
-The tables summarize recorded experiments. An OCR model reads text; a detector locates candidate text regions. See the [experiment guide](../../docs/experiment-guide.md) for original identifiers. Metrics and experimental conditions must be distinguished.
+The chart shows how well two models read preselected synthetic columns. On a real photograph, the system must also find the text and reconstruct its reading order. See [how the scores work](../../docs/evaluation.md) and the [model and detector names](../../docs/experiment-guide.md).
 
 ![Decoder comparison](figures/decoder_comparison.svg)
 
@@ -19,7 +19,9 @@ The tables summarize recorded experiments. An OCR model reads text; a detector l
 
 ## Findings
 
-Qwen2.5 outperformed GPT-2 on all ten tests at matched training steps. Qwen took 4.65 seconds per step; GPT-2 took 0.92–1.13 seconds. A separate Qwen run achieved 92.1% for regular script and 68.5% for cursive script, versus 92.8% and 69.1% in the final comparison. These are not independent multi-seed statistical tests. The learning curve uses 1,000 Kuzushiji-Kanji samples; the final comparison uses 5,000.
+After 16,000 steps, Qwen2.5 scored higher on all ten synthetic and Kuzushiji tests. Training took 4.65 seconds per step for Qwen and 0.92–1.13 seconds for GPT-2. Each condition in the final comparison used one run.
+
+The [learning curve](qwen_learning_curve_run2.csv) comes from a separate Qwen run. It uses 1,000 Kuzushiji-Kanji samples, compared with 5,000 in the final test. The separate run scored 92.1% on regular script and 68.5% on cursive script. The final run scored 92.8% and 69.1%.
 
 On real photographs, replacing the continued-training GPT-2 with Qwen increased predicted characters from 2,873 to 6,714, recall from 18.1% to 20.3%, and reduced precision from 28.9% to 13.8%. High-confidence regular-script chunks achieved 20.1% recall and approximately 71% precision.
 
@@ -53,10 +55,10 @@ For 25 resized photographs, estimated candidate counts capped by reference chara
 | Above plus small-group removal | 906 | 4,291 | 19.83% | 21.11% |
 | Above plus vertical reading-order correction | 1,026 | 4,291 | 22.46% | 23.91% |
 
-[All 32 conditions](real_photos_qwen_detection_variants.csv). This additional result was not included in the earlier report. Reading-order correction increased LCS without changing the number of predicted characters. This is not an independent repeated experiment.
+[All 32 conditions](real_photos_qwen_detection_variants.csv). With the character count fixed at 4,291, correcting the order raised the number of matches from 906 to 1,026. All four settings used the same model and photos.
 
 ## Limitations
 
-Full original logs, images and per-photograph scores are not included. The GPT-2 model continued to 800,000 synthetic columns (original ID v10) is separate from the matched 16,000-step GPT-2 comparison.
+The complete benchmark inputs, training logs and per-photo scores are unavailable. The GPT-2 model continued to 800,000 synthetic columns (original ID v10) is separate from the matched 16,000-step GPT-2 comparison.
 
 Result table headers and descriptive labels are provided in English. Numeric results are unchanged. Original base experiment identifiers are retained; translated suffixes describe the corresponding detector settings. These aggregate tables are for inspection, not guaranteed drop-in replacements for the original Japanese-keyed experiment outputs.

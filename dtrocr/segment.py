@@ -1,53 +1,80 @@
-"""石碑写真(クロップ+CLAHE済み)から、縦書きの文字を1文字ずつ自動で切り出す(読まずに『場所』だけ探す)
-手順: 刻線の取り出し → 二値化・小さな点の除去 → 縦の列を見つける(横方向の投影) → 列の中で字を分ける(縦方向の投影)
-"""
-import numpy as np, cv2
+"""Locate columns and candidate characters by counting stroke pixels along each axis."""
 
-LOG_STROKE = False   # v8: True で対数(影に強い)
+import cv2
+import numpy as np
+
+
+LOG_STROKE = False  # Enable for the shadow-aware experiments.
+
+
 def stroke_map_big(gray, k, polarity=None):
-    """synth.stroke_map と同じ考え方(ブラックハット/トップハット)を写真全体に。k = 筆画の太さより少し大きい窓"""
-    g = cv2.GaussianBlur(gray, (0, 0), 1.0)
-    if LOG_STROKE: g = np.log(g.astype(np.float32) + 4)
-    se = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
-    bh = cv2.morphologyEx(g, cv2.MORPH_BLACKHAT, se).astype(np.float32)
-    th = cv2.morphologyEx(g, cv2.MORPH_TOPHAT, se).astype(np.float32)
-    if polarity == 'dark': m = bh
-    elif polarity == 'bright': m = th
-    else: m = bh if np.percentile(bh, 97) >= np.percentile(th, 97) else th
-    m = cv2.GaussianBlur(m, (0, 0), 1.0)
-    lo, hi = np.percentile(m, 50), np.percentile(m, 99.5)
-    return np.clip((m - lo) / (hi - lo + 1e-6), 0, 1)
+    """Highlight dark grooves or bright strokes using a window wider than a stroke."""
+    blurred = cv2.GaussianBlur(gray, (0, 0), 1.0)
+    if LOG_STROKE:
+        blurred = np.log(blurred.astype(np.float32) + 4)
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+    dark = cv2.morphologyEx(blurred, cv2.MORPH_BLACKHAT, kernel).astype(np.float32)
+    bright = cv2.morphologyEx(blurred, cv2.MORPH_TOPHAT, kernel).astype(np.float32)
+    if polarity == 'dark':
+        strokes = dark
+    elif polarity == 'bright':
+        strokes = bright
+    else:
+        strokes = dark if np.percentile(dark, 97) >= np.percentile(bright, 97) else bright
+
+    strokes = cv2.GaussianBlur(strokes, (0, 0), 1.0)
+    low, high = np.percentile(strokes, 50), np.percentile(strokes, 99.5)
+    return np.clip((strokes - low) / (high - low + 1e-6), 0, 1)
+
 
 def binarize(m, min_area):
-    bw = (m > max(0.3, cv2.threshold((m * 255).astype(np.uint8), 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)[0] / 255)).astype(np.uint8)
-    n, lab, st, _ = cv2.connectedComponentsWithStats(bw, connectivity=8)
-    keep = st[:, cv2.CC_STAT_AREA] >= min_area; keep[0] = False
-    return keep[lab].astype(np.uint8)
+    """Keep connected stroke regions with at least min_area pixels."""
+    threshold, _ = cv2.threshold(
+        (m * 255).astype(np.uint8), 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU
+    )
+    mask = (m > max(0.3, threshold / 255)).astype(np.uint8)
+    _, labels, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
+    keep = stats[:, cv2.CC_STAT_AREA] >= min_area
+    keep[0] = False  # Label zero represents the background.
+    return keep[labels].astype(np.uint8)
+
 
 def runs(mask):
-    """True が続く区間 [(start, end)]"""
-    d = np.diff(np.r_[0, mask.astype(np.int8), 0])
-    return list(zip(np.where(d == 1)[0], np.where(d == -1)[0]))
+    """Return each contiguous run of True values as a half-open interval."""
+    changes = np.diff(np.r_[0, mask.astype(np.int8), 0])
+    return list(zip(np.where(changes == 1)[0], np.where(changes == -1)[0]))
+
 
 def smooth(v, w):
-    w = max(1, int(w)); return np.convolve(v, np.ones(w) / w, mode='same')
+    """Smooth a projection with a moving average of width w."""
+    width = max(1, int(w))
+    return np.convolve(v, np.ones(width) / width, mode="same")
+
 
 def segment(gray, work_w=900):
-    """戻り値: (縮小後の画像, 刻線画像, 列[(x0,x1)], 文字の四角[(x0,y0,x1,y1)])  座標は縮小後"""
-    s = work_w / gray.shape[1]
-    g = cv2.resize(gray, (work_w, int(gray.shape[0] * s)), interpolation=cv2.INTER_AREA)
-    H, W = g.shape
+    """Return the working image, stroke map, mask, columns, boxes and kernel size.
+
+    Columns are (left, right) pairs. Boxes are (left, top, right, bottom).
+    All coordinates refer to the resized working image.
+    """
+    scale = work_w / gray.shape[1]
+    working = cv2.resize(
+        gray, (work_w, int(gray.shape[0] * scale)), interpolation=cv2.INTER_AREA
+    )
+    # Try several stroke widths because the distance to the stone varies.
     best = None
-    for k in (11, 15, 21, 29):               # 字の大きさが写真ごとに違うので、窓の大きさを何通りか試す
-        m = stroke_map_big(g, k)
-        bw = binarize(m, min_area=max(12, k * 2))
-        cols = find_columns(bw)
+    for kernel_size in (11, 15, 21, 29):
+        strokes = stroke_map_big(working, kernel_size)
+        mask = binarize(strokes, min_area=max(12, kernel_size * 2))
+        columns = find_columns(mask)
         boxes = []
-        for x0, x1 in cols: boxes += split_column(bw, x0, x1)
-        score = column_score(bw, cols, boxes)
-        if best is None or score > best[0]: best = (score, k, m, bw, cols, boxes)
-    _, k, m, bw, cols, boxes = best
-    return g, m, bw, cols, boxes, k
+        for left, right in columns:
+            boxes.extend(split_column(mask, left, right))
+        score = column_score(mask, columns, boxes)
+        if best is None or score > best[0]:
+            best = (score, strokes, mask, columns, boxes, kernel_size)
+    return (working, *best[1:])
+
 
 def find_columns(bw):
     H, W = bw.shape

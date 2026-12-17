@@ -1,24 +1,12 @@
-# 12/07-09: 本物の石碑を Qwen2.5 で読んで採点(再現率 20.3%)
-# Original Kaggle notebook; exported cells.
-# セルを順に並べたもの。!pip などのシェルコマンドは「pass  # !pip ...」の形でコメントにしてある(手で実行する)。
-# 部品(synth.py / segment.py / realread.py / rawprep.py)を埋め込んだセルは省略。中身は dtrocr/ にある。
-# 実際に動かすときは、元の .ipynb を Kaggle で開くのが確実(パスや Input の設定が入っている)。
-
-# # 本物の石碑を Qwen2.5-0.5B のモデルで全部読んで、正解(石碑入力)で採点する(12/07 版)
-# 学習はしません(読むだけ)。11/22 の評価(v10・GPT-2)と**同じ写真・同じ列の見つけ方・同じ採点**で、モデルだけを Qwen2.5 に替えます。
-# **GPU T4 で 1〜3時間の見込み**(Qwen は GPT-2 の約4倍の大きさ)。CPU では遅すぎるので GPU を使ってください。
-# 
-# **Input に入れるもの**(右側の「+ Add Input」。11/22 の評価と同じもの + Qwen のモデル)
-# 1. **Qwen の学習の Output**(stele_qwen16k_kaggle_1125 の Output。`model_strip_qwen_trial.pt` が入っているもの。step 16000 のものを自動で選びます)
-# 2. `stele_synth_inputs`(元の60枚)
-# 3. **新しい写真**と**元の大きさの写真**(11/22 の評価で入れたデータセット。写真を増やした場合は、増やした版でも構いません)
-# 4. (あれば)**正解**: 石碑入力の .xlsx。無ければ読むだけ行い、採点はあとで Claude が行います
-# 
-# **設定**: Accelerator = GPU(T4 x2 または P100)、Internet = On(Qwen2.5 の設定とトークナイザを取得)
-# 
-# **確認すること**: 最初の数分で「ノートブックの版: 本物の石碑・Qwen2.5・12/07 版」、モデルの読み込みで「Qwen/Qwen2.5-0.5B / step 16000」、「速い読み方の確認: 一致 95% 以上」と出ること
-# 
-# **出力**: `results_real_small.zip`(採点の表・図。これを Claude に渡す)と `results_real.zip`(全部)
+# Evaluate Qwen2.5 on real photographs using the 16,000-step checkpoint.
+#
+# Load model_strip_qwen_trial.pt from experiment 08. The detector settings
+# follow the earlier real-photo comparison. The later grouping and reading-order
+# experiment is in notebooks/stele_real_eval_qwen_detect_kaggle_1212.ipynb.
+# Supply a CSV or Excel file with photo and truth columns to enable scoring.
+#
+# Kaggle export. Embedded source cells are omitted. See README.md for
+# dependencies and the original Claude log and result review notes.
 
 # ---------- [セル 1] ----------
 # ===== 0. 設定 =====
@@ -303,7 +291,7 @@ chk = strips[np.random.default_rng(0).choice(len(strips), min(48 if dev == 'cuda
 a, _ = generate_slow(chk, bs=16); b, _ = generate_fast(chk, bs=16)
 print('  例(遅い / 速い):', list(zip(a[:6], b[:6])))
 same = np.mean([x == y for x, y in zip(a, b)]); print(f'速い読み方の確認: 一致 {same:.0%}')
-assert same >= 0.9, f'速い読み方の一致が {same:.0%} と低いので止めます(遅い読み方だと10時間以上かかるため)。このログを Claude に渡してください'
+assert same >= 0.9, f'高速版と通常版の一致率が {same:.0%} で、基準の90%を下回りました。'
 GEN = generate_fast
 t1 = time.time(); preds, confs = GEN(strips[:BS], bs=BS)
 eta = (time.time() - t1) / min(BS, len(strips)) * len(strips); print(f'読む単位 {len(strips)} 個 / 見込み {eta/60:.0f}分')
@@ -375,7 +363,7 @@ for f in truth_files:
             print('正解:', f, '/', nm); break
     if GT is not None: break
 if GT is None:
-    print('正解ファイルが Input にありません → 採点は省略(results_real.zip を Claude に渡せば採点します)'); SC = None
+    print('photo 列と truth 列のある正解表が見つからないため、採点を省略します。'); SC = None
 else:
     GT = GT[GT.truth.notna() & (GT.truth.astype(str).str.strip() != '')].copy()
     GT['key'] = GT.photo.map(key_of); GT['truth_n'] = GT.truth.map(norm)
@@ -444,10 +432,10 @@ print(f'図: fig_real_scores.png / 重ね描き: overlays/({OV_VARIANT}・かた
 json.dump({'model': MODEL_NAME, 'device': dev, 'n_old': len(OLD), 'n_new': len(NEW), 'variants': VARIANTS, 'conf_t': CONF_T,
            'summary': (S.to_dict('records') if SC is not None else None)}, open(f'{RESULT_DIR}/summary.json', 'w'), ensure_ascii=False, indent=1, default=str)
 shutil.make_archive('/kaggle/working/results_real', 'zip', RESULT_DIR)
-# 11/22: チャットに送る用の小さい zip(採点の表・図・対応表だけ。写真と全部の読みは入れない)
+# Save summary tables and figures separately from the full archive.
 import zipfile as _zf
 with _zf.ZipFile('/kaggle/working/results_real_small.zip', 'w', _zf.ZIP_DEFLATED) as z:
     for f in sorted(os.listdir(RESULT_DIR)):
         if f.endswith(('.csv', '.json', '.png')) and f != 'real_readings_all.csv': z.write(f'{RESULT_DIR}/{f}', f)
-print('→ チャットに送るのは results_real_small.zip(', round(os.path.getsize('/kaggle/working/results_real_small.zip') / 1e6, 1), 'MB)')
+print('集計ファイル results_real_small.zip (', round(os.path.getsize('/kaggle/working/results_real_small.zip') / 1e6, 1), 'MB)')
 print('→ 右側の Output から results_real.zip をダウンロードしてください')

@@ -1,6 +1,6 @@
 # Publication notes
 
-Repository organization follows the supplied Japanese OCR research repository (implementation, examples, reports, requirements and citation information). Its source files, license and citation metadata have not been copied wholesale. The original stone-inscription modules published earlier are preserved under dtrocr/. The CPU demonstration and smoke tests were newly authored for this repository.
+The [project references](../README.md#references) identify the prior work. This page distinguishes files available here from the additional materials needed to reproduce the experiments.
 
 ## What is included
 

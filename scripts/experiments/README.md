@@ -18,6 +18,10 @@ The exports omit embedded module cells. Scripts 02–11 still reference source s
 | [10_eval_real_steles_v10.py](10_eval_real_steles_v10.py) | Evaluate the continued-training GPT-2 on real photographs |
 | [11_eval_real_steles_qwen.py](11_eval_real_steles_qwen.py) | Evaluate Qwen2.5 on real photographs |
 
+## Reading the experiment records
+
+The original workflow notes for scripts 08–11 mention Claude for reviewing logs or results. Those handoffs are separate from the computations. The scripts write local archives. For scoring, the evaluators read the supplied transcription and compute edit distance and in-order matches in Python.
+
 ## How the later experiments connect
 
 Scripts 07–09 use both `syn_train_v9` and `syn_train_v10`, each with a `.npz` image array and a `.json` metadata file. Script 06 produces the v10 pair. The [v9 notebooks](../../notebooks/README.md) cover preparation and training. Both full data pairs and the trained checkpoints are excluded. The original runs also use [stone images, fonts and Kuzushiji data](../../data/README.md).
@@ -26,7 +30,7 @@ Scripts 07–09 use both `syn_train_v9` and `syn_train_v10`, each with a `.npz` 
 |---|---|
 | Continue GPT-2 training | 07 starts from `model_strip_v9.pt` (`gen_ver=3`, at least 16,000 steps) and saves `model_strip_v10.pt`. |
 | Compare decoders | 08 and 09 start separate training runs without the v9 OCR checkpoint. See the [synthetic scores](../../examples/reports/decoder_compare_table.csv). |
-| Score real photos | 10 uses the GPT-2 v10 checkpoint from 07 for the reported run. Check for `gen_ver=4` because older comments mention v9. For Qwen, 11 uses `model_strip_qwen_trial.pt` from 08. Both need photographs and a CSV or Excel sheet with `photo` and `truth` for scoring. |
+| Score real photos | 10 uses the GPT-2 v10 checkpoint from 07 for the reported run. Check for `gen_ver=4` in the selected checkpoint. For Qwen, 11 uses `model_strip_qwen_trial.pt` from 08. Both need photographs and a CSV or Excel sheet with `photo` and `truth` for scoring. |
 
 The [Qwen group-filtering and reading-order results](../../examples/reports/real_photos_qwen_detection_variants.csv) come from a [separate notebook](../../notebooks/stele_real_eval_qwen_detect_kaggle_1212.ipynb) with [detect_plus.py](../../dtrocr/detect_plus.py). Script 11 covers the earlier comparison.
 

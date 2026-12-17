@@ -1,27 +1,12 @@
-# Qwen2.5-0.5B と GPT-2(lr 5e-5)を同じ条件で 16,000ステップ
-# Original Kaggle notebook; exported cells.
-# セルを順に並べたもの。!pip などのシェルコマンドは「pass  # !pip ...」の形でコメントにしてある(手で実行する)。
-# 部品(synth.py / segment.py / realread.py / rawprep.py)を埋め込んだセルは省略。中身は dtrocr/ にある。
-# 実際に動かすときは、元の .ipynb を Kaggle で開くのが確実(パスや Input の設定が入っている)。
-
-# # Qwen2.5 と GPT-2 の比較(Kaggle・GPU): デコーダを Qwen2.5-0.5B に替えて、v10 と同じ 16,000ステップ学習(11/22 版)
-# ## ねらい
-# - ポスターの日程にある「Qwen2.5 decoder」
-# - Qwen2.5-0.5B と GPT-2(rinna、今までと同じ)を、**どちらも一から**(石碑の学習なし)同じデータ・同じ 16,000ステップ(v10 と同じ量)で学習して比べる → 差がデコーダの違いだと言える
-# - データは v10 と同じ(合成石碑 80万本 + くずし字)。テストも v8〜v10 と全く同じ
-# - v10 は v7〜v10 と学習を重ねたモデルなので、v10 とは直接比べない。見るのは **Qwen と GPT-2 の差**
-# 
-# ## Input に追加するもの(v10 と同じ。重みは不要)
-# 1. **stele_synth_inputs**(元の石碑写真 60枚)、**kuzushiji-data**
-# 2. **v9-prep-result**(syn_train_v9、kk_raw64.npy)と **v10 の前処理の Output**(syn_train_v10)
-# 
-# 設定: GPU T4 x2、INTERNET On(Qwen2.5 をダウンロードする)→ Save & Run All。**合計 約25時間 → 3回に分けて実行**
-# - 1回の実行は 10.5時間で自動的に保存して止まる(Kaggle の上限 12時間の前)
-# - 続きの実行: 右の **Input → Add Input → Your Work → このノートブック(の Output)** を追加 → もう一度 Save & Run All。保存したところから続く
-# - 順番: Qwen(約20時間)→ GPT-2(約4.5時間)→ 最後の評価。全部終わると「全部の学習が終わりました」と出る
-# - 最初の数分で「ノートブックの版: Qwen 16,000ステップ・11/22 版」「石碑写真 60 枚」「学習用の列: 800000本」と出ることを確認
-# - Qwen の学習が始まって 20ステップで「全体の見込み時間」が出る
-# - 毎回の終わりに Output の **results_qwen_trial.zip**(数百KB)ができる。途中でも渡してもらえれば伸び方を確認できる
+# Compare Qwen2.5-0.5B and Japanese GPT-2 after 16,000 training steps.
+#
+# Both runs start with a new image input layer and use a decoder learning rate
+# of 5e-5. They share the v9 and v10 synthetic data and Kuzushiji inputs.
+# Training can resume from a saved checkpoint. The summary archive is
+# results_qwen_trial.zip. Model weights are saved separately.
+#
+# Kaggle export. Embedded source cells are omitted. See README.md for
+# dependencies and the original Claude log and result review notes.
 
 # ---------- [セル 1] ----------
 # ===== 0. 設定(必要ならここだけ変更) =====
@@ -1024,7 +1009,7 @@ def train_trial(name, make_model, codec, ck_path):
         scaler.step(opt); scaler.update()
         info['bad'] = 0 if math.isfinite(tot) else info.get('bad', 0) + 1
         if info['bad']: print(f'  注意: step {gs} の loss が {tot}(fp16 のあふれ)')
-        assert info['bad'] < 20, 'fp16 の計算があふれ続けています。ここまでのログを Claude に渡してください'
+        assert info['bad'] < 20, 'FP16 のオーバーフローが続いたため停止しました。直前の学習ログを確認してください。'
         if gs - start == 19:
             sp = (time.time() - t0) / 20
             print(f'  {name}: 1ステップ {sp:.2f}秒 → 学習だけで残り約 {sp * (steps - gs) / 60:.0f}分(途中評価は別)/ GPU メモリ最大 {torch.cuda.max_memory_allocated() / 1e9:.1f}GB', flush=True)
@@ -1096,4 +1081,4 @@ import zipfile
 with zipfile.ZipFile('/kaggle/working/results_qwen_trial.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     for f in sorted(os.listdir(RESULT_DIR)):
         if f.endswith(('.csv', '.json', '.png')) and f != 'B_train_strip_samples.png': z.write(f'{RESULT_DIR}/{f}', f)
-print('→ Output の results_qwen_trial.zip を Claude に渡してください' + ('' if ALL_DONE else '(途中経過。続きを実行してください)') + ':', zipfile.ZipFile('/kaggle/working/results_qwen_trial.zip').namelist())
+print('出力ファイル results_qwen_trial.zip' + ('' if ALL_DONE else '(途中経過。続きを実行してください)') + ':', zipfile.ZipFile('/kaggle/working/results_qwen_trial.zip').namelist())

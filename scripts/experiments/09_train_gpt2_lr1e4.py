@@ -1,24 +1,11 @@
-# GPT-2(デコーダの学習率 1e-4)
-# Original Kaggle notebook; exported cells.
-# セルを順に並べたもの。!pip などのシェルコマンドは「pass  # !pip ...」の形でコメントにしてある(手で実行する)。
-# 部品(synth.py / segment.py / realread.py / rawprep.py)を埋め込んだセルは省略。中身は dtrocr/ にある。
-# 実際に動かすときは、元の .ipynb を Kaggle で開くのが確実(パスや Input の設定が入っている)。
-
-# # GPT-2 を学習率 1e-4 でもう一度(Kaggle・GPU、11/29 版)
-# ## ねらい
-# - 11/25 版の比較では、学習率 5e-5(Qwen に合わせた値)で GPT-2 は楷書 9% と低かった
-# - GPT-2 はこれまで学習率 1e-4 で学習してきた → **GPT-2 のデコーダ部分の学習率だけを 1e-4 に変えて**、ほかは全部同じ(データ・順番・16,000ステップ・バッチ 64・テスト)で学習し直す
-# - これで差が残れば「Qwen2.5 のほうが良い」と言える。差が縮めば、前回の差の一部は学習率のせいだったと分かる
-# - Qwen はもう学習しない(前回の結果を参考の値として表に入れる)
-# 
-# ## Input に追加するもの(前回と同じ。前回の Output は不要)
-# 1. **stele_synth_inputs**(元の石碑写真 60枚)、**kuzushiji-data**
-# 2. **v9-prep-result**(syn_train_v9、kk_raw64.npy)と **v10 の前処理の Output**(syn_train_v10)
-# 
-# 設定: GPU(T4 x2 または P100)、INTERNET On → Save & Run All。**約5時間、1回で終わる**
-# - 最初の数分で「ノートブックの版: GPT-2 学習率 1e-4・11/29 版」「石碑写真 60 枚」「学習用の列: 800000本」と出ることを確認
-# - 「GPT-2(rinna, lr 1e-4): 途中から再開」と出たら、前回の Output が Input に入っているので外す(このノートブックは step 0 から始めるもの)
-# - 終わると Output に **results_gpt2_lr1e4.zip**(数百KB)ができる → Claude に渡す
+# Repeat the Japanese GPT-2 comparison with a decoder learning rate of 1e-4.
+#
+# Use the same v9 and v10 data, batch size (64) and step count (16,000) as
+# experiment 08. The Qwen scores in the table come from the earlier run.
+# A clean run starts at step zero. The summary is results_gpt2_lr1e4.zip.
+#
+# Kaggle export. Embedded source cells are omitted. See README.md for
+# dependencies and the original Claude log and result review notes.
 
 # ---------- [セル 1] ----------
 # ===== 0. 設定(必要ならここだけ変更) =====
@@ -1023,7 +1010,7 @@ def train_trial(name, make_model, codec, ck_path):
         scaler.step(opt); scaler.update()
         info['bad'] = 0 if math.isfinite(tot) else info.get('bad', 0) + 1
         if info['bad']: print(f'  注意: step {gs} の loss が {tot}(fp16 のあふれ)')
-        assert info['bad'] < 20, 'fp16 の計算があふれ続けています。ここまでのログを Claude に渡してください'
+        assert info['bad'] < 20, 'FP16 のオーバーフローが続いたため停止しました。直前の学習ログを確認してください。'
         if gs - start == 19:
             sp = (time.time() - t0) / 20
             print(f'  {name}: 1ステップ {sp:.2f}秒 → 学習だけで残り約 {sp * (steps - gs) / 60:.0f}分(途中評価は別)/ GPU メモリ最大 {torch.cuda.max_memory_allocated() / 1e9:.1f}GB', flush=True)
@@ -1093,4 +1080,4 @@ import zipfile
 with zipfile.ZipFile('/kaggle/working/results_gpt2_lr1e4.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     for f in sorted(os.listdir(RESULT_DIR)):
         if f.endswith(('.csv', '.json', '.png')) and f != 'B_train_strip_samples.png': z.write(f'{RESULT_DIR}/{f}', f)
-print('→ Output の results_gpt2_lr1e4.zip を Claude に渡してください' + ('' if ALL_DONE else '(途中経過。続きを実行してください)') + ':', zipfile.ZipFile('/kaggle/working/results_gpt2_lr1e4.zip').namelist())
+print('出力ファイル results_gpt2_lr1e4.zip' + ('' if ALL_DONE else '(途中経過。続きを実行してください)') + ':', zipfile.ZipFile('/kaggle/working/results_gpt2_lr1e4.zip').namelist())

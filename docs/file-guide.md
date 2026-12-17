@@ -2,7 +2,7 @@
 
 This index explains each published file. Click a filename to inspect it.
 
-**Primary environment: Kaggle GPU (NVIDIA T4).** Training and main OCR evaluation use Kaggle; CPU preparation and Mac evaluation are supplementary. See the [reproduction guide](reproduction.md).
+For software requirements and hardware, see the [reproduction guide](reproduction.md).
 
 | Goal | Start here |
 |---|---|
@@ -32,7 +32,7 @@ Test inputs (data/test/), research outputs (examples/reports/) and software test
 |---|---|
 | [`docs/README.md`](../docs/README.md) | Documentation index and reading order. |
 | [`docs/overview.md`](../docs/overview.md) | Background, differences from prior work, pipeline and findings. |
-| [`docs/overview-ja.md`](../docs/overview-ja.md) | Compatibility link to the English overview. |
+| [`docs/overview-ja.md`](../docs/overview-ja.md) | Illustrated Japanese introduction, results and common questions. |
 | [`docs/method.md`](../docs/method.md) | Cropping, stroke extraction, synthetic data, detection and OCR. |
 | [`docs/history.md`](../docs/history.md) | Model development and experimental results by stage. |
 | [`docs/experiment-guide.md`](../docs/experiment-guide.md) | Descriptive model and detector names, original IDs and evaluation conditions. |
@@ -58,7 +58,7 @@ Test inputs (data/test/), research outputs (examples/reports/) and software test
 | File | Contents |
 |---|---|
 | [`examples/README.md`](../examples/README.md) | Examples, Kaggle scripts and the notebook inventory. |
-| [`examples/Preprocessing.ipynb`](../examples/Preprocessing.ipynb) | CPU demonstration using a generated geometric placeholder; not OCR evaluation. |
+| [`examples/Preprocessing.ipynb`](../examples/Preprocessing.ipynb) | Compare candidate boxes on a known pattern and a real photograph. |
 | [`examples/mac_eval/README.md`](../examples/mac_eval/README.md) | Supplementary Mac evaluation requirements, inputs and instructions. |
 | [`examples/mac_eval/detector.py`](../examples/mac_eval/detector.py) | Multi-scale baseline, stricter density filtering and added candidates, and log-intensity variant. |
 | [`examples/mac_eval/projection_detector.py`](../examples/mac_eval/projection_detector.py) | Projection-based variants including log intensity and gap splitting. |
@@ -82,6 +82,7 @@ Test inputs (data/test/), research outputs (examples/reports/) and software test
 | [`examples/reports/real_photos_gpt2_six_detectors.csv`](../examples/reports/real_photos_gpt2_six_detectors.csv) | 24 conditions from six detector methods and recognition/output settings. |
 | [`examples/reports/real_photos_qwen_detection_variants.csv`](../examples/reports/real_photos_qwen_detection_variants.csv) | 32 conditions covering fill threshold, group filtering and reading order. |
 | [`examples/reports/figures/README.md`](../examples/reports/figures/README.md) | Chart sources and evaluation conditions. |
+| [Detection example](../examples/reports/figures/detection_example.png) | Stroke strength, selected pixels and candidate boxes on photo 05346232. |
 | [`examples/reports/figures/decoder_comparison.svg`](../examples/reports/figures/decoder_comparison.svg) | Bar chart of GPT-2 and Qwen synthetic-column scores. |
 
 ## data/: datasets and evaluation input layout

@@ -2,13 +2,12 @@
 
 ## Main research environment: Kaggle GPU
 
-Kaggle Notebooks with NVIDIA T4 GPU acceleration were used mainly for model training and OCR evaluation. The CPU demonstration and Mac evaluation below are supplementary; they are not the main research execution environment. See [Kaggle workflow](../docs/reproduction.md) and [original experiment Python exports](../scripts/experiments/README.md).
+Training and OCR evaluation ran mainly on NVIDIA T4 GPUs. See the [Kaggle workflow](../docs/reproduction.md) for the required inputs.
 
-## Supplementary examples
-
+## Examples and results
 - [Visual guide](../data/synthetic/README.md) — compare engraving, shadows and cursive scripts, or [generate eight examples](synthetic_demo.py).
 
-- [Preprocessing.ipynb](Preprocessing.ipynb) — CPU demonstration of crop, CLAHE, stroke extraction and projection-based segmentation; uses a generated geometric placeholder, not a real inscription.
+- [Preprocessing.ipynb](Preprocessing.ipynb) — Compare the detector on a pattern with eight shapes and a real photo with five transcribed characters.
 - [Mac evaluation](mac_eval/README.md) — supplementary GPT-2 evaluation scripts and detector comparison.
 - [Original experiment Python exports](../scripts/experiments/README.md) — 11 training, preprocessing and evaluation scripts.
 - [Reports](reports/README.md) — tables, learning curves and results for the research experiments.
