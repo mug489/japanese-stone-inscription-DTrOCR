@@ -58,3 +58,5 @@ For 25 resized photographs, estimated candidate counts capped by reference chara
 ## Limitations
 
 Full original logs, images and per-photograph scores are not included. The GPT-2 model continued to 800,000 synthetic columns (original ID v10) is separate from the matched 16,000-step GPT-2 comparison.
+
+Result table headers and descriptive labels are provided in English. Numeric results are unchanged. Original base experiment identifiers are retained; translated suffixes describe the corresponding detector settings. These aggregate tables are for inspection, not guaranteed drop-in replacements for the original Japanese-keyed experiment outputs.
