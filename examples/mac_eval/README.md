@@ -11,3 +11,12 @@ PYTHONPATH=dtrocr:examples/mac_eval python examples/mac_eval/evaluate_projection
 ```
 
 The original 32-photo manifest contains unpublished transcriptions and is deliberately excluded. Supply authorized photographs, manifest and checkpoints separately. See [aggregate results](../reports/real_photos_gpt2_six_detectors.csv). The evaluation has not been rerun as part of publication.
+
+## File guide
+
+- [detector.py](detector.py) — 元のマルチスケール法、周辺密度フィルタと候補追加、その対数刻線版を比較する検出処理。
+- [projection_detector.py](projection_detector.py) — 投影法、対数刻線、列内の空白分割による検出方式。
+- [ocr.py](ocr.py) — GPT-2の学習済み重みを読み込み、画像から文字列を生成する推論処理。
+- [evaluate.py](evaluate.py) — 写真と正解ラベルを読み込み、マルチスケール系の3方式を評価してCER・LCSなどを計算する実行コード。
+- [evaluate_projection.py](evaluate_projection.py) — 投影法系の3方式を評価する実行コード。
+- [requirements.txt](requirements.txt) — Macでの評価に必要なPythonライブラリ。

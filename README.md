@@ -35,6 +35,8 @@ The original experiment identifiers (such as OCR v10 and detector v2) are differ
 
 ## Repository structure
 
+**[Complete file guide / 全ファイルの内容と役割](docs/file-guide.md)** — an index of the published files, including source code, experiment outputs and dataset documentation.
+
 | Directory | Description |
 |---|---|
 | [dtrocr/](dtrocr/README.md) | Research implementation: preprocessing, synthetic data, column detection and decoder model definitions |
