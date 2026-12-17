@@ -1,18 +1,18 @@
-# Data / データ
+# Datasets
 
 | Dataset | Purpose | Availability |
 |---|---|---|
-| Kuzushiji-Kanji / K-49 | くずし字学習・評価 | CODHの公開データを別途取得 |
-| Synthetic inscription columns | 合成石碑学習・評価 | 生成用データ・NPZ未掲載 |
-| Real stele photographs | 実環境評価・石の質感 | 元写真未掲載 |
-| Ground truth | 実写真の碑文評価 | 正解ファイル未掲載 |
+| Kuzushiji-Kanji / K-49 | Cursive character training and evaluation | Obtain separately from CODH |
+| Synthetic inscription columns | Synthetic OCR training and evaluation | Generated arrays and original datasets not published |
+| Real monument photographs | Real-world evaluation and stone textures | Raw photographs not published |
+| Ground truth | Real inscription evaluation | Reference transcriptions not published |
 
-学習・テストで石の写真、フォント、くずし字画像を分離する方針。同一碑の別写真も分離漏れがないよう確認する。実石碑の正解データは本人による入力と出典付き翻刻。AI生成の下書きは正解に使わない。
+Training and test materials are separated by stone photograph, font and cursive glyph source. Check that different photographs of the same monument do not leak across splits. Real-photo references use human transcription and attributed published transcriptions, not AI-generated readings.
 
-写真・翻刻・フォント・モデル重みは、公開許可、ライセンス、個人情報、撮影情報を確認したもののみ掲載する。KaggleやGoogle Driveの非公開リンクは掲載しない。大容量資産は別途配布を検討する。
+Photographs, transcriptions, fonts and model weights require review of redistribution permissions, licenses, personal information and photographic metadata. Private Kaggle or Google Drive links are not published. Large assets may require separate distribution.
 
-## Evaluation datasets / テストデータ
+## Evaluation datasets
 
-[テストデータの構成・配布状況](test/README.md)：実石碑32枚の内訳、合成列テスト、Kuzushijiの公式テストデータ、画像と正解ラベルの配置手順。実験集計とテスト入力データは別物です。
+See [test dataset structure and availability](test/README.md) for the 32 real photographs, synthetic columns, official Kuzushiji data, and image/label layout. Aggregate experiment results are not test inputs.
 
-[全ファイルの案内](../docs/file-guide.md)ではデータ集計CSVと実験結果CSVの役割を区別して説明しています。
+The [file guide](../docs/file-guide.md) distinguishes dataset summaries from experimental result tables.

@@ -14,9 +14,9 @@ The original 32-photo manifest contains unpublished transcriptions and is delibe
 
 ## File guide
 
-- [detector.py](detector.py) — 元のマルチスケール法、周辺密度フィルタと候補追加、その対数刻線版を比較する検出処理。
-- [projection_detector.py](projection_detector.py) — 投影法、対数刻線、列内の空白分割による検出方式。
-- [ocr.py](ocr.py) — GPT-2の学習済み重みを読み込み、画像から文字列を生成する推論処理。
-- [evaluate.py](evaluate.py) — 写真と正解ラベルを読み込み、マルチスケール系の3方式を評価してCER・LCSなどを計算する実行コード。
-- [evaluate_projection.py](evaluate_projection.py) — 投影法系の3方式を評価する実行コード。
-- [requirements.txt](requirements.txt) — Macでの評価に必要なPythonライブラリ。
+- [detector.py](detector.py) — original multi-scale detection, stricter surrounding-density filtering with additional candidates, and its log-intensity variant.
+- [projection_detector.py](projection_detector.py) — projection-based detection, log-intensity processing and gap splitting.
+- [ocr.py](ocr.py) — load trained GPT-2 weights and generate text from images.
+- [evaluate.py](evaluate.py) — load images and references, evaluate three multi-scale variants and calculate CER and LCS.
+- [evaluate_projection.py](evaluate_projection.py) — evaluate three projection variants.
+- [requirements.txt](requirements.txt) — Python dependencies for Mac evaluation.

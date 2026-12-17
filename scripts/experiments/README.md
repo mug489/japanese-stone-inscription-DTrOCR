@@ -4,16 +4,16 @@ Python exports of the original Kaggle notebooks, the primary research environmen
 
 | Script | Experiment |
 |---|---|
-| [01_kuzushiji_decoder_comparison_v2.py](01_kuzushiji_decoder_comparison_v2.py) | 日本語デコーダの予備比較実験。 |
-| [02_single_char_v4.py](02_single_char_v4.py) | 文字ごとの学習画像を増やし、ノイズ除去を行った1字認識実験。 |
-| [03_column_v7_planA_planB.py](03_column_v7_planA_planB.py) | 自動分割・1字認識と64×256入力による列認識を比較する実験。 |
-| [04_prep_v8_log_stroke_shadow.py](04_prep_v8_log_stroke_shadow.py) | 対数輝度による刻線抽出・影付き合成データの準備と検証。 |
-| [05_train_v8.py](05_train_v8.py) | 影に対応した20万合成列の学習実験。 |
-| [06_prep_v10_training_columns.py](06_prep_v10_training_columns.py) | 80万合成列の学習データ準備。 |
-| [07_train_v10.py](07_train_v10.py) | 80万合成列まで継続学習するGPT-2の実験。 |
-| [08_train_qwen_and_gpt2.py](08_train_qwen_and_gpt2.py) | 同じ学習ステップ数でQwen2.5とGPT-2を比較する実験。 |
-| [09_train_gpt2_lr1e4.py](09_train_gpt2_lr1e4.py) | GPT-2の学習率を1e-4にした比較実験。 |
-| [10_eval_real_steles_v10.py](10_eval_real_steles_v10.py) | 継続学習GPT-2による実石碑評価。 |
-| [11_eval_real_steles_qwen.py](11_eval_real_steles_qwen.py) | Qwen2.5による実石碑評価。 |
+| [01_kuzushiji_decoder_comparison_v2.py](01_kuzushiji_decoder_comparison_v2.py) | Preliminary Japanese decoder comparison |
+| [02_single_char_v4.py](02_single_char_v4.py) | Single-character OCR with additional examples per character and noise removal |
+| [03_column_v7_planA_planB.py](03_column_v7_planA_planB.py) | Compare automatic splitting and single-character OCR with 64 × 256 column recognition |
+| [04_prep_v8_log_stroke_shadow.py](04_prep_v8_log_stroke_shadow.py) | Log-intensity stroke extraction and shadowed synthetic data preparation |
+| [05_train_v8.py](05_train_v8.py) | Train the shadow-aware model using 200,000 synthetic columns |
+| [06_prep_v10_training_columns.py](06_prep_v10_training_columns.py) | Prepare 800,000 synthetic training columns |
+| [07_train_v10.py](07_train_v10.py) | Continue GPT-2 training on the 800,000-column dataset |
+| [08_train_qwen_and_gpt2.py](08_train_qwen_and_gpt2.py) | Compare GPT-2 and Qwen2.5 at matched training steps |
+| [09_train_gpt2_lr1e4.py](09_train_gpt2_lr1e4.py) | Compare GPT-2 at learning rate 1e-4 |
+| [10_eval_real_steles_v10.py](10_eval_real_steles_v10.py) | Evaluate the continued-training GPT-2 on real photographs |
+| [11_eval_real_steles_qwen.py](11_eval_real_steles_qwen.py) | Evaluate Qwen2.5 on real photographs |
 
 [Core modules](../../dtrocr/README.md) · [Results](../../examples/reports/README.md). Internal Kaggle identifiers and historical implementation comments may remain to preserve traceability; filenames and public report headings omit execution dates.

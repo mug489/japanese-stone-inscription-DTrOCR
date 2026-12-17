@@ -1,4 +1,4 @@
-# Evaluation datasets / テストデータ
+# Evaluation datasets
 
 This directory describes the datasets used to evaluate stone-inscription OCR. It does not yet contain the actual test photographs or reference transcriptions.
 
@@ -8,9 +8,9 @@ The original Mac evaluation manifest contains 32 vertical inscription photograph
 
 | Script | Photos | Reference characters |
 |---|---:|---:|
-| Regular (楷書) | 24 | 3,475 |
-| Cursive (くずし字) | 2 | 691 |
-| Mixed (混在) | 6 | 403 |
+| Regular | 24 | 3,475 |
+| Cursive | 2 | 691 |
+| Mixed | 6 | 403 |
 | Total | 32 | 4,569 |
 
 The original manifest identifies 26 raw photographs and 6 preprocessed (CLAHE) inputs. Do not substitute arbitrary resized photos: the input type affects preprocessing. The reference transcription follows right-to-left column order, with top-to-bottom reading within each column. The original transcription may contain column separators and unreadable-character markers; preserve the evaluator's normalization procedure.
