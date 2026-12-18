@@ -14,7 +14,7 @@ GPT-2 scored 43.2% on regular script in the [decoder comparison](decoder_compare
 
 ## Real photographs
 
-The [evaluation set](../../data/test/README.md) contains 26 regular and six mixed inscriptions with 4,569 reference characters. We retained all single-character predictions. Recall divides the number of in-order matches by the reference length. Precision divides it by the output length.
+The 31 newly labeled photos are excluded from these results. The [evaluation set](../../data/test/README.md) contains 26 regular and six mixed inscriptions with 4,569 reference characters. We retained all single-character predictions. Recall divides the number of in-order matches by the reference length. Precision divides it by the output length.
 
 ### Models
 

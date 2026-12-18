@@ -9,7 +9,7 @@ How much of an inscription can a computer read from a photograph without a perso
 | Topic | Guide |
 |---|---|
 | Experiment results | [Results and discussion](examples/reports/README.md) |
-| 67 source photographs and synthetic images | [Datasets](data/README.md) |
+| 98 source photographs and synthetic images | [Datasets](data/README.md) |
 | How we simulate carved text | [Synthetic examples](data/synthetic/cpu_samples/README.md) |
 | Images used for training | [Training samples](data/synthetic/train_samples/README.md) |
 | Training and evaluation | [Notebook guide](notebooks/README.md) |
@@ -29,7 +29,7 @@ The two model columns show character scores (1 − CER) after 16,000 steps on th
 
 ### Real photographs
 
-The evaluation covered 32 photos with 4,569 reference characters. Of these photos, 26 show regular script and six show mixed script.
+The [public collection](data/real_steles/index.md) now includes 63 labeled photos (7,027 normalized characters). The following results cover the historical set of 32 photos with 4,569 reference characters. Of these photos, 26 show regular script and six show mixed script.
 
 | Model | Output characters | Recall | Precision |
 |---|---:|---:|---:|

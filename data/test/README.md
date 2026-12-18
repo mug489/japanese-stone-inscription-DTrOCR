@@ -2,7 +2,22 @@
 
 This directory describes the datasets used to evaluate stone-inscription OCR. The [photo index](../real_steles/index.md) links to the public images and both transcription files.
 
-## Real stone inscriptions
+## Current reference data
+
+The transcription sheet contains 70 nonblank entries. The [public collection](../real_steles/index.md) contains 98 photos with 63 transcriptions and 35 blank entries. Seven sheet entries are outside this release. The 63 public references come from 25 rows in the [initial CSV](../real_steles/transcriptions.csv) and all 38 rows in the [additional CSV](../real_steles/transcriptions_additional.csv).
+
+| Script | Labeled photos | Normalized characters |
+|---|---:|---:|
+| Regular | 51 | 6,141 |
+| Mixed | 10 | 776 |
+| Cursive | 2 | 110 |
+| Total | 63 | 7,027 |
+
+[Public reference counts](public_transcriptions_summary.csv) count photos, including different views of the same monument. We apply NFKC normalization and remove whitespace, selected punctuation, column separators and unreadable markers.
+
+The last 31 additions include 25 regular, four mixed and two cursive photos (2,458 characters). The notes identify five pairs of views of the same monument. IMG_9730 shows a printed information board. These 31 photos were outside the reported evaluation.
+
+## Historical evaluation (32 photographs)
 
 The Mac evaluation covered 32 vertical inscription photographs and 4,569 reference characters. See [dataset summary](real_steles_summary.csv) and [input-type summary](real_steles_input_types.csv).
 
@@ -27,13 +42,13 @@ data/test/real_steles/
 
 Use the [manifest header](real_steles_manifest_template.csv), matching the columns required by the [Mac evaluation scripts](../../notebooks/06_mac_eval/README.md). Each image must correspond to exactly one manifest row. The empty template is not the original reference transcription and cannot reproduce the benchmark.
 
-Of the [67 source photographs](../real_steles/index.md), 32 have reference text. The evaluation used these inputs for the corresponding inscriptions:
+The historical evaluation used the following inputs.
 
 - 19 separate high-resolution photographs of the same monuments as 19 of the initial 60. These alternate photographs are unavailable.
 - Six public CLAHE images from the initial set (DBBA89C0, 835622EF, 95E3298F, C06D3000, D79481BA and PXL_20260705_072339797).
-- Seven [additional photographs](../real_steles/original/) identified in the [additional CSV](../real_steles/transcriptions_additional.csv).
+- Seven [additional photographs](../real_steles/original/) listed in the first seven data rows of the [additional CSV](../real_steles/transcriptions_additional.csv).
 
-The [public evaluation notebook](../../notebooks/README.md) reads only the initial 60 CLAHE files and scores the 25 nonblank references (3,627 normalized characters). It skips the seven additional photos. The Mac evaluator requires the exact 32-photo manifest.
+The [public evaluation notebook](../../notebooks/README.md) reads only the initial 60 CLAHE files and scores the 25 nonblank references (3,627 normalized characters). It skips all 38 additional photos. The Mac evaluator requires the exact 32-photo manifest.
 
 
-The 25 references contain 3,627 characters after normalization. See the [results](../../examples/reports/README.md) and the [earlier dataset description](https://github.com/mug489/japanese-stone-inscription-DTrOCR/blob/6d8599f9a28264d013eef712fc45e4cc69b71b8c/data/test/README.md).
+See the [results](../../examples/reports/README.md) and the [earlier dataset description](https://github.com/mug489/japanese-stone-inscription-DTrOCR/blob/6d8599f9a28264d013eef712fc45e4cc69b71b8c/data/test/README.md).

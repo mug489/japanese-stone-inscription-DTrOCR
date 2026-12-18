@@ -2,7 +2,7 @@
 
 [Dataset guide](../README.md) · [Initial CSV](transcriptions.csv) · [Additional CSV](transcriptions_additional.csv) · [Evaluation inputs](../test/README.md)
 
-Each row represents one of the 67 source photographs. The last seven have no published CLAHE version.
+Each row represents one of the 98 source photographs. Of these, 63 have reference text and 35 do not. The last 38 have no published CLAHE version.
 
 | Source photograph | CLAHE image | Script | Reference text |
 |---|---|---|---|
@@ -73,3 +73,34 @@ Each row represents one of the 67 source photographs. The last seven have no pub
 | [IMG_9690.jpg](original/IMG_9690.jpg) | — | Regular | Yes |
 | [IMG_9735.jpg](original/IMG_9735.jpg) | — | Regular | Yes |
 | [IMG_9739.jpg](original/IMG_9739.jpg) | — | Regular | Yes |
+| [IMG_9730.jpg](original/IMG_9730.jpg) | — | Regular | Yes |
+| [IMG_9732.jpg](original/IMG_9732.jpg) | — | Regular | Yes |
+| [IMG_9733.jpg](original/IMG_9733.jpg) | — | Regular | Yes |
+| [IMG_9738.jpg](original/IMG_9738.jpg) | — | Regular | Yes |
+| [IMG_9749.jpg](original/IMG_9749.jpg) | — | Regular | Yes |
+| [IMG_9750.jpg](original/IMG_9750.jpg) | — | Regular | Yes |
+| [IMG_9751.jpg](original/IMG_9751.jpg) | — | Regular | Yes |
+| [IMG_9752.jpg](original/IMG_9752.jpg) | — | Regular | Yes |
+| [IMG_9754.jpg](original/IMG_9754.jpg) | — | Regular | Yes |
+| [IMG_9755.jpg](original/IMG_9755.jpg) | — | Regular | Yes |
+| [IMG_9757.jpg](original/IMG_9757.jpg) | — | Regular | Yes |
+| [IMG_9758.jpg](original/IMG_9758.jpg) | — | Regular | Yes |
+| [IMG_9759.jpg](original/IMG_9759.jpg) | — | Regular | Yes |
+| [IMG_9760.jpg](original/IMG_9760.jpg) | — | Regular | Yes |
+| [IMG_9761.jpg](original/IMG_9761.jpg) | — | Regular | Yes |
+| [IMG_9762.jpg](original/IMG_9762.jpg) | — | Mixed | Yes |
+| [IMG_9763.jpg](original/IMG_9763.jpg) | — | Regular | Yes |
+| [IMG_9768.jpg](original/IMG_9768.jpg) | — | Regular | Yes |
+| [IMG_9769.jpg](original/IMG_9769.jpg) | — | Regular | Yes |
+| [IMG_9770.jpg](original/IMG_9770.jpg) | — | Cursive | Yes |
+| [IMG_9771.jpg](original/IMG_9771.jpg) | — | Cursive | Yes |
+| [IMG_9774.jpg](original/IMG_9774.jpg) | — | Mixed | Yes |
+| [IMG_9776.jpg](original/IMG_9776.jpg) | — | Regular | Yes |
+| [IMG_9777.jpg](original/IMG_9777.jpg) | — | Regular | Yes |
+| [IMG_9797.jpg](original/IMG_9797.jpg) | — | Regular | Yes |
+| [IMG_9798.jpg](original/IMG_9798.jpg) | — | Regular | Yes |
+| [IMG_9799.jpg](original/IMG_9799.jpg) | — | Regular | Yes |
+| [IMG_9800.jpg](original/IMG_9800.jpg) | — | Regular | Yes |
+| [IMG_9805.jpg](original/IMG_9805.jpg) | — | Regular | Yes |
+| [IMG_9807.jpg](original/IMG_9807.jpg) | — | Mixed | Yes |
+| [IMG_9808.jpg](original/IMG_9808.jpg) | — | Mixed | Yes |
