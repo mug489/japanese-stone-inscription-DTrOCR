@@ -1,8 +1,8 @@
-# Public photo index (98 of 152 records)
+# Public photo index (145 of 152 records)
 
 [Dataset guide](../README.md) · [Initial CSV](transcriptions.csv) · [Additional CSV](transcriptions_additional.csv) · [Evaluation inputs](../test/README.md)
 
-This index covers the 98 published photographs. The other 54 filenames in the worksheet are outside this release. Of these, 63 have reference text and 35 do not. The last 38 have no published CLAHE version.
+Of the 145 published photographs, 63 have reference text and 82 do not. Exclude the latter from OCR scoring. Only the initial 60 have published CLAHE versions.
 
 | Source photograph | CLAHE image | Script | Reference text |
 |---|---|---|---|
@@ -104,3 +104,50 @@ This index covers the 98 published photographs. The other 54 filenames in the wo
 | [IMG_9805.jpg](original/IMG_9805.jpg) | — | Regular | Yes |
 | [IMG_9807.jpg](original/IMG_9807.jpg) | — | Mixed | Yes |
 | [IMG_9808.jpg](original/IMG_9808.jpg) | — | Mixed | Yes |
+| [IMG_9402.jpg](original/IMG_9402.jpg) | — | Cursive | No |
+| [IMG_9731.jpg](original/IMG_9731.jpg) | — | Regular | No |
+| [IMG_9734.jpg](original/IMG_9734.jpg) | — | Cursive | No |
+| [IMG_9736.jpg](original/IMG_9736.jpg) | — | Cursive | No |
+| [IMG_9737.jpg](original/IMG_9737.jpg) | — | Cursive | No |
+| [IMG_9740.jpg](original/IMG_9740.jpg) | — | Regular | No |
+| [IMG_9741.jpg](original/IMG_9741.jpg) | — | Regular | No |
+| [IMG_9742.jpg](original/IMG_9742.jpg) | — | Mixed | No |
+| [IMG_9743.jpg](original/IMG_9743.jpg) | — | Regular | No |
+| [IMG_9744.jpg](original/IMG_9744.jpg) | — | Mixed | No |
+| [IMG_9745.jpg](original/IMG_9745.jpg) | — | Mixed | No |
+| [IMG_9746.jpg](original/IMG_9746.jpg) | — | Mixed | No |
+| [IMG_9747.jpg](original/IMG_9747.jpg) | — | Mixed | No |
+| [IMG_9748.jpg](original/IMG_9748.jpg) | — | Cursive | No |
+| [IMG_9753.jpg](original/IMG_9753.jpg) | — | Mixed | No |
+| [IMG_9756.jpg](original/IMG_9756.jpg) | — | Cursive | No |
+| [IMG_9764.jpg](original/IMG_9764.jpg) | — | Regular | No |
+| [IMG_9765.jpg](original/IMG_9765.jpg) | — | Regular | No |
+| [IMG_9766.jpg](original/IMG_9766.jpg) | — | Mixed | No |
+| [IMG_9767.jpg](original/IMG_9767.jpg) | — | Mixed | No |
+| [IMG_9778.jpg](original/IMG_9778.jpg) | — | Regular | No |
+| [IMG_9779.jpg](original/IMG_9779.jpg) | — | Mixed | No |
+| [IMG_9780.jpg](original/IMG_9780.jpg) | — | Mixed | No |
+| [IMG_9781.jpg](original/IMG_9781.jpg) | — | Cursive | No |
+| [IMG_9782.jpg](original/IMG_9782.jpg) | — | Cursive | No |
+| [IMG_9783.jpg](original/IMG_9783.jpg) | — | Cursive | No |
+| [IMG_9784.jpg](original/IMG_9784.jpg) | — | Cursive | No |
+| [IMG_9785.jpg](original/IMG_9785.jpg) | — | Regular | No |
+| [IMG_9787.jpg](original/IMG_9787.jpg) | — | Regular | No |
+| [IMG_9788.jpg](original/IMG_9788.jpg) | — | Regular | No |
+| [IMG_9789.jpg](original/IMG_9789.jpg) | — | Unspecified | No |
+| [IMG_9790.jpg](original/IMG_9790.jpg) | — | Unspecified | No |
+| [IMG_9791.jpg](original/IMG_9791.jpg) | — | Unspecified | No |
+| [IMG_9792.jpg](original/IMG_9792.jpg) | — | Unspecified | No |
+| [IMG_9793.jpg](original/IMG_9793.jpg) | — | Unspecified | No |
+| [IMG_9794.jpg](original/IMG_9794.jpg) | — | Regular | No |
+| [IMG_9795.jpg](original/IMG_9795.jpg) | — | Regular | No |
+| [IMG_9796.jpg](original/IMG_9796.jpg) | — | Regular | No |
+| [IMG_9806.jpg](original/IMG_9806.jpg) | — | Mixed | No |
+| [IMG_9809.jpg](original/IMG_9809.jpg) | — | Unspecified | No |
+| [IMG_9810.jpg](original/IMG_9810.jpg) | — | Unspecified | No |
+| [IMG_9811.jpg](original/IMG_9811.jpg) | — | Unspecified | No |
+| [IMG_9812.jpg](original/IMG_9812.jpg) | — | Unspecified | No |
+| [IMG_9813.jpg](original/IMG_9813.jpg) | — | Cursive | No |
+| [IMG_9814.jpg](original/IMG_9814.jpg) | — | Cursive | No |
+| [IMG_9815.jpg](original/IMG_9815.jpg) | — | Regular | No |
+| [IMG_9816.jpg](original/IMG_9816.jpg) | — | Unspecified | No |
