@@ -1,5 +1,7 @@
 # Research datasets
 
+The workbook lists 152 photographs. Of these, 98 are public and 54 are outside this repository. See the [transcription breakdown](test/README.md).
+
 | Dataset | Contents |
 |---|---|
 | [Real inscriptions](real_steles/index.md) | 98 source photos, 63 with reference text and 35 without, plus 60 preprocessed versions |

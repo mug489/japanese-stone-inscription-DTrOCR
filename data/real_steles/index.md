@@ -1,8 +1,8 @@
-# Photo index
+# Public photo index (98 of 152 records)
 
 [Dataset guide](../README.md) · [Initial CSV](transcriptions.csv) · [Additional CSV](transcriptions_additional.csv) · [Evaluation inputs](../test/README.md)
 
-Each row represents one of the 98 source photographs. Of these, 63 have reference text and 35 do not. The last 38 have no published CLAHE version.
+This index covers the 98 published photographs. The other 54 filenames in the worksheet are outside this release. Of these, 63 have reference text and 35 do not. The last 38 have no published CLAHE version.
 
 | Source photograph | CLAHE image | Script | Reference text |
 |---|---|---|---|
