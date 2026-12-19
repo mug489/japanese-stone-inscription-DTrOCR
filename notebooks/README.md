@@ -1,6 +1,6 @@
 # Kaggle and Colab notebooks
 
-The 23 notebooks trace the experiments from the first decoder comparison to real photographs. They include unsuccessful runs such as v1 and v6. Each opening cell summarizes the experiment. Filename suffixes distinguish revisions. The full training arrays and checkpoints must be supplied separately.
+The 24 notebooks trace the experiments from the first decoder comparison to real photographs. They include unsuccessful runs such as v1 and v6. Each opening cell summarizes the experiment. Filename suffixes distinguish revisions. The full training arrays and checkpoints must be supplied separately.
 
 The public v9 preparation and training notebooks and the Qwen detector comparison use [60 preprocessed images](../data/real_steles/index.md). Attach `transcriptions.csv` and `batch_output/final/` side by side in Kaggle. The detector comparison scores the 25 labeled images. See the [evaluation breakdown](../data/test/README.md).
 
@@ -41,6 +41,12 @@ The 12-hour Kaggle session limit required four runs. Resume from saved checkpoin
 - [Qwen2.5 and GPT-2 · Final run](04_decoder_comparison_qwen_gpt2/stele_qwen16k_kaggle_1125-1.ipynb) — Select the checkpoint with the greatest step count, finish 16,000 Qwen steps and train GPT-2 at 5e-5. The regular-script scores were 92.8% for Qwen and 8.9% for GPT-2.
 
 ## 5. Evaluation on photographs
+
+[Compare GPT-2 v10 and Qwen2.5 on 68 photographs](05_real_stele_eval/stele_real_eval_compare_gpt2_qwen.ipynb) · [CSV](../examples/reports/compare_68/summary.csv)
+
+Of 70 transcribed photos in the workbook, 68 qualified. Two cursive photographs were excluded. Regular script accounts for 54 photos and 6,302 characters, and mixed script for 14 photos and 834 characters. The original 32 contribute 4,569 characters and the additional 36 contribute 2,567. Inputs comprise 19 alternate high-resolution views, six preprocessed images and 43 new photographs.
+
+The recorded run used a reference table embedded in the notebook. All 68 normalized references and script labels matched the workbook. The public release omits the embedded table, private images and per-photo text. The 63 public transcriptions include two cursive entries and exclude seven references used here. The public files alone cannot reproduce the run.
 
 - [Real photographs · GPT-2](05_real_stele_eval/stele_real_eval_kaggle_1122.ipynb) — Detect and read text with the trained GPT-2 column model. Compare predictions with the reference transcriptions for 32 photos. The v10 baseline produced 2,873 characters with 18.1% recall and 28.9% precision.
 - [Real photographs · Qwen2.5 detector variants](05_real_stele_eval/stele_real_eval_qwen_detect_kaggle_1212.ipynb) — Hold the model fixed. Compare the baseline, reduce minimum fill from 0.6 to 0.3, remove isolated groups and finally order fragments from top to bottom within each right-to-left column. The recorded 32-photo results changed from 20.31% recall and 13.82% precision to 22.46% and 23.91%. The public notebook scores 25 preprocessed photos (3,627 characters). Its inputs differ from the historical 32 photos (4,569 characters).

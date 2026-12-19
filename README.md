@@ -29,15 +29,20 @@ The two model columns show character scores (1 − CER) after 16,000 steps on th
 
 ### Real photographs
 
-The workbook lists 152 photographs, 70 with transcriptions. Of the [145 public photographs](data/real_steles/index.md), 63 have transcriptions (7,027 normalized characters) and 82 have no reference text. The following results cover the historical set of 32 photos with 4,569 reference characters. Of these photos, 26 show regular script and six show mixed script.
+The new comparison uses **68 photographs and 7,136 reference characters** (54 regular and 14 mixed). Both models read the same detected regions for each detector. The 68 photos include the original 32 and 36 more.
 
-| Model | Output characters | Recall | Precision |
-|---|---:|---:|---:|
-| GPT-2 (v10) | 2,873 | 18.1% | 28.9% |
-| Qwen2.5 | 6,714 | 20.3% | 13.8% |
-| Qwen2.5 with improved column detection and reading order | 4,291 | 22.46% | 23.91% |
+The table shows the improved detector with one character per region. The confidence threshold is −0.5.
 
-Recall measures the share of reference characters matched in order. Precision measures the share of output characters matched in order. These metrics cannot be compared directly with the synthetic character score. See the [evaluation inputs](data/test/README.md) for the photo breakdown.
+| Model | Detector | Unit | Output filter | Output | Matches | Recall | Precision | F1 | CER |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| GPT-2 v10 | improved | single | all | 4058 | 1537 | 21.54% | 37.88% | 27.46% | 92.39% |
+| GPT-2 v10 | improved | single | high confidence | 2262 | 1451 | 20.33% | 64.15% | 30.88% | 81.81% |
+| Qwen2.5 | improved | single | all | 8170 | 1709 | 23.95% | 20.92% | 22.33% | 125.87% |
+| Qwen2.5 | improved | single | high confidence | 2485 | 1575 | 22.07% | 63.38% | 32.74% | 80.23% |
+
+The highest F1 across 16 conditions was **32.74%** for Qwen2.5 with improved detection, single-character recognition and confidence filtering. Keeping all predictions in that setting gave the highest recall (23.95%). GPT-2 with improved detection and high-confidence groups of up to four characters gave the highest precision (78.93%).
+
+[All 16 conditions](examples/reports/README.md) · [Evaluation data](data/test/README.md) · [Comparison notebook](notebooks/05_real_stele_eval/stele_real_eval_compare_gpt2_qwen.ipynb)
 
 ## Environment
 

@@ -27,6 +27,14 @@ All 82 photos without reference text are available for inspection and preprocess
 
 The 31 labeled photos in data rows 8–38 of the additional CSV include 25 regular, four mixed and two cursive photos (2,458 characters). The notes identify five pairs of views of the same monument. IMG_9730 shows a printed information board. These 31 photos were outside the reported evaluation.
 
+## New comparison on 68 photographs
+
+Of 70 transcribed photos in the workbook, 68 qualified. Two cursive photographs were excluded. Regular script accounts for 54 photos and 6,302 characters, and mixed script for 14 photos and 834 characters. The original 32 contribute 4,569 characters and the additional 36 contribute 2,567. Inputs comprise 19 alternate high-resolution views, six preprocessed images and 43 new photographs.
+
+The recorded run used a reference table embedded in the notebook. All 68 normalized references and script labels matched the workbook. The public release omits the embedded table, private images and per-photo text. The 63 public transcriptions include two cursive entries and exclude seven references used here. The public files alone cannot reproduce the run.
+
+[Results](../../examples/reports/README.md)
+
 ## Historical evaluation (32 photographs)
 
 The Mac evaluation covered 32 vertical inscription photographs and 4,569 reference characters. See [dataset summary](real_steles_summary.csv) and [input-type summary](real_steles_input_types.csv).
@@ -58,7 +66,7 @@ The historical evaluation used the following inputs.
 - Six public CLAHE images from the initial set (DBBA89C0, 835622EF, 95E3298F, C06D3000, D79481BA and PXL_20260705_072339797).
 - Seven [additional photographs](../real_steles/original/) listed in the first seven data rows of the [additional CSV](../real_steles/transcriptions_additional.csv).
 
-The [public evaluation notebook](../../notebooks/README.md) reads only the initial 60 CLAHE files and scores the 25 nonblank references (3,627 normalized characters). It skips all 85 additional photos. The Mac evaluator requires the exact 32-photo manifest.
+The [earlier detection notebook](../../notebooks/README.md) reads only the initial 60 CLAHE files and scores the 25 nonblank references (3,627 normalized characters). It skips all 85 additional photos. The Mac evaluator requires the exact 32-photo manifest.
 
 
 See the [results](../../examples/reports/README.md) and the [earlier dataset description](https://github.com/mug489/japanese-stone-inscription-DTrOCR/blob/6d8599f9a28264d013eef712fc45e4cc69b71b8c/data/test/README.md).
