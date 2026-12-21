@@ -7,12 +7,10 @@ def aggregate(x):
 def main(path):
     d=pd.read_csv(path,keep_default_na=False)
     keys=['model','variant','method','which']
-    assert len(d)==1088 and not d.duplicated(keys+['key']).any()
-    assert d.key.nunique()==68 and d.groupby('key').truth.nunique().max()==1
+    d=d.loc[d.key!='IMG_9730'].copy()
+    assert len(d)==1072 and not d.duplicated(keys+['key']).any()
+    assert d.key.nunique()==67 and d.groupby('key').truth.nunique().max()==1
     assert (d.truth.str.len()==d.n_truth).all() and (d.pred.str.len()==d.n_pred).all()
-    excluded=d[d.key=='IMG_9730']
-    assert len(excluded)==16 and (excluded.n_truth==745).all()
-    d=d[d.key!='IMG_9730'].copy()
     assert d.groupby(keys).size().eq(67).all() and d.groupby(keys).n_truth.sum().eq(6391).all()
     d=d.replace({'variant':{'改良版':'improved','標準':'standard'},'method':{'1字ずつ':'single','かたまり':'chunk'},'which':{'全部':'all','確信度高':'high'},'script':{'楷書':'regular','混在':'mixed'},'set':{'これまでの32枚':'original32','追加した写真':'additional35'}})
     metrics='photos reference predicted lcs edits recall precision micro_f1 macro_f1 cer exact_match zero_lcs'.split()

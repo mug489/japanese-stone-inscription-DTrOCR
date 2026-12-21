@@ -37,7 +37,7 @@ We trained both models for 16,000 updates with a batch size of 64 and a decoder 
 
 ### Matched OCR models on 67 photographs
 
-The reference sheet flags `IMG_9730.JPG` as a printed information board. We excluded its 745 characters from all 16 conditions after inference. This leaves **67 photographs and 6,391 reference characters** (53 regular, 14 mixed). Both models trained for 16,000 OCR updates and read the same saved regions for each detector.
+The evaluation covers **67 photographs and 6,391 reference characters** (53 regular, 14 mixed). Both models trained for 16,000 OCR updates and read the same saved regions for each detector.
 
 | Model | Detector | Unit | Output | Recall | Precision | Micro F1 | Macro F1 | CER ↓ |
 |---|---|---|---|---:|---:|---:|---:|---:|

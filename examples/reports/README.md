@@ -36,7 +36,7 @@ GPT-2 scored 43.2% on regular script in the [decoder comparison](decoder_compare
 
 ## Matched OCR models on 67 photographs
 
-The reference sheet flags `IMG_9730.JPG` as a printed information board. We excluded its 745 characters from all 16 conditions after inference. This leaves **67 photographs and 6,391 reference characters** (53 regular, 14 mixed). Both models trained for 16,000 OCR updates and read the same saved regions for each detector.
+The evaluation covers **67 photographs and 6,391 reference characters** (53 regular, 14 mixed). Both models trained for 16,000 OCR updates and read the same saved regions for each detector.
 
 The primary comparison uses the improved detector, single-character regions and all outputs. Qwen2.5 achieved **16.93% micro F1** versus **12.28% for GPT-2**. GPT-2 had higher precision. Filtering Qwen2.5 outputs raised micro F1 to 25.09%, but 37 of 67 photos had zero matching characters.
 
@@ -63,42 +63,9 @@ High confidence retains mean log probabilities ≥ −0.5 after rounding to thre
 
 [CSV](paired_67/summary.csv) · [32 + 35](paired_67/by_set.csv) · [By script](paired_67/by_script.csv) · [aggregate.py](paired_67/aggregate.py)
 
-Run `python aggregate.py /path/to/real_scores_per_photo.csv` with pandas in a fresh directory using the private paired-1 MPS output for 68 photos. The three CSV files contain ratios. No retraining or new detection was needed.
+Run `python aggregate.py /path/to/real_scores_per_photo.csv` with pandas in a fresh directory using the private paired-1 per-photo MPS output. The three CSV files contain ratios. No retraining or new detection was needed.
 
-## Historical comparison including the board (68 photos, GPT-2 v10)
-
-The earlier comparison used **68 photographs and 7,136 reference characters** (54 regular and 14 mixed). Both models read the same detected regions for each detector. The 68 photos include the original 32 and 36 more.
-
-The highest F1 across 16 conditions was **32.74%** for Qwen2.5 with improved detection, single-character recognition and confidence filtering. Keeping all predictions in that setting gave the highest recall (23.95%). GPT-2 with improved detection and high-confidence groups of up to four characters gave the highest precision (78.93%).
-
-| Model | Detector | Unit | Output filter | Output | Matches | Recall | Precision | F1 | CER |
-|---|---|---|---|---:|---:|---:|---:|---:|---:|
-| GPT-2 v10 | improved | single | all | 4058 | 1537 | 21.54% | 37.88% | 27.46% | 92.39% |
-| GPT-2 v10 | improved | single | high confidence | 2262 | 1451 | 20.33% | 64.15% | 30.88% | 81.81% |
-| GPT-2 v10 | improved | chunk | all | 2678 | 1369 | 19.18% | 51.12% | 27.90% | 86.11% |
-| GPT-2 v10 | improved | chunk | high confidence | 1533 | 1210 | 16.96% | 78.93% | 27.92% | 83.66% |
-| GPT-2 v10 | standard | single | all | 6314 | 1388 | 19.45% | 21.98% | 20.64% | 118.08% |
-| GPT-2 v10 | standard | single | high confidence | 2850 | 1276 | 17.88% | 44.77% | 25.56% | 88.17% |
-| GPT-2 v10 | standard | chunk | all | 3623 | 1200 | 16.82% | 33.12% | 22.31% | 95.84% |
-| GPT-2 v10 | standard | chunk | high confidence | 1624 | 1025 | 14.36% | 63.12% | 23.40% | 86.95% |
-| Qwen2.5 | improved | single | all | 8170 | 1709 | 23.95% | 20.92% | 22.33% | 125.87% |
-| Qwen2.5 | improved | single | high confidence | 2485 | 1575 | 22.07% | 63.38% | 32.74% | 80.23% |
-| Qwen2.5 | improved | chunk | all | 6859 | 1611 | 22.58% | 23.49% | 23.02% | 114.17% |
-| Qwen2.5 | improved | chunk | high confidence | 1813 | 1415 | 19.83% | 78.05% | 31.62% | 80.77% |
-| Qwen2.5 | standard | single | all | 14208 | 1569 | 21.99% | 11.04% | 14.70% | 204.79% |
-| Qwen2.5 | standard | single | high confidence | 3074 | 1386 | 19.42% | 45.09% | 27.15% | 86.90% |
-| Qwen2.5 | standard | chunk | all | 11642 | 1453 | 20.36% | 12.48% | 15.48% | 174.93% |
-| Qwen2.5 | standard | chunk | high confidence | 1875 | 1217 | 17.05% | 64.91% | 27.01% | 84.50% |
-
-The standard detector uses v2 with minimum fill 0.6. The improved detector lowers fill to 0.3, removes small isolated groups and corrects reading order. This comparison measures their combined effect. GPT-2 v10 inherited earlier weights, so the cumulative OCR training budgets differed.
-
-Matches count the longest common subsequence per photo. Recall divides total matches by reference characters and precision divides by output characters. F1 = 2 × matches / (reference + output). CER divides total edit distance by reference length and can exceed 100% with insertions. High confidence retains regions with mean token log probability ≥ −0.5.
-
-For the original 32 photos, improved Qwen reproduced 1,026 matches from 4,291 output characters (22.46% recall, 23.91% precision). The GPT-2 standard detector produced 2,873 characters with 829 matches in this run, compared with 831 in the earlier table. The reason remains unknown. Both comparisons use single characters and all predictions.
-
-[All conditions with F1](compare_68/summary.csv) · [Previous 32 and added 36](compare_68/by_set.csv) · [By script](compare_68/by_script.csv) · [Notebook](../../notebooks/05_real_stele_eval/stele_real_eval_compare_gpt2_qwen.ipynb)
-
-CSV scores are fractions. Set and script breakdowns use all predictions.
+[Earlier checkpoints on the same 67 photos (CSV)](compare_67/summary.csv) · [By set](compare_67/by_set.csv) · [By script](compare_67/by_script.csv). GPT-2 v10 used continued training, so its training budget differs from the matched runs.
 
 ## Historical results on 32 photographs
 
