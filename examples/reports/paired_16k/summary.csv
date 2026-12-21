@@ -1,0 +1,6 @@
+test,samples,metric,gpt2_percent,qwen25_percent
+Regular,322,1 − CER,13.8,92.1
+Cursive,325,1 − CER,20.0,75.4
+Mixed,340,1 − CER,14.6,79.7
+Clean regular,300,1 − CER,21.3,95.9
+Kuzushiji-Kanji,1000,Exact match,53.7,96.8

@@ -1,0 +1,27 @@
+{
+  "config": {
+    "validation": "25ba10ef54bcf9a2f65c7fc885f3f62f4247122a9ec4cd2073ca7aa5619633b9",
+    "steps": 16000,
+    "batch": 64,
+    "seed": 0,
+    "lr": 5e-05,
+    "new_lr": 0.001,
+    "warmup": 200,
+    "patch": [
+      8,
+      8
+    ],
+    "version": "paired-1"
+  },
+  "mid": "Qwen/Qwen2.5-0.5B",
+  "step": 16000,
+  "chain": "0f272d3ea919bb71fe3f3e7d19a74375366bff2bf598a916b90e424abe6ec1ec",
+  "validation_scores": {
+    "step": 16000,
+    "cer_楷書": 0.07858048162230671,
+    "cer_くずし字": 0.24645161290322581,
+    "cer_混在": 0.20270270270270271,
+    "cer_きれいな列・楷書": 0.04084321475625823,
+    "kkanji_1000": 0.968
+  }
+}

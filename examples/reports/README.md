@@ -1,6 +1,24 @@
 # Results and discussion
 
-## Synthetic columns
+## Matched training on synthetic columns
+
+We trained both models for 16,000 updates with a batch size of 64 and a decoder learning rate of 5e-5. The training sequence and validation fingerprints match. Qwen2.5 scored higher on all five tests in this run.
+
+| Test | Samples | Metric | GPT-2 | Qwen2.5-0.5B |
+|---|---:|---|---:|---:|
+| Regular | 322 | 1 − CER | 13.8% | 92.1% |
+| Cursive | 325 | 1 − CER | 20.0% | 75.4% |
+| Mixed | 340 | 1 − CER | 14.6% | 79.7% |
+| Clean regular | 300 | 1 − CER | 21.3% | 95.9% |
+| Kuzushiji-Kanji | 1000 | Exact match | 53.7% | 96.8% |
+
+Each model started from its pretrained language model. We matched the OCR training schedule (seed 0, 200 warmup steps, learning rate 1e-3 for new parameters, 8 × 8 patches). Each model saw 1,024,000 training examples including repeats. Each ran once. Model size, vocabulary and pretraining differ, so the scores cannot isolate the effect of architecture.
+
+The first four rows measure 1 − character error rate across columns. The last row measures exact matches on individual characters. The saved scores lack per-column predictions, so we cannot recover LCS precision, recall or F1. The earlier run used different learning rates and different sample counts for cursive and mixed columns. Differences across runs cannot be attributed to learning rate alone.
+
+[CSV](paired_16k/summary.csv) · [GPT-2 JSON](paired_16k/fair_gpt2.json) · [Qwen JSON](paired_16k/fair_qwen.json) · [Synthetic stats](paired_16k/synthetic_stats.json)
+
+## Earlier synthetic comparison with different learning rates
 
 | Script | Columns | GPT-2 score | Qwen2.5 score | Qwen exact match |
 |---|---:|---:|---:|---:|
@@ -10,9 +28,11 @@
 
 Each decoder trained for 16,000 steps. Character score is 1 − CER. Exact match counts entire columns read correctly. Learning rates were 1e-4 for GPT-2 and 5e-5 for Qwen.
 
-GPT-2 scored 43.2% on regular script in the [decoder comparison](decoder_compare_table.csv). In the [development series](column_progress.csv), v10 inherited v9 weights and trained for another 16,000 steps on 800,000 columns. That longer training history yielded about 81%. We use 43.2% for the matched step comparison.
+GPT-2 scored 43.2% on regular script in the [decoder comparison](decoder_compare_table.csv). In the [development series](column_progress.csv), v10 inherited v9 weights and trained for another 16,000 steps on 800,000 columns. That longer training history yielded about 81%.
 
 ## Comparison on 68 photographs
+
+The 68-photo results below use earlier checkpoints, including GPT-2 v10. Real-photo results for the paired models are pending.
 
 The new comparison uses **68 photographs and 7,136 reference characters** (54 regular and 14 mixed). Both models read the same detected regions for each detector. The 68 photos include the original 32 and 36 more.
 

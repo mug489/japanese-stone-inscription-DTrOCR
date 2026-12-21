@@ -1,0 +1,52 @@
+{
+ "format": "test columns, 1-4 chars",
+ "threshold_dist": 5.3419189453125,
+ "real_pct": 90,
+ "leg_min": 0.4,
+ "median_dist_real_real": 2.7469215393066406,
+ "n_reference_patches": 2400,
+ "reference": "random patches from stele photos (crop+CLAHE)",
+ "tests": {
+  "楷書": {
+   "n": 600,
+   "n_selected": 322,
+   "median_dist_syn_real": 5.0775604248046875
+  },
+  "くずし字": {
+   "n": 600,
+   "n_selected": 325,
+   "median_dist_syn_real": 4.9977874755859375
+  },
+  "混在": {
+   "n": 600,
+   "n_selected": 340,
+   "median_dist_syn_real": 5.024288654327393
+  },
+  "楷書・筆文字": {
+   "n": 600,
+   "n_selected": 328,
+   "median_dist_syn_real": 5.038401126861572
+  },
+  "楷書・学習と同じフォント・質感": {
+   "n": 300,
+   "n_selected": 120,
+   "median_dist_syn_real": 5.5768561363220215
+  },
+  "きれいな列・楷書": {
+   "n": 300
+  },
+  "きれいな列・くずし字": {
+   "n": 300
+  },
+  "楷書・影あり": {
+   "n": 600,
+   "n_selected": 215,
+   "median_dist_syn_real": 5.476057052612305
+  },
+  "くずし字・影あり": {
+   "n": 600,
+   "n_selected": 198,
+   "median_dist_syn_real": 5.589596271514893
+  }
+ }
+}

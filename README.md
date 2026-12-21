@@ -17,19 +17,25 @@ How much of an inscription can a computer read from a photograph without a perso
 
 ## Main results
 
-### Synthetic inscriptions
+### Matched training on synthetic columns
 
-| Column type | GPT-2 | Qwen2.5-0.5B | Qwen exact match |
-|---|---:|---:|---:|
-| Regular | 43.2% | 92.8% | 85.1% |
-| Cursive | 26.2% | 69.1% | 45.9% |
-| Mixed | 30.1% | 76.6% | 56.7% |
+We trained both models for 16,000 updates with a batch size of 64 and a decoder learning rate of 5e-5. The training sequence and validation fingerprints match. Qwen2.5 scored higher on all five tests in this run.
 
-The two model columns show character scores (1 − CER) after 16,000 steps on the same data. In a separate experiment, GPT-2 reached about 81% on regular script after continued training from v7 through v10.
+| Test | Samples | Metric | GPT-2 | Qwen2.5-0.5B |
+|---|---:|---|---:|---:|
+| Regular | 322 | 1 − CER | 13.8% | 92.1% |
+| Cursive | 325 | 1 − CER | 20.0% | 75.4% |
+| Mixed | 340 | 1 − CER | 14.6% | 79.7% |
+| Clean regular | 300 | 1 − CER | 21.3% | 95.9% |
+| Kuzushiji-Kanji | 1000 | Exact match | 53.7% | 96.8% |
+
+[Scores, settings and earlier experiments](examples/reports/README.md)
 
 ### Real photographs
 
-The new comparison uses **68 photographs and 7,136 reference characters** (54 regular and 14 mixed). Both models read the same detected regions for each detector. The 68 photos include the original 32 and 36 more.
+The 68-photo results below use earlier checkpoints, including GPT-2 v10. Real-photo results for the paired models are pending.
+
+The earlier comparison used **68 photographs and 7,136 reference characters** (54 regular and 14 mixed). Both models read the same detected regions for each detector. The 68 photos include the original 32 and 36 more.
 
 The table shows the improved detector with one character per region. The confidence threshold is −0.5.
 
