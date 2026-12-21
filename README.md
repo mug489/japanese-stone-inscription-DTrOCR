@@ -39,14 +39,16 @@ We trained both models for 16,000 updates with a batch size of 64 and a decoder 
 
 The evaluation covers **67 photographs and 6,391 reference characters** (53 regular, 14 mixed). Both models trained for 16,000 OCR updates and read the same saved regions for each detector.
 
-| Model | Detector | Unit | Output | Recall | Precision | Micro F1 | Macro F1 | CER ↓ |
-|---|---|---|---|---:|---:|---:|---:|---:|
-| GPT-2 16k | improved | single | all | 8.51% | 22.03% | 12.28% | 5.60% | 101.31% |
-| GPT-2 16k | improved | single | high | 6.16% | 42.59% | 10.77% | 4.17% | 94.91% |
-| Qwen2.5 16k | improved | single | all | 18.28% | 15.77% | 16.93% | 8.96% | 135.85% |
-| Qwen2.5 16k | improved | single | high | 16.07% | 57.21% | 25.09% | 9.31% | 85.53% |
+| Model | Detector | Unit | Output | Recall | Precision | F1-score | CER ↓ |
+|---|---|---|---|---:|---:|---:|---:|
+| GPT-2 16k | improved | single | all | 8.51% | 22.03% | 12.28% | 101.31% |
+| GPT-2 16k | improved | single | high | 6.16% | 42.59% | 10.77% | 94.91% |
+| Qwen2.5 16k | improved | single | all | 18.28% | 15.77% | 16.93% | 135.85% |
+| Qwen2.5 16k | improved | single | high | 16.07% | 57.21% | 25.09% | 85.53% |
 
-The primary comparison uses the improved detector, single-character regions and all outputs. Qwen2.5 achieved **16.93% micro F1** versus **12.28% for GPT-2**. GPT-2 had higher precision. Filtering Qwen2.5 outputs raised micro F1 to 25.09%, but 37 of 67 photos had zero matching characters.
+We sum the reference, predicted and matching character counts across all 67 photographs. F1-score equals twice the total matches divided by the sum of reference and predicted characters.
+
+The primary comparison uses the improved detector, single-character regions and all outputs. Qwen2.5 achieved **an F1-score of 16.93%** versus **12.28% for GPT-2**. GPT-2 had higher precision. Filtering Qwen2.5 outputs raised the F1-score to 25.09%, but 37 of 67 photos had zero matching characters.
 
 [All 16 conditions and earlier runs](examples/reports/README.md) · [CSV](examples/reports/paired_67/summary.csv) · [Dataset](data/test/README.md)
 

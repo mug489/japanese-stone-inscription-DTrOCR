@@ -38,28 +38,28 @@ GPT-2 scored 43.2% on regular script in the [decoder comparison](decoder_compare
 
 The evaluation covers **67 photographs and 6,391 reference characters** (53 regular, 14 mixed). Both models trained for 16,000 OCR updates and read the same saved regions for each detector.
 
-The primary comparison uses the improved detector, single-character regions and all outputs. Qwen2.5 achieved **16.93% micro F1** versus **12.28% for GPT-2**. GPT-2 had higher precision. Filtering Qwen2.5 outputs raised micro F1 to 25.09%, but 37 of 67 photos had zero matching characters.
+The primary comparison uses the improved detector, single-character regions and all outputs. Qwen2.5 achieved **an F1-score of 16.93%** versus **12.28% for GPT-2**. GPT-2 had higher precision. Filtering Qwen2.5 outputs raised the F1-score to 25.09%, but 37 of 67 photos had zero matching characters.
 
-| Model | Detector | Unit | Output | Recall | Precision | Micro F1 | Macro F1 | CER ↓ |
-|---|---|---|---|---:|---:|---:|---:|---:|
-| GPT-2 16k | improved | chunk | all | 6.57% | 22.16% | 10.14% | 4.44% | 98.80% |
-| GPT-2 16k | improved | chunk | high | 2.11% | 60.27% | 4.08% | 1.58% | 97.92% |
-| GPT-2 16k | improved | single | all | 8.51% | 22.03% | 12.28% | 5.60% | 101.31% |
-| GPT-2 16k | improved | single | high | 6.16% | 42.59% | 10.77% | 4.17% | 94.91% |
-| GPT-2 16k | standard | chunk | all | 6.98% | 14.07% | 9.33% | 5.10% | 110.39% |
-| GPT-2 16k | standard | chunk | high | 2.10% | 46.21% | 4.01% | 1.73% | 97.97% |
-| GPT-2 16k | standard | single | all | 8.72% | 12.91% | 10.40% | 5.78% | 121.39% |
-| GPT-2 16k | standard | single | high | 6.01% | 27.71% | 9.88% | 4.76% | 97.76% |
-| Qwen2.5 16k | improved | chunk | all | 17.51% | 18.57% | 18.02% | 9.11% | 121.55% |
-| Qwen2.5 16k | improved | chunk | high | 14.43% | 75.33% | 24.22% | 7.84% | 85.96% |
-| Qwen2.5 16k | improved | single | all | 18.28% | 15.77% | 16.93% | 8.96% | 135.85% |
-| Qwen2.5 16k | improved | single | high | 16.07% | 57.21% | 25.09% | 9.31% | 85.53% |
-| Qwen2.5 16k | standard | chunk | all | 17.31% | 10.32% | 12.93% | 8.66% | 184.53% |
-| Qwen2.5 16k | standard | chunk | high | 13.47% | 66.95% | 22.43% | 8.64% | 87.42% |
-| Qwen2.5 16k | standard | single | all | 18.20% | 8.69% | 11.76% | 8.23% | 220.22% |
-| Qwen2.5 16k | standard | single | high | 15.29% | 41.31% | 22.32% | 9.31% | 89.83% |
+| Model | Detector | Unit | Output | Recall | Precision | F1-score | CER ↓ |
+|---|---|---|---|---:|---:|---:|---:|
+| GPT-2 16k | improved | chunk | all | 6.57% | 22.16% | 10.14% | 98.80% |
+| GPT-2 16k | improved | chunk | high | 2.11% | 60.27% | 4.08% | 97.92% |
+| GPT-2 16k | improved | single | all | 8.51% | 22.03% | 12.28% | 101.31% |
+| GPT-2 16k | improved | single | high | 6.16% | 42.59% | 10.77% | 94.91% |
+| GPT-2 16k | standard | chunk | all | 6.98% | 14.07% | 9.33% | 110.39% |
+| GPT-2 16k | standard | chunk | high | 2.10% | 46.21% | 4.01% | 97.97% |
+| GPT-2 16k | standard | single | all | 8.72% | 12.91% | 10.40% | 121.39% |
+| GPT-2 16k | standard | single | high | 6.01% | 27.71% | 9.88% | 97.76% |
+| Qwen2.5 16k | improved | chunk | all | 17.51% | 18.57% | 18.02% | 121.55% |
+| Qwen2.5 16k | improved | chunk | high | 14.43% | 75.33% | 24.22% | 85.96% |
+| Qwen2.5 16k | improved | single | all | 18.28% | 15.77% | 16.93% | 135.85% |
+| Qwen2.5 16k | improved | single | high | 16.07% | 57.21% | 25.09% | 85.53% |
+| Qwen2.5 16k | standard | chunk | all | 17.31% | 10.32% | 12.93% | 184.53% |
+| Qwen2.5 16k | standard | chunk | high | 13.47% | 66.95% | 22.43% | 87.42% |
+| Qwen2.5 16k | standard | single | all | 18.20% | 8.69% | 11.76% | 220.22% |
+| Qwen2.5 16k | standard | single | high | 15.29% | 41.31% | 22.32% | 89.83% |
 
-High confidence retains mean log probabilities ≥ −0.5 after rounding to three decimals. This threshold is uncalibrated across models. Micro F1 pools longest common subsequence (LCS) counts over photos, dividing twice the total LCS by total predicted plus reference length. Macro F1 averages per-photo F1. No complete transcript matched in any condition. With all single-character outputs, the improved detector raised micro F1 for both models, although GPT-2 recall fell from 8.72% to 8.51%.
+High confidence retains mean log probabilities ≥ −0.5 after rounding to three decimals. This threshold is uncalibrated across models. Matches are the length of the longest common subsequence (LCS) for each photo. We sum the reference, predicted and matching character counts across all 67 photographs. F1-score equals twice the total matches divided by the sum of reference and predicted characters. No complete transcript matched in any condition. With all single-character outputs, the improved detector raised the F1-score for both models, although GPT-2 recall fell from 8.72% to 8.51%.
 
 [CSV](paired_67/summary.csv) · [32 + 35](paired_67/by_set.csv) · [By script](paired_67/by_script.csv) · [aggregate.py](paired_67/aggregate.py)
 
