@@ -1,10 +1,14 @@
 # Results and discussion
 
-## Matched training on synthetic columns
+## OCR results with a training pool of 799,955 synthetic columns
+
+Both models drew from **799,955 synthetic inscription columns** (399,978 from v9 and 399,977 from v10). The pool contained 265,459 regular, 384,866 cursive and 149,630 mixed columns. Each training example had a 50% chance of being sampled from this pool with replacement. The other examples were assembled from Kuzushiji-Kanji and K49 images.
+
+The table reports results on separate evaluation samples.
 
 We trained both models for 16,000 updates with a batch size of 64 and a decoder learning rate of 5e-5. The training sequence and validation fingerprints match. Qwen2.5 scored higher on all five tests in this run.
 
-| Test | Samples | Metric | GPT-2 | Qwen2.5-0.5B |
+| Test | Evaluation samples | Metric | GPT-2 | Qwen2.5-0.5B |
 |---|---:|---|---:|---:|
 | Regular | 322 | 1 − CER | 13.8% | 92.1% |
 | Cursive | 325 | 1 − CER | 20.0% | 75.4% |
