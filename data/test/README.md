@@ -27,7 +27,13 @@ All 82 photos without reference text are available for inspection and preprocess
 
 The 31 labeled photos in data rows 8–38 of the additional CSV include 25 regular, four mixed and two cursive photos (2,458 characters). The notes identify five pairs of views of the same monument. IMG_9730 shows a printed information board. These 31 photos were outside the reported evaluation.
 
-## New comparison on 68 photographs
+## Matched OCR models on 67 photographs
+
+The reference sheet flags `IMG_9730.JPG` as a printed information board. We excluded its 745 characters from all 16 conditions after inference. This leaves **67 photographs and 6,391 reference characters** (53 regular, 14 mixed). Both models trained for 16,000 OCR updates and read the same saved regions for each detector.
+
+The original 32 photos contribute 4,569 characters and the 35 additions contribute 1,822. Of the 67 photos, 60 are public and seven are private. Different views count separately. [CSV](../../examples/reports/paired_67/summary.csv)
+
+## Historical comparison including the board (68 photos, GPT-2 v10)
 
 Of 70 transcribed photos in the workbook, 68 qualified. Two cursive photographs were excluded. Regular script accounts for 54 photos and 6,302 characters, and mixed script for 14 photos and 834 characters. The original 32 contribute 4,569 characters and the additional 36 contribute 2,567. Inputs comprise 19 alternate high-resolution views, six preprocessed images and 43 new photographs.
 

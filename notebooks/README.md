@@ -42,6 +42,10 @@ The 12-hour Kaggle session limit required four runs. Resume from saved checkpoin
 
 ## 5. Evaluation on photographs
 
+[Matched OCR models on 67 photographs](../examples/reports/paired_67/summary.csv) · [aggregate.py](../examples/reports/paired_67/aggregate.py)
+
+**Historical comparison including the board (68 photos, GPT-2 v10)**
+
 [Compare GPT-2 v10 and Qwen2.5 on 68 photographs](05_real_stele_eval/stele_real_eval_compare_gpt2_qwen.ipynb) · [CSV](../examples/reports/compare_68/summary.csv)
 
 Of 70 transcribed photos in the workbook, 68 qualified. Two cursive photographs were excluded. Regular script accounts for 54 photos and 6,302 characters, and mixed script for 14 photos and 834 characters. The original 32 contribute 4,569 characters and the additional 36 contribute 2,567. Inputs comprise 19 alternate high-resolution views, six preprocessed images and 43 new photographs.
