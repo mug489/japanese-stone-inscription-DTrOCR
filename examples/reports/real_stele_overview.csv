@@ -1,3 +1,0 @@
-model,detector,unit,filter,n_photos,n_truth,n_pred,recall_percent,precision_percent
-GPT-2 v10,v2,single,all,32,4569,2873,18.1,28.9
-Qwen2.5,v2,single,all,32,4569,6714,20.3,13.8

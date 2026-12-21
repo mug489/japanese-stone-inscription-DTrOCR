@@ -12,9 +12,9 @@ def main(path):
     assert d.key.nunique()==67 and d.groupby('key').truth.nunique().max()==1
     assert (d.truth.str.len()==d.n_truth).all() and (d.pred.str.len()==d.n_pred).all()
     assert d.groupby(keys).size().eq(67).all() and d.groupby(keys).n_truth.sum().eq(6391).all()
-    d=d.replace({'variant':{'改良版':'improved','標準':'standard'},'method':{'1字ずつ':'single','かたまり':'chunk'},'which':{'全部':'all','確信度高':'high'},'script':{'楷書':'regular','混在':'mixed'},'set':{'これまでの32枚':'original32','追加した写真':'additional35'}})
+    d=d.replace({'variant':{'改良版':'improved','標準':'standard'},'method':{'1字ずつ':'single','かたまり':'chunk'},'which':{'全部':'all','確信度高':'high'},'script':{'楷書':'regular','混在':'mixed'}})
     metrics='photos reference predicted lcs edits recall precision micro_f1 macro_f1 cer exact_match zero_lcs'.split()
-    for by in ['', 'script','set']:
+    for by in ['', 'script']:
         cols=keys+([by] if by else [])
         rows=[[*k,*aggregate(x)] for k,x in d.groupby(cols)]
         pd.DataFrame(rows,columns=cols+metrics).to_csv(('by_'+by if by else 'summary')+'.csv',index=False,float_format='%.9f')
