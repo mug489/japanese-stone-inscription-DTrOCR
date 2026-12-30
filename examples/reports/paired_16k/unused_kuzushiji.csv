@@ -1,0 +1,21 @@
+set,test,model,columns,characters,edits,exact,metric,percent
+regular_170,Regular (repeat),GPT-2,322,789,681,20,1 − CER,13.7
+cursive_170,Cursive (earlier test; repeat),GPT-2,325,775,620,23,1 − CER,20.0
+mixed_170,Mixed (earlier test; repeat),GPT-2,340,814,695,19,1 − CER,14.6
+cursive_170_unused,Cursive,GPT-2,324,758,552,35,1 − CER,27.2
+mixed_170_unused,Mixed,GPT-2,341,839,666,20,1 − CER,20.6
+regular_kanji_all,"Regular, all 2,478 trained kanji",GPT-2,984,2478,2331,14,1 − CER,5.9
+regular_kana_all,"Regular, all 169 kana",GPT-2,268,676,525,20,1 − CER,22.3
+cursive_all_unused,"Cursive, all 651 kinds with unused images",GPT-2,270,651,585,12,1 − CER,10.1
+kanji_1000,Kuzushiji-Kanji (earlier test; repeat),GPT-2,1000,1000,464,536,Exact match,53.6
+kanji_unused,Kuzushiji-Kanji,GPT-2,1352,1352,647,705,Exact match,52.1
+regular_170,Regular (repeat),Qwen2.5,322,789,62,271,1 − CER,92.1
+cursive_170,Cursive (earlier test; repeat),Qwen2.5,325,775,190,178,1 − CER,75.5
+mixed_170,Mixed (earlier test; repeat),Qwen2.5,340,814,165,205,1 − CER,79.7
+cursive_170_unused,Cursive,Qwen2.5,324,758,209,166,1 − CER,72.4
+mixed_170_unused,Mixed,Qwen2.5,341,839,140,226,1 − CER,83.3
+regular_kanji_all,"Regular, all 2,478 trained kanji",Qwen2.5,984,2478,186,840,1 − CER,92.5
+regular_kana_all,"Regular, all 169 kana",Qwen2.5,268,676,123,173,1 − CER,81.8
+cursive_all_unused,"Cursive, all 651 kinds with unused images",Qwen2.5,270,651,203,117,1 − CER,68.8
+kanji_1000,Kuzushiji-Kanji (earlier test; repeat),Qwen2.5,1000,1000,31,969,Exact match,96.9
+kanji_unused,Kuzushiji-Kanji,Qwen2.5,1352,1352,75,1277,Exact match,94.5

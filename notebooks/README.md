@@ -42,13 +42,13 @@ The 12-hour Kaggle session limit required four runs. Resume from saved checkpoin
 
 ## 5. Evaluation on photographs
 
-[Matched OCR models on 67 photographs](../examples/reports/paired_67/summary.csv) · [aggregate.py](../examples/reports/paired_67/aggregate.py)
+[Matched OCR models on 64 photographs](../examples/reports/paired_64/summary.csv) · [aggregate.py](../examples/reports/paired_64/aggregate.py)
 
-**Earlier checkpoints (GPT-2 v10, 67 photos)**
+**Earlier checkpoints (GPT-2 v10, 64 photos)**
 
-[Compare GPT-2 v10 and Qwen2.5 on 67 photographs](05_real_stele_eval/stele_real_eval_compare_gpt2_qwen.ipynb) · [CSV](../examples/reports/compare_67/summary.csv)
+[Compare GPT-2 v10 and Qwen2.5](05_real_stele_eval/stele_real_eval_compare_gpt2_qwen.ipynb) · [CSV](../examples/reports/compare_64/summary.csv)
 
-The 67 photos comprise 53 regular (5,557 characters) and 14 mixed (834 characters). The references total 6,391 characters. Inputs comprise 19 high-resolution views, six preprocessed images and 42 new photographs.
+The 64 photos comprise 47 regular (4,526 characters) and 17 mixed (1,164 characters). The references total 5,690 characters. The notebooks also read three photographs of printed information boards, which the results leave out.
 
 Seven references and some original images are private. The public files alone do not reproduce the full evaluation.
 
