@@ -1,0 +1,6 @@
+test,samples,metric,gpt2_percent,qwen25_percent,source_file,source_set
+Regular,322,1 − CER,13.8,92.1,summary.csv,Regular
+Mixed,341,1 − CER,20.6,83.3,unused_kuzushiji.csv,mixed_170_unused
+Cursive,324,1 − CER,27.2,72.4,unused_kuzushiji.csv,cursive_170_unused
+No stone,300,1 − CER,21.3,95.9,summary.csv,Clean regular
+Kanji,1352,Exact match,52.1,94.5,unused_kuzushiji.csv,kanji_unused

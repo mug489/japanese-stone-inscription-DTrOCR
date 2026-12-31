@@ -39,6 +39,6 @@ We count different views of a monument separately. The inputs include 19 alterna
 
 Three photographs of printed information boards (IMG_9735, IMG_9768 and PXL_20260705_072339797) are left out, because they are not stone inscriptions. The reference of IMG_9775 was corrected. It shows the same monument as IMG_9774 but had the text of another one.
 
-The public collection covers 57 of the 64 photos. Seven references and some full-resolution inputs are private, so the public files alone cannot reproduce the full evaluation.
+The public collection covers 57 of the 64 photos. Seven evaluation photographs were withheld, mainly because of personal names or modern poems. Sixteen photographs are available at reduced resolution. The public files alone cannot reproduce the full evaluation. See [Table 6](../../examples/reports/table6.csv) for the aggregate counts.
 
 [Results](../../examples/reports/README.md) · [All conditions](../../examples/reports/paired_64/summary.csv) · [By script](../../examples/reports/paired_64/by_script.csv)

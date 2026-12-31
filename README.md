@@ -1,8 +1,10 @@
 # Reading Japanese stone inscriptions from photographs
 
-[References](#references)
+[Thesis results](examples/reports/README.md#thesis-results) · [References](#references)
 
-How much of an inscription can a computer read from a photograph without a person marking the characters first? This is the English edition of the [Japanese research repository](https://github.com/mug489/thesis).
+How much of an inscription can a computer read from a photograph without a person marking the characters first? This repository accompanies *Image Preprocessing and Evaluation for Historical Stone Inscription Recognition Using LLM-Based Decoder-Only OCR*. The submitted draft cites [revision 40e9aa8](https://github.com/mug489/japanese-stone-inscription-DTrOCR/tree/40e9aa88b8aa971b5042a37d66b9e0df8d628414).
+
+[Japanese research repository](https://github.com/mug489/thesis)
 
 ## Where to start
 
@@ -21,7 +23,7 @@ How much of an inscription can a computer read from a photograph without a perso
 
 Both models drew from **799,955 synthetic inscription columns** (399,978 from v9 and 399,977 from v10). The pool contained 265,459 regular, 384,866 cursive and 149,630 mixed columns. Each training example had a 50% chance of being sampled from this pool with replacement. The other examples were assembled from Kuzushiji-Kanji and K49 images.
 
-The table reports results on separate evaluation samples.
+Figure 10(a) evaluates cropped inputs. “Clean regular” corresponds to “No stone” in the figure. [Figure 10(a) data and sources](examples/reports/paired_16k/figure10a.csv)
 
 We trained both models for 16,000 updates with a batch size of 64 and a decoder learning rate of 5e-5. The training sequence and validation fingerprints match. Qwen2.5 scored higher on all five tests in this run.
 
@@ -49,6 +51,8 @@ This evaluation replaces an earlier one on 67 photographs. We left out three pho
 | GPT-2 16k | improved | single | high | 3.51% | 32.26% | 6.34% | 97.63% |
 | Qwen2.5 16k | improved | single | all | 12.20% | 10.35% | 11.20% | 146.73% |
 | Qwen2.5 16k | improved | single | high | 9.82% | 46.58% | 16.23% | 91.67% |
+
+[Figure 10(b–c) and Table 6](examples/reports/table6.csv) report percentages to one decimal place. For example, Qwen2.5 matched 694 of 6,708 output characters and 559 of 1,200 after filtering. Precision rose from 10.3% to 46.6% while recall fell from 12.2% to 9.8%. Both recall values use 5,690 reference characters.
 
 We sum the reference, predicted and matching character counts across all 64 photographs. F1-score equals twice the total matches divided by the sum of reference and predicted characters.
 

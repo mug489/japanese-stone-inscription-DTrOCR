@@ -1,5 +1,24 @@
 # Results and discussion
 
+## Thesis results
+
+| Location in the thesis | Data | How to read the results |
+|---|---|---|
+| Figure 10(a) | [Cropped inputs](paired_16k/figure10a.csv) | Each row identifies the source file and test. “No stone” is clean regular script. “Kanji” uses exact matches. |
+| Figure 10(b–c) | [Photographs](table6.csv) | Select 16,000 steps, improved detector and single characters. Compare all and high-confidence outputs. |
+| Table 6 | [All conditions](table6.csv) | Sixteen matched conditions from [paired_64](paired_64/summary.csv) and two reference rows for GPT-2 v10 from [compare_64](compare_64/summary.csv). Group means up to four characters (chunk in the source). |
+| Figure 11(a) | [Results by script](paired_64/by_script.csv) | Use the improved detector and single characters. The [dataset guide](../../data/test/README.md) explains the 47 regular and 17 mixed photographs. |
+
+Figure 10(a) combines the two font tests from the [original run](paired_16k/summary.csv) with three tests using [previously unused character images](paired_16k/unused_kuzushiji.csv). The GPT-2 regular-script repeat scored 13.7%. The figure uses the original 13.8%. The original cursive, mixed and single-kanji scores are retained for comparison only.
+
+For Table 6, compute percentages from the pooled counts, then round once to one decimal. For example, 694 / 6,708 gives 10.3% directly. Rounding the displayed 10.35% again would give a different result. The 64,000-step GPT-2 also used different training settings.
+
+### Interpreting the comparison
+
+- Figure 8 shows how the synthetic test was selected. Of 600 regular columns, 351 met the distance limit (mean D ≤ 5.34) and 322 also passed the legibility check. Performance on these crops cannot measure detection in photographs.
+- The high-confidence condition uses the mean log probability of generated tokens including the end token. Both models used the same heuristic cutoff of −0.5. On 237 text-free patches, Qwen2.5 generated text on 99%, but only 5% yielded high-confidence text (Section 3.5).
+- The detector was tuned on 25 photographs, including 24 in the evaluation. On the other 40, Qwen2.5 recall and precision were 11.1% and 7.4%. GPT-2 achieved 5.3% and 10.6% (Section 4.3). Ten photos contributed 63% of the reference characters. LCS measures text order without checking locations.
+
 ## OCR results with a training pool of 799,955 synthetic columns
 
 Both models drew from **799,955 synthetic inscription columns** (399,978 from v9 and 399,977 from v10). The pool contained 265,459 regular, 384,866 cursive and 149,630 mixed columns. Each training example had a 50% chance of being sampled from this pool with replacement. The other examples were assembled from Kuzushiji-Kanji and K49 images.
